@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美股盘后纪要 · 2026-11-12（周四）</title>
+<style>
+:root{
+  --bg:#0d1117; --card:#161b22; --card2:#1c2230; --line:#30363d;
+  --txt:#e6edf3; --muted:#8b949e; --up:#ff5c5c; --down:#26c281;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 60px}
+header.head{background:linear-gradient(135deg,#161b22,#1c2230);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-bottom:14px}
+h1{font-size:21px;margin:0 0 6px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:12.5px;margin:2px 0}
+.meta{color:var(--muted);font-size:12px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.note{background:rgba(240,180,40,.08);border:1px solid rgba(240,180,40,.35);border-radius:10px;padding:9px 12px;margin:10px 0;font-size:12.5px;color:#e6d3a0}
+.note b{color:#f0b428}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.nav a{font-size:12px;color:var(--muted);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px}
+.nav a:hover{color:var(--txt);border-color:#4c9aff}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;margin-bottom:14px}
+h2{font-size:16.5px;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2 .tag{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
+h3{font-size:14px;margin:14px 0 6px;color:#c9d4e0}
+p{margin:7px 0}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--muted)}
+.small{font-size:11.5px;color:var(--muted)}
+.na{font-style:italic;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.kpi .lab{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.kpi .cal{font-size:9.5px;color:#6e7681;background:#0d1117;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.kpi .val{font-size:18px;font-weight:700;margin-top:3px}
+.kpi .chg{font-size:12px;margin-top:1px}
+.tbl-wrap{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.snap{text-align:right;font-size:10.5px;color:#6e7681;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:560px}
+thead th{position:sticky;top:0;background:var(--card2);z-index:3;text-align:right;padding:8px 9px;border-bottom:2px solid var(--line);color:#c9d4e0;font-weight:600;white-space:nowrap}
+thead th:first-child{text-align:left}
+tbody td{text-align:right;padding:7px 9px;border-bottom:1px solid rgba(48,54,61,.5);white-space:nowrap}
+tbody td:first-child{position:sticky;left:0;background:var(--card);text-align:left;font-weight:600;z-index:2}
+tbody td:nth-child(2){text-align:left}
+tbody td:last-child{text-align:left;white-space:normal;min-width:190px}
+table.num-last td:last-child{text-align:right;white-space:nowrap;min-width:0}
+tbody tr:hover td{background:#1b212c}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{font-size:12px;font-weight:600;border-radius:7px;padding:3px 9px;border:1px solid transparent;white-space:nowrap}
+.pill.up{background:rgba(255,92,92,.15);color:#ff7b7b;border-color:rgba(255,92,92,.4)}
+.pill.down{background:rgba(38,194,129,.15);color:#2fd996;border-color:rgba(38,194,129,.4)}
+.pill.neutral{background:rgba(139,148,158,.15);color:#aeb8c4;border-color:rgba(139,148,158,.4)}
+.pill.watch{background:rgba(240,180,40,.15);color:#f0b428;border-color:rgba(240,180,40,.4)}
+.pill.fund{background:rgba(56,139,253,.15);color:#4c9aff;border-color:rgba(56,139,253,.4)}
+.pill.var{background:rgba(163,113,247,.15);color:#b392f0;border-color:rgba(163,113,247,.4)}
+.pill.ah{background:rgba(240,140,40,.15);color:#f0883e;border-color:rgba(240,140,40,.4)}
+.card{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:9px 0;background:var(--card2)}
+.card .ttl{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.card .src{font-size:11px;color:#6e7681;margin-bottom:5px}
+.card .imp{font-size:12.5px}
+.card .path{font-size:12px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);color:#c9d4e0}
+.tbc{background:rgba(110,118,129,.10);border-left:3px solid #6e7681;border-radius:0 8px 8px 0;padding:9px 12px;margin:9px 0;font-size:12.5px;color:#aeb8c4}
+.tbc b{color:#c9d4e0}
+.new{display:inline-block;font-size:9.5px;font-weight:700;color:#0d1117;background:#2fd996;border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:middle}
+.cont{display:inline-block;font-size:9.5px;font-weight:700;color:#0d1117;background:#8b949e;border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:middle}
+.disc{display:inline-block;font-size:9.5px;font-weight:700;color:#0d1117;background:#f0b428;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:middle}
+.view{font-size:12px;color:var(--muted);font-style:italic;margin:6px 0}
+.view b{color:#c9d4e0;font-style:normal}
+.foot{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.foot b{color:#c9d4e0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <h1>美股盘后纪要 · 2026-11-12（周四）</h1>
+  <div class="sub">推送标题：美股盘后纪要｜2026年11月12日（周四）· 北京06:00 推送</div>
+  <div class="sub">标题日期以美东交易日为准 ｜ 内容截至北京时间 2026-11-13 06:00 ｜ 本交易日为<b>正常全日交易日</b>（非周末、非美股法定休市日、非半日市）；北京 11/13 06:00 = 美东 11/12 17:00 EST（冬令时，盘后快照约 1 小时）。11/11 退伍军人节 SIFMA 债市休市后，11/12 债市恢复全日交易。</div>
+  <div class="meta">北京 2026-11-13 06:00 推送 · 数据口径：腾讯自选股 / 英为财情 / 智通财经 / 第一财经 / 财联社 / CNBC / 富途 / 金十 / 华尔街见闻 / 公司公告</div>
+  <div class="note">
+    <b>数据说明：</b>收盘数据截至美东 11/12 16:00（EST 冬令时，对应北京 11/13 05:00）；盘后报价与新闻截至北京时间 11/13 06:00（对应美东盘后约 17:00 EST）。所有盘后报价均为「<b>美东盘后时段快照，截至北京时间 06:00</b>」，<b>不是收盘价、也不是次日盘前价</b>；带 07:00–09:30 EST 时间戳的报价为次日盘前残留，已按规则丢弃。盘后流动性较低，<b>盘后波动可能放大</b>。涨红跌绿（A 股惯例）。尚未发布或未取到的数据标注「待发布 / 暂无 / 暂未取到」，不编造；事实带来源与时间，判断统一标「观点」；未证实传闻仅进灰底「待证实」块。以上为信息整理，<b>不构成投资建议</b>。
+  </div>
+</header>
+
+<section id="s0">
+  <h2>〇、60 秒速览</h2>
+  <div class="pills">
+    <span class="pill down">利空</span> 黄仁勋辞任 NVDA CEO，收 −4.34%（盘中 −13%）<br>
+    <span class="pill down">利空</span> 10Y 破 5.1%，30 年期拍卖需求疲软<br>
+    <span class="pill up">利好</span> AMD +5.86%、AVGO +5.54% 逆势领涨<br>
+    <span class="pill watch">关注</span> 11 板块 9 跌 2 涨，油 +2.47%、金 −3.01%<br>
+    <span class="pill ah">盘后异动</span> CBRS +16.17%，CSCO / AMAT 超预期上调指引
+  </div>
+  <p class="small">全天最强主线：<b class="up">能源（XLE +1.51%）＋ ASIC / CPU 替代链（AMD +5.86%、AVGO +5.54%、ANET +5.06%）</b> ｜ 最弱板块：<b class="down">小盘与利率敏感（IWM −1.64%）、中概（HXC −3.09%）、生物科技（XBI −3.27%）、航空（UAL −6.02%）</b> ｜ 盘后最大变量：<b style="color:#f0883e">Cerebras（CBRS）盘后 +16.17%（17:03 EST 快照，Q3 双 miss 但上调全年与 Q4 指引）；思科盘后一度涨超 8%、CNBC 17:03 快照仅 +0.97%（两源分歧/时点差异）</b></p>
+</section>
+
+<nav class="nav">
+  <a href="#s0">速览</a><a href="#s1">一 收盘复盘</a><a href="#s2">二 板块风格</a><a href="#s3">三 七姐妹</a>
+  <a href="#s4">四 半导科技</a><a href="#s5">五 医疗</a><a href="#s6">六 全市场</a><a href="#s7">七 盘后财报</a>
+  <a href="#s8">八 全天信息</a><a href="#s9">九 次日关注</a>
+</nav>
+
+<section id="s1">
+<h2>一、美股收盘复盘 <span class="tag">收盘 16:00 ET · 盘后快照 北京 06:00</span></h2>
+<div class="kpis">
+<div class="kpi"><div class="lab">道指 DJI <span class="cal">收盘 16:00 ET</span></div><div class="val">52,297.09</div><div class="chg"><span class="down">−0.36%</span></div></div>
+<div class="kpi"><div class="lab">标普 500 <span class="cal">收盘 16:00 ET</span></div><div class="val">7,592.40</div><div class="chg"><span class="down">−0.35%</span></div></div>
+<div class="kpi"><div class="lab">纳指 IXIC <span class="cal">收盘 16:00 ET</span></div><div class="val">25,366.09</div><div class="chg"><span class="down">−0.39%</span></div></div>
+<div class="kpi"><div class="lab">罗素 2000 <span class="cal">收盘 16:00 ET</span></div><div class="val">2,799.06</div><div class="chg"><span class="down">−1.66%</span></div></div>
+<div class="kpi"><div class="lab">VIX 波动率 <span class="cal">收盘 16:15 ET</span></div><div class="val">18.70</div><div class="chg"><span class="up">+6.92%</span></div></div>
+<div class="kpi"><div class="lab">费半 SOX <span class="cal">收盘 17:03 ET</span></div><div class="val">10,506.67</div><div class="chg"><span class="down">−0.54%</span></div></div>
+</div>
+<p class="small">全天走势为「英伟达 CEO 辞任冲击开盘 → 长端利率破 5.1% 压制估值 → 尾盘跌幅收窄」的窄幅普跌：三大指数低开（纳指开盘 −1.47%、费半开盘 −3.6%、NVDA 一度 −13%~14%），随后 AMD / AVGO / 超大规模云厂商逆势走强，指数跌幅收窄至 0.4% 以内（每日经济新闻、财联社 11/12）。<b>三源交叉</b>：新华社（11/12 纽约电，11 大板块 9 跌 2 涨）、中财网 / 东方财富（11/13 收盘汇总）与腾讯自选股（时间戳 2026-11-12 16:00:01 EST）、CNBC restQuote 逐项一致；13 只权重个股双源（腾讯 vs CNBC）<b>收盘价与涨跌幅完全一致</b>。指数无盘后报价，仅列收盘口径。SOX 仅 −0.54% 明显强于 NVDA −4.34%，反映资金在 AI 复合体<b>内部调仓而非离场</b>。</p>
+<h3>主要指数收盘</h3>
+<div class="snap">取数快照：收盘 16:00–17:03 ET（11/12 EST） / 主口径 CNBC restQuote＋腾讯自选股同源快照 · 北京 11/13 06:00 整理</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>代码</th><th>名称</th><th>收盘价</th><th>涨跌幅</th><th>口径</th><th>备注</th></tr></thead><tbody>
+<tr><td>.DJI</td><td>道琼斯工业</td><td>52,297.09</td><td><span class="down">−0.36%</span></td><td>收盘 16:00 ET</td><td>−189.40 点；能源权重支撑，跌幅三大指数最小</td></tr>
+<tr><td>.SPX</td><td>标普 500</td><td>7,592.40</td><td><span class="down">−0.35%</span></td><td>收盘 16:00 ET</td><td>−26.98 点；开 7,550.84 / 高 7,652.76 / 低 7,550.84；11 大板块 9 跌 2 涨（新华社）</td></tr>
+<tr><td>.IXIC</td><td>纳斯达克综合</td><td>25,366.09</td><td><span class="down">−0.39%</span></td><td>收盘 16:00 ET</td><td>−100.10 点；开 25,092.11 / 高 25,597.23 / 低 25,068.28，振幅 2.08%</td></tr>
+<tr><td>.RUT</td><td>罗素 2000</td><td>2,799.06</td><td><span class="down">−1.66%</span></td><td>收盘 16:30 ET</td><td>小盘显著跑输，10Y 站上 5.1% 与 30 年期拍卖尾部为主要压制</td></tr>
+<tr><td>.VIX</td><td>CBOE 波动率</td><td>18.70</td><td><span class="up">+6.92%</span></td><td>收盘 16:15 ET</td><td>四连降后首次回升，仍低于 20</td></tr>
+<tr><td>.SOX</td><td>费城半导体</td><td>10,506.67</td><td><span class="down">−0.54%</span></td><td>收盘 17:03 ET</td><td>AMD / AVGO 涨超 5% 对冲 NVDA −4.34%，守住 10,500 点</td></tr>
+<tr><td>.NBI</td><td>纳斯达克生物科技</td><td>7,247.55</td><td><span class="down">−2.30%</span></td><td>收盘 17:03 ET</td><td>XBI −3.27%，高 Beta 生物科技承压</td></tr>
+<tr><td>.HXC</td><td>纳斯达克中国金龙</td><td>5,476.34</td><td><span class="down">−3.09%</span></td><td>收盘 17:03 ET</td><td>美商务部拟扩大芯片管制 7 国＋Megaspeed 关联（详见八）</td></tr>
+</tbody></table></div>
+
+<h3>关键资产（KPI）</h3>
+<div class="kpis">
+<div class="kpi"><div class="lab">10Y 美债 <span class="cal">纽约尾盘</span></div><div class="val">5.1129%</div><div class="chg"><span class="up">+12.09bp</span></div></div>
+<div class="kpi"><div class="lab">30Y 美债 <span class="cal">纽约尾盘</span></div><div class="val">5.4388%</div><div class="chg"><span class="up">+8.64bp</span></div></div>
+<div class="kpi"><div class="lab">2Y 美债 <span class="cal">纽约尾盘</span></div><div class="val">4.8645%</div><div class="chg"><span class="up">+12.68bp</span></div></div>
+<div class="kpi"><div class="lab">美元指数 DXY <span class="cal">17:03 ET</span></div><div class="val">103.18</div><div class="chg"><span class="up">+0.26%</span></div></div>
+<div class="kpi"><div class="lab">COMEX 黄金 <span class="cal">16:52 ET</span></div><div class="val">3,880.20</div><div class="chg"><span class="down">−3.01%</span></div></div>
+<div class="kpi"><div class="lab">WTI 原油 <span class="cal">16:53 ET</span></div><div class="val">88.67</div><div class="chg"><span class="up">+2.47%</span></div></div>
+<div class="kpi"><div class="lab">布伦特原油 <span class="cal">22:53 BST</span></div><div class="val">95.74</div><div class="chg"><span class="up">+3.21%</span></div></div>
+<div class="kpi"><div class="lab">比特币 <span class="cal">17:03 ET</span></div><div class="val">71,410.50</div><div class="chg"><span class="down">−4.16%</span></div></div>
+<div class="kpi"><div class="lab">USD/CNY <span class="cal">10:14 ET</span></div><div class="val">6.6704</div><div class="chg"><span class="flat">+0.00%</span></div></div>
+</div>
+<div class="snap">取数快照：收盘 16:00 ET / 盘后 17:03 ET（11/12 EST）；美债 bp 采用新浪财经纽约尾盘口径 · 北京 11/13 06:00 整理</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>资产</th><th>名称</th><th>最新</th><th>涨跌幅 / 变动</th><th>口径</th><th>备注</th></tr></thead><tbody>
+<tr><td>US10Y</td><td>10 年期美债收益率</td><td>5.1129%</td><td><span class="up">+12.09bp</span></td><td>纽约尾盘</td><td>CNBC 17:02 电子盘 5.129%（时点差异）；有效站上 5.1%，兑现 11/11 简报警示</td></tr>
+<tr><td>US30Y</td><td>30 年期美债收益率</td><td>5.4388%</td><td><span class="up">+8.64bp</span></td><td>纽约尾盘</td><td>250 亿拍卖得标 5.441%，高于发行前 5.437%（尾部）</td></tr>
+<tr><td>US2Y</td><td>2 年期美债收益率</td><td>4.8645%</td><td><span class="up">+12.68bp</span></td><td>纽约尾盘</td><td>加息定价主导，2/10 年利差 +24.415bp（−0.591bp）</td></tr>
+<tr><td>US3M</td><td>3 个月美债收益率</td><td>4.239%</td><td><span class="up">+1.5bp</span></td><td>16:44 ET</td><td>参考</td></tr>
+<tr><td>.DXY</td><td>ICE 美元指数</td><td>103.18</td><td><span class="up">+0.26%</span></td><td>17:03 ET</td><td>逼近 19 个月高位（Reuters 11/12），压制贵金属</td></tr>
+<tr><td>@GC.1</td><td>COMEX 黄金连续</td><td>3,880.20</td><td><span class="down">−3.01%</span></td><td>16:52 ET</td><td>现货金约 3,873.73 −2.86%（每经 11/13）；触及 2025 年 10 月以来最低（Reuters）</td></tr>
+<tr><td>@SI.1</td><td>COMEX 白银连续</td><td>49.945</td><td><span class="down">−3.96%</span></td><td>16:52 ET</td><td>现货银约 49.98 −3.31%（每经），期货/现货口径差异</td></tr>
+<tr><td>@CL.1</td><td>WTI 原油连续</td><td>88.67</td><td><span class="up">+2.47%</span></td><td>16:53 ET</td><td>每经结算价 88.74 / +2.55%；东财发稿时 89.07 / +2.94%（时点差异）</td></tr>
+<tr><td>@LCO.1</td><td>ICE 布伦特连续</td><td>95.74</td><td><span class="up">+3.21%</span></td><td>22:53 BST</td><td>每经结算 95.82 / +3.30%</td></tr>
+<tr><td>@NG.1</td><td>天然气连续</td><td>3.367</td><td><span class="up">+4.73%</span></td><td>16:52 ET</td><td>能源复合体全线走强</td></tr>
+<tr><td>@HG.1</td><td>COMEX 铜</td><td>6.1945</td><td><span class="down">−1.52%</span></td><td>16:51 ET</td><td>工业金属与贵金属同向承压</td></tr>
+<tr><td>BTC.CM=</td><td>比特币 / 美元</td><td>71,410.50</td><td><span class="down">−4.16%</span></td><td>17:03 ET</td><td>跌破 7.2 万，24h 全网超 8 万人爆仓（21 财经 11/12）</td></tr>
+<tr><td>ETH.CM=</td><td>以太坊 / 美元</td><td>2,012.86</td><td><span class="down">−3.17%</span></td><td>17:03 ET</td><td>跟随风险资产回落</td></tr>
+<tr><td>CNY=</td><td>美元 / 人民币</td><td>6.6704</td><td><span class="flat">+0.00%</span></td><td>10:14 ET</td><td>在岸收 6.6705，基本持平</td></tr>
+<tr><td>欧股</td><td>DAX / CAC / FTSE / STOXX50E</td><td>—</td><td><span class="up">+0.41% / +0.34% / +0.25% / +0.09%</span></td><td>各自收盘</td><td>欧股全线上涨，STOXX 600 创纪录高位（与美股分化）；恒生 −1.26%</td></tr>
+<tr><td>日韩</td><td>日经 225 / KOSPI</td><td colspan="4"><span class="na">暂无（CNBC 返回 UNCH 且时间戳为 11/12 JST 残留，按「时间戳早于预期」规则整体丢弃）</span></td></tr>
+</tbody></table></div>
+<div class="tbc"><b>口径校验（重要）：</b>CNBC 美债 <code>change_pct</code> 为<b>收益率相对变化而非基点</b>，且自相矛盾（10Y last 5.129% &gt; prev 4.989% 却标 +2.8062%；30Y last 5.458% &gt; prev 5.349% 却标 −1.6016%；2Y last 4.886% &gt; prev 4.727% 却标 −0.2969%），已<b>整体弃用</b>，bp 变动改采新浪财经「纽约尾盘」权威口径（+12.09 / +8.64 / +12.68bp）；CNBC 17:00–17:03 ET 电子盘水平值仅作时点差异参考。媒体盘中「10Y 5.010%、2Y 4.780%、30Y 5.3503%」为早盘快照（环球市场播报），已标注时点差异、不作收盘口径。</div>
+
+<h3>市场情绪表</h3>
+<div class="snap">统计周：2026-11-12 单日（11/11 退伍军人节债市休市后首个完整交易日）· 收盘 16:00 ET</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>指标</th><th>数值</th><th>统计口径 / 来源</th><th>数据状态</th><th>说明</th></tr></thead><tbody>
+<tr><td>上涨 / 下跌家数</td><td>—</td><td>全市场</td><td><span class="na">暂未取到</span></td><td>本期未取得可信的全市场涨跌家数，不以板块或成分股口径替代</td></tr>
+<tr><td>板块广度</td><td>9 跌 2 涨</td><td>标普 500 十一大板块（新华社 11/12 纽约电）</td><td>已取到</td><td>材料 −1.49%、工业 −0.91% 领跌；能源 +1.50%、通信服务 +0.37% 领涨</td></tr>
+<tr><td>板块广度（ETF 代理）</td><td>2 涨 9 跌</td><td>11 只 SPDR 板块 ETF（CNBC 收盘）</td><td>已取到</td><td>XLE +1.51% 唯一显著上涨；XLU −0.02% 持平；XLC −0.96% 与官方通信服务 +0.37% <b>两源分歧</b>（指数 vs ETF 代理口径）</td></tr>
+<tr><td>标普 500 成交量</td><td>约 31.82 亿股</td><td>腾讯自选股 / 行情数据库（11/12）</td><td>已取到</td><td>较 11/11 约 27.39 亿股<b>放量约 16%</b>（自算），冲高回落伴随放量</td></tr>
+<tr><td>成交额 / 成交量变化</td><td>放量约 16%</td><td>同上（自算）</td><td>已取到</td><td>NVDA 成交 6.39 亿股全场第一，约占标普成交量的 20%</td></tr>
+<tr><td>资金流向</td><td>—</td><td>ETF / 板块净流入</td><td><span class="na">暂未取到</span></td><td>未取得权威净流入数据；仅以 ETF 相对涨跌作风格代理，不作事实性资金结论</td></tr>
+<tr><td>等权 vs 加权</td><td>RSP −0.87% / SPY −0.35%</td><td>CNBC 收盘</td><td>已取到</td><td>等权明显弱于加权 → 权重股护盘、广度偏弱</td></tr>
+</tbody></table></div>
+<p class="view"><b>观点</b>（一句话总结全天）：这是「英伟达关键人变更 + 长端利率破 5.1%」双冲击下由<b>权重股护盘掩盖广度走弱</b>的窄幅普跌——11 大板块 9 跌 2 涨、RSP −0.87% 弱于 SPY −0.35%、IWM −1.64%、VIX +6.92%；但 SOX 仅 −0.54% 说明资金在 AI 复合体内部从 GPU 龙头转向 ASIC / CPU / 网络，而非撤离主题。依据是 AMD / AVGO / ANET / CLS 逆势涨超 4.5% 且成交额集中，同时能源受益油价、利率敏感小盘与地产链齐跌。</p>
+</section>
+
+<section id="s2">
+<h2>二、板块与风格复盘 <span class="tag">收盘 16:00 ET</span></h2>
+<div class="snap">取数快照：收盘 16:00 ET（11/12 EST）/ SPDR 板块 ETF 代理＋新华社官方板块指数口径 · 北京 11/13 06:00 整理</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>板块 / ETF</th><th>涨跌幅</th><th>代表个股</th><th>备注</th></tr></thead><tbody>
+<tr><td>能源 XLE <span class="small">（官方 +1.50%）</span></td><td><span class="up">+1.51%</span></td><td>XOM +1.84%、OXY +2.03%、COP +1.60%、CVX +1.44%</td><td>特朗普对伊强硬＋霍尔木兹油轮触雷，WTI +2.47%、布油 +3.21%；XOP +1.65%</td></tr>
+<tr><td>公用事业 XLU</td><td><span class="down">−0.02%</span></td><td>NEE −0.81%、DUK −0.14%、SO −1.46%</td><td>防御属性下最抗跌板块</td></tr>
+<tr><td>科技 XLK</td><td><span class="down">−0.34%</span></td><td>AMD +5.86%、AVGO +5.54% vs NVDA −4.34%</td><td>内部剧烈分化，指数近似持平</td></tr>
+<tr><td>必需消费 XLP</td><td><span class="down">−0.43%</span></td><td>WMT +0.41%、COST +0.42%、SBUX −2.39%</td><td>防御未获明显超额</td></tr>
+<tr><td>可选消费 XLY</td><td><span class="down">−0.44%</span></td><td>TSLA +1.69%、AMZN +0.48%、HD −0.87%</td><td>特斯拉逆势支撑</td></tr>
+<tr><td>医疗 XLV</td><td><span class="down">−0.59%</span></td><td>UNH +0.54%、JNJ +1.11%、MRNA −6.97%</td><td>以个股事件驱动为主，XBI −3.27% 显著更弱</td></tr>
+<tr><td>区域银行 KRE</td><td><span class="down">−0.59%</span></td><td>BAC −0.32%、WFC −0.05%</td><td>长端利率上行但曲线未明显陡峭化</td></tr>
+<tr><td>金融 XLF</td><td><span class="down">−0.72%</span></td><td>GS −1.43%、V −1.23%、MA −1.23%</td><td>券商与支付走弱</td></tr>
+<tr><td>工业 XLI <span class="small">（官方 −0.91%）</span></td><td><span class="down">−0.89%</span></td><td>GE −3.47%、BA −1.71%、CAT +0.61%</td><td>航空与军工拖累；UAL −6.02%、AAL −5.60%</td></tr>
+<tr><td>通信服务 XLC <span class="small">（官方 +0.37%）</span></td><td><span class="down">−0.96%</span></td><td>GOOGL +1.79%、NFLX −2.87%、META −0.82%</td><td><b>两源分歧</b>：官方指数 +0.37%（GOOGL 权重拉动）vs ETF −0.96%，优先采用官方指数口径并标注</td></tr>
+<tr><td>材料 XLB <span class="small">（官方 −1.49%）</span></td><td><span class="down">−1.28%</span></td><td>CTVA −24.30%、MMM −1.40%</td><td>官方口径领跌；Corteva 指引下调为主要个股拖累</td></tr>
+<tr><td>房地产 XLRE</td><td><span class="down">−0.52%</span></td><td>VNQ −0.60%、XHB −1.73%、OPEN −9.52%</td><td>10Y 破 5.1%＋成屋销售 2010 年来最低</td></tr>
+</tbody></table></div>
+
+<h3>重点板块与跨资产表现</h3>
+<div class="snap">取数快照：收盘 16:00–17:03 ET（11/12 EST）· 北京 11/13 06:00 整理</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>板块 / 指数</th><th>代码</th><th>涨跌幅</th><th>口径</th><th>备注</th></tr></thead><tbody>
+<tr><td>费城半导体</td><td>.SOX</td><td><span class="down">−0.54%</span></td><td>收盘</td><td>守住 10,500；AMD / AVGO 涨超 5% 对冲 NVDA 下跌</td></tr>
+<tr><td>半导体 ETF</td><td>SMH / SOXX</td><td><span class="down">−1.03% / −0.26%</span></td><td>收盘</td><td>SOXX 盘后 +0.15%（17:03 EST）</td></tr>
+<tr><td>纳斯达克生物科技</td><td>.NBI / XBI</td><td><span class="down">−2.30% / −3.27%</span></td><td>收盘</td><td>高 Beta 生物科技、利率敏感同步承压</td></tr>
+<tr><td>能源</td><td>XLE / XOP</td><td><span class="up">+1.51% / +1.65%</span></td><td>收盘</td><td>OIH −0.11% 油服未跟涨</td></tr>
+<tr><td>金融</td><td>XLF / KRE</td><td><span class="down">−0.72% / −0.59%</span></td><td>收盘</td><td>高盛 −1.43%</td></tr>
+<tr><td>中概股</td><td>.HXC / KWEB / FXI</td><td><span class="down">−3.09% / −3.21% / −1.30%</span></td><td>收盘</td><td>BABA −7.05%；出口管制拟扩至 7 国</td></tr>
+<tr><td>金矿 / 太阳能</td><td>GDX / TAN</td><td><span class="down">−3.95% / −3.69%</span></td><td>收盘</td><td>金价 −3.01% 拖累；B −3.12%</td></tr>
+<tr><td>加密链</td><td>IBIT / ARKK</td><td><span class="down">−4.45% / −2.51%</span></td><td>收盘</td><td>BTC −4.16%；MSTR −6.49%（MSCI 剔除）</td></tr>
+<tr><td>欧洲主要指数</td><td>DAX / FTSE / CAC / STOXX50E</td><td><span class="up">+0.41% / +0.25% / +0.34% / +0.09%</span></td><td>各自收盘</td><td>欧股与美股分化；恒生 −1.26%；日韩 <span class="na">暂无（时间戳残留已丢弃）</span></td></tr>
+</tbody></table></div>
+
+<h3>风格特征</h3>
+<div class="tbl-wrap"><table class="num-last">
+<thead><tr><th>风格对</th><th>标的 A</th><th>涨跌 A</th><th>标的 B</th><th>涨跌 B</th><th>占优方</th></tr></thead><tbody>
+<tr><td>大盘 / 小盘</td><td>SPY</td><td><span class="down">−0.35%</span></td><td>IWM</td><td><span class="down">−1.64%</span></td><td>大盘明显占优</td></tr>
+<tr><td>成长 / 价值</td><td>VUG</td><td><span class="down">−0.25%</span></td><td>VTV</td><td><span class="down">−0.43%</span></td><td>成长略占优</td></tr>
+<tr><td>加权 / 等权</td><td>SPY</td><td><span class="down">−0.35%</span></td><td>RSP</td><td><span class="down">−0.87%</span></td><td>加权占优（广度弱）</td></tr>
+<tr><td>防御 / 周期</td><td>XLU / XLP</td><td><span class="down">−0.02% / −0.43%</span></td><td>XLI / XLB</td><td><span class="down">−0.89% / −1.28%</span></td><td>防御占优（能源除外）</td></tr>
+<tr><td>长久期 / 短久期</td><td>TLT</td><td><span class="down">−1.48%</span></td><td>HYG</td><td><span class="down">−0.48%</span></td><td>短久期占优</td></tr>
+</tbody></table></div>
+<p class="view"><b>观点</b>（资金轮动与风险偏好）：全天呈现<b>「大盘权重 + 防御 + 能源」对「小盘 + 利率敏感 + 高 Beta」的防御性轮动</b>，风险偏好边际回落但未恐慌（VIX 18.70 仍低于 20）；依据是 IWM −1.64% 大幅跑输 SPY −0.35%、RSP −0.87% 弱于 SPY、TLT −1.48%、XHB −1.73%，同时 XLE +1.51% 为唯一显著上涨板块。与 11/11「成长 / 权重单极修复、广度不足」相比，本日广度进一步恶化，但结构上出现<b>AI 内部从 GPU 向 ASIC / CPU / 网络的新分化</b>，而非整体去风险。反向触发条件 = 11/13 PPI 明显低于 0.4% 令加息定价快速下修。</p>
+</section>
+
+<section id="s3">
+<h2>三、美股七姐妹收盘与盘后异动 <span class="tag">收盘 16:00 ET / 盘后快照 北京 06:00</span></h2>
+<div class="snap">取数快照：收盘 16:00 ET / 盘后 17:01–17:03 EST（北京 11/13 06:00）· 主口径 CNBC restQuote，腾讯自选股双源校验一致</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>代码</th><th>名称</th><th>收盘涨跌幅</th><th>收盘价</th><th>盘后涨跌幅</th><th>盘后异动原因</th></tr></thead><tbody>
+<tr><td>AAPL</td><td>苹果</td><td><span class="down">−0.14%</span></td><td>354.88</td><td><span class="down">−0.01%</span></td><td>随大盘波动；Bernstein 称其为 AI 动荡中的避险标的（EverHint 11/12 <b>社区观察，非事实</b>）；11/13 HomeView 智能家居设备上市待发布</td></tr>
+<tr><td>MSFT</td><td>微软</td><td><span class="up">+0.36%</span></td><td>523.00</td><td><span class="down">−0.35%</span></td><td>盘后无公司级公告，随板块波动；CSCO 财报上调 AI 网络指引为板块背景</td></tr>
+<tr><td>AMZN</td><td>亚马逊</td><td><span class="up">+0.48%</span></td><td>267.44</td><td><span class="flat">0.00%</span></td><td>随大盘波动；无明确新增催化</td></tr>
+<tr><td>GOOGL</td><td>Alphabet A</td><td><span class="up">+1.79%</span></td><td>298.70</td><td><span class="up">+0.34%</span></td><td>七姐妹最强；通信服务官方板块 +0.37% 主要贡献；每经报谷歌-C +1.62%（A/C 股口径差异）</td></tr>
+<tr><td>META</td><td>Meta</td><td><span class="down">−0.82%</span></td><td>623.61</td><td><span class="down">−0.26%</span></td><td>随大盘 / 板块波动，无明确公司级催化</td></tr>
+<tr><td>NVDA</td><td>英伟达</td><td><span class="down">−4.34%</span></td><td>166.19</td><td><span class="up">+0.37%</span></td><td><b>当日核心</b>：黄仁勋辞任 CEO / 总裁 / 董事即刻生效（SEC 8-K、NVIDIA IR 11/12）；开盘一度 −13%~14%、市值蒸发约 1,817 亿美元；成交 6.39 亿股全场第一；盘后小幅回补、无公司级新公告</td></tr>
+<tr><td>TSLA</td><td>特斯拉</td><td><span class="up">+1.69%</span></td><td>397.45</td><td><span class="up">+0.06%</span></td><td>随大盘波动，逆势收涨；无明确新增催化</td></tr>
+</tbody></table></div>
+<p class="small">七姐妹盘后全部处于 ±0.4% 噪声级，无权重股盘后财报或重大公告。<b>盘后流动性较低，盘后波动可能放大。</b></p>
+<p class="small">以上为基于公开信息的异动提示，不构成个股推荐。</p>
+</section>
+
+<section id="s4">
+<h2>四、半导体与科技股收盘与盘后异动 <span class="tag">收盘 16:00 ET / 盘后快照 北京 06:00</span></h2>
+<p class="small">当日最强主线：<b class="up">ASIC / CPU 替代链与网络（AMD +5.86%、AVGO +5.54%、ANET +5.06%、CLS +4.57%）</b>；最弱主线：<b class="down">高杠杆 Neocloud 与 GPU 龙头（NBIS −16.84%、SMCI −11.30%、CRWV −6.86%、NVDA −4.34%）</b>。按盘后涨跌幅与重要性排序，盘后 07:00–09:30 EST 时间戳报价已丢弃。</p>
+<div class="snap">取数快照：收盘 16:00 ET / 盘后 16:33–17:06 EST（北京 11/13 06:00）· 主口径 CNBC restQuote</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>代码</th><th>名称</th><th>收盘涨跌幅</th><th>收盘价</th><th>盘后涨跌幅</th><th>异动原因</th></tr></thead><tbody>
+<tr><td>CBRS</td><td>Cerebras Systems</td><td><span class="down">−3.29%</span></td><td>97.75</td><td><span class="up">+16.17%</span></td><td><b>盘后最大变量</b>：Q3 营收 2.108 亿 / 每股亏 0.67 双 miss，但云收入 +265%、上调 FY26 指引至 9.4–9.6 亿、Q4 指引约 3.2 亿远超预期 2.712 亿（详见七）；媒体报 +10%~+12.92%，<b>两源分歧（时点差异）</b></td></tr>
+<tr><td>AAOI</td><td>Applied Optoelectronics</td><td><span class="down">−5.39%</span></td><td>52.85</td><td><span class="up">+1.39%</span></td><td>光通信超跌反抽；无公司级盘后公告</td></tr>
+<tr><td>APH</td><td>安费诺</td><td><span class="up">+0.39%</span></td><td>79.62</td><td><span class="up">+1.11%</span></td><td>盘后快照 16:33 EST；连接器受 CSCO / AMAT 财报外溢提振，未见公司公告</td></tr>
+<tr><td>MRVL</td><td>Marvell</td><td><span class="down">−2.58%</span></td><td>164.45</td><td><span class="up">+0.97%</span></td><td>ASIC / 定制芯片链，随 AI 网络财报情绪回补</td></tr>
+<tr><td>COHR</td><td>Coherent</td><td><span class="down">−1.04%</span></td><td>232.08</td><td><span class="up">+0.92%</span></td><td>光通信盘后小幅回补，无明确催化</td></tr>
+<tr><td>ALAB</td><td>Astera Labs</td><td><span class="down">−1.35%</span></td><td>227.79</td><td><span class="up">+0.88%</span></td><td>随板块波动</td></tr>
+<tr><td>LITE</td><td>Lumentum</td><td><span class="down">−3.61%</span></td><td>624.65</td><td><span class="up">+0.83%</span></td><td>前日大涨后回吐，盘后小幅修复</td></tr>
+<tr><td>CRDO</td><td>Credo Technology</td><td><span class="down">−1.13%</span></td><td>139.81</td><td><span class="up">+0.82%</span></td><td>随板块波动</td></tr>
+<tr><td>CIEN</td><td>Ciena</td><td><span class="down">−0.69%</span></td><td>293.99</td><td><span class="up">+0.68%</span></td><td>CSCO 上调 AI 网络指引，光网络设备链盘后受提振</td></tr>
+<tr><td>DELL</td><td>戴尔科技</td><td><span class="down">−0.67%</span></td><td>371.17</td><td><span class="up">+0.74%</span></td><td>随板块波动</td></tr>
+<tr><td>MU</td><td>美光科技</td><td><span class="down">−1.59%</span></td><td>798.44</td><td><span class="up">+0.61%</span></td><td>AMAT 称 DRAM / HBM 设备需求强劲，盘后存储链回补</td></tr>
+<tr><td>SNDK</td><td>闪迪</td><td><span class="down">−4.11%</span></td><td>937.46</td><td><span class="up">+0.57%</span></td><td>前日 +13.69% 后回吐</td></tr>
+<tr><td>FN</td><td>Fabrinet</td><td><span class="down">−4.11%</span></td><td>353.83</td><td><span class="up">+0.55%</span></td><td>光模块代工回吐</td></tr>
+<tr><td>LRCX</td><td>泛林集团</td><td><span class="down">−0.89%</span></td><td>233.78</td><td><span class="up">+0.52%</span></td><td>AMAT 超预期指引外溢至设备链</td></tr>
+<tr><td>TSM</td><td>台积电 ADR</td><td><span class="down">−1.90%</span></td><td>405.49</td><td><span class="up">+0.50%</span></td><td>随板块波动</td></tr>
+<tr><td>AMAT</td><td>应用材料</td><td><span class="down">−3.58%</span></td><td>380.95</td><td><span class="up">+0.28%</span></td><td>盘后 Q4 FY26 营收 104.1 亿 +53% 创纪录、Q1 指引 111 亿超预期；媒体报盘后一度 +3%（时点差异，详见七）</td></tr>
+<tr><td>CSCO</td><td>思科</td><td><span class="up">+1.24%</span></td><td>102.01</td><td><span class="up">+0.97%</span></td><td>盘后 Q1 FY27 营收 185 亿 +24% 创纪录、上调 FY27 与 AI 基建收入指引；媒体报盘后一度涨超 8%、17:06 EST 转 −0.30%，<b>两源分歧（时点差异）</b></td></tr>
+<tr><td>QCOM</td><td>高通</td><td><span class="up">+0.32%</span></td><td>177.14</td><td><span class="up">+0.34%</span></td><td>随板块波动</td></tr>
+<tr><td>GLW</td><td>康宁</td><td><span class="down">−0.80%</span></td><td>119.50</td><td><span class="up">+0.21%</span></td><td>随板块波动</td></tr>
+<tr><td>SIMO</td><td>慧荣科技</td><td><span class="down">−2.26%</span></td><td>179.50</td><td><span class="up">+0.17%</span></td><td>随板块波动</td></tr>
+<tr><td>NVDA</td><td>英伟达</td><td><span class="down">−4.34%</span></td><td>166.19</td><td><span class="up">+0.37%</span></td><td>CEO 辞任冲击（见三）；William Blair 下调至「与大盘持平」，Bloomberg 称至少五家投行下调评级</td></tr>
+<tr><td>RMBS</td><td>Rambus</td><td><span class="down">−0.46%</span></td><td>84.97</td><td><span class="flat">0.00%</span></td><td>盘后无成交报价（UNCH）</td></tr>
+<tr><td>ARM</td><td>ARM Holdings</td><td><span class="down">−1.76%</span></td><td>199.78</td><td><span class="flat">0.00%</span></td><td>盘后无成交报价（UNCH）</td></tr>
+<tr><td>KLAC</td><td>科磊</td><td><span class="down">−2.30%</span></td><td>157.30</td><td><span class="down">−0.34%</span></td><td>设备链回吐，AMAT 财报前偏弱</td></tr>
+<tr><td>AMD</td><td>超威半导体</td><td><span class="up">+5.86%</span></td><td>585.30</td><td><span class="down">−0.56%</span></td><td><b>当日最强</b>：William Blair 上调至「跑赢大盘」（分析师 Sebastien Naji，理由为 NVDA 领导层真空与 Intel Xeon 延迟）；Zen 6 / EPYC 9006 Venice 11/11 发布</td></tr>
+<tr><td>AVGO</td><td>博通</td><td><span class="up">+5.54%</span></td><td>364.36</td><td><span class="down">−0.19%</span></td><td>GPU 龙头动荡下的 ASIC 替代受益；无公司级盘后公告</td></tr>
+<tr><td>ANET</td><td>Arista Networks</td><td><span class="up">+5.06%</span></td><td>206.63</td><td><span class="up">+0.25%</span></td><td>AI 网络需求预期升温（CSCO 财报前抢跑）</td></tr>
+<tr><td>CLS</td><td>Celestica</td><td><span class="up">+4.57%</span></td><td>254.03</td><td><span class="up">+0.80%</span></td><td>AI 服务器 / 网络代工链</td></tr>
+<tr><td>SWKS</td><td>Skyworks</td><td><span class="up">+2.73%</span></td><td>90.03</td><td><span class="flat">0.00%</span></td><td>模拟射频逆势，未见明确催化</td></tr>
+<tr><td>VRT</td><td>Vertiv</td><td><span class="up">+1.52%</span></td><td>209.64</td><td><span class="up">+0.91%</span></td><td>数据中心电力链相对抗跌</td></tr>
+<tr><td>NBIS</td><td>Nebius Group</td><td><span class="down">−16.84%</span></td><td>128.64</td><td><span class="up">+0.75%</span></td><td><b>当日最弱</b>：盘前 Q3 全面超预期但 2026 全年营收指引落在区间低端、2027 capex 指引 400–450 亿美元（详见八）</td></tr>
+<tr><td>SMCI</td><td>超微电脑</td><td><span class="down">−11.30%</span></td><td>26.99</td><td><span class="up">+1.27%</span></td><td>前日 H15 服务器出货涨约 10% 后回吐；DOJ 调查扩大传闻<b>仅进待证实块</b>，不作定性依据</td></tr>
+<tr><td>CRWV</td><td>CoreWeave</td><td><span class="down">−6.86%</span></td><td>56.60</td><td><span class="up">+0.04%</span></td><td>回吐 11/11 +24.71% 的大部分涨幅；NBIS 财报重燃 AI 基建融资担忧</td></tr>
+<tr><td>POET</td><td>POET Technologies</td><td><span class="down">−6.80%</span></td><td>5.21</td><td><span class="up">+0.38%</span></td><td>光通信小盘回吐</td></tr>
+<tr><td>IREN</td><td>IREN Limited</td><td><span class="down">−6.53%</span></td><td>19.48</td><td><span class="up">+0.10%</span></td><td>加密与 AI 基建双属性，随 BTC −4.16% 回落</td></tr>
+<tr><td>GLXY</td><td>Galaxy Digital</td><td><span class="down">−4.95%</span></td><td>15.18</td><td><span class="up">+0.40%</span></td><td>加密资产链</td></tr>
+<tr><td>ORCL</td><td>甲骨文</td><td><span class="down">−0.99%</span></td><td>127.11</td><td><span class="up">+0.46%</span></td><td>随板块波动</td></tr>
+<tr><td>INTC</td><td>英特尔</td><td><span class="down">−2.08%</span></td><td>61.20</td><td><span class="up">+0.04%</span></td><td>William Blair 指其 Xeon 路线图延迟、供应受限</td></tr>
+<tr><td>ASML</td><td>阿斯麦 ADR</td><td><span class="down">−2.43%</span></td><td>1,497.12</td><td><span class="up">+0.38%</span></td><td>设备链回吐</td></tr>
+<tr><td>ONTO</td><td>Onto Innovation</td><td><span class="down">−2.51%</span></td><td>209.67</td><td><span class="flat">0.00%</span></td><td>盘后无成交报价（UNCH）</td></tr>
+</tbody></table></div>
+<p class="small">半导体盘后普遍为 0.3%–1.4% 的<b>噪声级回补</b>，唯一显著异动为 CBRS（+16.17%，财报驱动）。<b>盘后流动性较低，盘后波动可能放大。</b>以上为基于公开信息的异动提示，不构成个股推荐。</p>
+</section>
+
+<section id="s5">
+<h2>五、医疗健康股收盘与盘后异动 <span class="tag">收盘 16:00 ET / 盘后快照 北京 06:00</span></h2>
+<p class="small">医疗板块<b>整体波动较小、以个股事件驱动为主</b>：XLV −0.59%、XBI −3.27%、NBI −2.30%，大型药企与医疗保险多在 ±1% 内，而高 Beta 生物科技（MRNA −6.97%、SMMT −9.41%）显著更弱。</p>
+<div class="snap">取数快照：收盘 16:00 ET / 盘后 16:12–17:03 EST（北京 11/13 06:00）· 主口径 CNBC restQuote</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>代码</th><th>名称</th><th>收盘涨跌幅</th><th>收盘价</th><th>盘后涨跌幅</th><th>异动原因</th></tr></thead><tbody>
+<tr><td>UNH</td><td>联合健康</td><td><span class="up">+0.54%</span></td><td>405.13</td><td><span class="down">−0.23%</span></td><td>医疗保险相对抗跌，无公司级盘后公告</td></tr>
+<tr><td>BIIB</td><td>百健</td><td><span class="down">−1.15%</span></td><td>250.48</td><td><span class="flat">0.00%</span></td><td><span class="na">暂无精确盘后涨跌幅</span>（UNCH）</td></tr>
+<tr><td>ISRG</td><td>直觉外科</td><td><span class="down">−2.14%</span></td><td>439.89</td><td><span class="flat">0.00%</span></td><td><span class="na">暂无精确盘后涨跌幅</span>（UNCH）；利率敏感高估值器械</td></tr>
+<tr><td>VRTX</td><td>福泰制药</td><td><span class="down">−0.81%</span></td><td>542.62</td><td><span class="flat">0.00%</span></td><td><span class="na">暂无精确盘后涨跌幅</span>（UNCH）</td></tr>
+<tr><td>ABBV</td><td>艾伯维</td><td><span class="down">−0.18%</span></td><td>294.45</td><td><span class="up">+0.65%</span></td><td>盘后快照 16:40 EST，未见公司公告</td></tr>
+<tr><td>LLY</td><td>礼来</td><td><span class="down">−0.70%</span></td><td>1,427.28</td><td><span class="up">+0.35%</span></td><td>「中国批准口服 GLP-1 orforglipron」为单一非权威源，<b>仅进待证实块</b>，不作定性依据</td></tr>
+<tr><td>REGN</td><td>再生元</td><td><span class="down">−0.86%</span></td><td>951.19</td><td><span class="flat">0.00%</span></td><td><span class="na">暂无精确盘后涨跌幅</span>（UNCH）；cemdisiran（gMG）NDA 获 FDA 优先审评、11 月行动日期 <b>具体日期暂未取到</b></td></tr>
+<tr><td>BMY</td><td>百时美施贵宝</td><td><span class="down">−0.94%</span></td><td>62.32</td><td><span class="down">−0.03%</span></td><td>随板块波动</td></tr>
+<tr><td>JNJ</td><td>强生</td><td><span class="up">+1.11%</span></td><td>283.52</td><td><span class="down">−0.03%</span></td><td>防御型大盘药企，板块内最强</td></tr>
+<tr><td>PFE</td><td>辉瑞</td><td><span class="down">−2.11%</span></td><td>28.83</td><td><span class="up">+0.13%</span></td><td>随高 Beta 医药回落</td></tr>
+<tr><td>MRNA</td><td>Moderna</td><td><span class="down">−6.97%</span></td><td>231.35</td><td><span class="down">−0.07%</span></td><td>板块最大跌幅之一，未见公司级公告，<b>催化暂未取到</b></td></tr>
+<tr><td>SMMT</td><td>Summit Therapeutics</td><td><span class="down">−9.41%</span></td><td>15.08</td><td><span class="up">+0.12%</span></td><td>延续 11/11 −6.67% 跌势 <span class="cont">延续异动</span>，无新催化，催化暂未取到</td></tr>
+<tr><td>ALNY</td><td>Alnylam</td><td><span class="down">−2.00%</span></td><td>156.65</td><td><span class="up">+1.53%</span></td><td>11/11 ALN-CIDEB 一期数据后回吐，盘后快照 16:12 EST（较早时点）</td></tr>
+<tr><td>HCA</td><td>HCA 医疗</td><td><span class="down">−1.06%</span></td><td>500.66</td><td><span class="down">−1.13%</span></td><td>盘后快照 16:55 EST，未见公司公告</td></tr>
+<tr><td>DXCM</td><td>Dexcom</td><td><span class="up">+1.30%</span></td><td>81.39</td><td><span class="flat">0.00%</span></td><td>器械板块少数收涨</td></tr>
+<tr><td>CVS</td><td>CVS 健康</td><td><span class="up">+0.30%</span></td><td>89.79</td><td><span class="down">−0.33%</span></td><td>随板块波动</td></tr>
+<tr><td>CI</td><td>信诺</td><td><span class="down">−1.72%</span></td><td>296.27</td><td><span class="flat">0.00%</span></td><td><span class="na">暂无精确盘后涨跌幅</span>（UNCH）</td></tr>
+</tbody></table></div>
+<h3>FDA / PDUFA / 临床 / BD / 政策</h3>
+<div class="card"><div class="ttl">FDA 与药价政策 <span class="cont">延续</span></div><div class="src">来源：Alnylam IR / 公司公告（11/11 已推送）；财联社、Reuters 汇总 · 截至北京 11/13 06:00</div><div class="imp">本交易日<b>未取到</b>新的 FDA 批准、PDUFA 决定、临床数据读出或 BD 交易的一手源公告。延续跟踪项：REGN cemdisiran（重症肌无力）NDA 获 FDA 优先审评、PDUFA 行动日期落在 2026 年 11 月，<b>具体日期暂未取到</b>；ALN-CIDEB（Alnylam / Regeneron）一期 MASLD 数据已于 11/11 推送，本日仅股价回吐。药价 / 医保政策当日<b>暂无</b>新增官方公告。</div><div class="path">影响路径：<b>中性</b>——事件真空期，医疗以利率与个股 Beta 驱动为主；11 月 PDUFA 落地前相关标的仍易跳空。</div></div>
+<div class="tbc"><b>待证实（灰底块，不作异动定性依据）：</b>「中国批准礼来口服 GLP-1 orforglipron」仅见单一二级聚合站（EverHint 11/12），未获公司 IR / NMPA / 权威媒体一手证实；「SMCI 遭 DOJ 调查扩大至涉华走私」同为单一聚合站口径。二者均<b>未证实</b>，不写入影响路径。UNH 拟收购 Surgery Partners 等社区口径本期不再重复。</div>
+<p class="small">以上为基于公开信息的异动提示，不构成个股推荐。</p>
+</section>
+
+<section id="s6">
+<h2>六、全市场涨跌幅较大与成交量活跃个股 <span class="tag">收盘 16:00 ET / 盘后快照 北京 06:00</span></h2>
+<h3>1. 全市场涨跌幅较大个股（非科技 / 医疗）</h3>
+<div class="snap">取数快照：收盘 16:00 ET / 盘后 16:35–17:03 EST（北京 11/13 06:00）· 主口径 CNBC restQuote</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>代码</th><th>名称</th><th>收盘涨跌幅</th><th>收盘价</th><th>盘后涨跌幅</th><th>异动原因</th></tr></thead><tbody>
+<tr><td>CTVA</td><td>Corteva</td><td><span class="down">−24.30%</span></td><td>9.19</td><td><span class="up">+0.85%</span></td><td><b>全市场最大权重跌幅</b> <span class="cont">延续异动</span>：11/11 盘后 Q3 财报已推送，本日为次日兑现；Q3 EPS 0.06 vs 预期 0.10、净销售 15.9 亿 −9% vs 预期 17.7 亿；FY26 调整后 EPS 指引降至 0.76–0.80（分拆后口径，共识 1.64）；拉美有机 −31%；拟计提 1.3–1.4 亿重组费用（新浪 / 格隆汇 / Investing.com 11/12）。Investing.com 报 −21.38% 至 9.55，<b>两源分歧 / 时点差异</b></td></tr>
+<tr><td>LCID</td><td>Lucid Group</td><td><span class="down">−11.31%</span></td><td>3.26</td><td><span class="up">+0.76%</span></td><td>高利率＋高现金流消耗，催化暂未取到</td></tr>
+<tr><td>ACHR</td><td>Archer Aviation</td><td><span class="down">−10.91%</span></td><td>4.33</td><td><span class="up">+0.69%</span></td><td>eVTOL 高 Beta 随小盘回落，催化暂未取到</td></tr>
+<tr><td>OPEN</td><td>Opendoor</td><td><span class="down">−9.52%</span></td><td>1.24</td><td><span class="up">+1.13%</span></td><td>10Y 破 5.1%＋10 月成屋销售 375 万户创 2010 年来最低</td></tr>
+<tr><td>PLUG</td><td>Plug Power</td><td><span class="down">−8.86%</span></td><td>1.24</td><td><span class="flat">0.00%</span></td><td>氢能高 Beta，催化暂未取到</td></tr>
+<tr><td>IONQ</td><td>IonQ</td><td><span class="down">−9.40%</span></td><td>30.86</td><td><span class="up">+0.45%</span></td><td>量子计算链集体回落（QBTS −7.61%、RGTI −7.02%）</td></tr>
+<tr><td>KC</td><td>金山云</td><td><span class="down">−7.75%</span></td><td>7.86</td><td><span class="up">+1.27%</span></td><td>中概云受出口管制拟扩 7 国与 Megaspeed 关联冲击</td></tr>
+<tr><td>IQ</td><td>爱奇艺</td><td><span class="down">−7.41%</span></td><td>0.893</td><td><span class="up">+4.14%</span></td><td>盘后快照 16:25 EST（较早时点）；中概普跌</td></tr>
+<tr><td>BABA</td><td>阿里巴巴</td><td><span class="down">−7.05%</span></td><td>94.36</td><td><span class="up">+0.27%</span></td><td>美拟禁止中企远程访问海外数据中心 AI 芯片（新增 7 国）＋Megaspeed 关联＋11/19 财报前获利了结（Yahoo Finance / The Edge Malaysia 11/12）</td></tr>
+<tr><td>LU</td><td>陆金所</td><td><span class="down">−6.80%</span></td><td>6.58</td><td><span class="flat">0.00%</span></td><td>中概金融 ADR</td></tr>
+<tr><td>MSTR</td><td>Strategy</td><td><span class="down">−6.49%</span></td><td>114.41</td><td><span class="up">+0.08%</span></td><td>MSCI 11 月审查确认剔除其 A 类股、12/1 生效（Investrade / EverHint 11/12）；BTC −4.16%</td></tr>
+<tr><td>MARA</td><td>MARA Holdings</td><td><span class="down">−6.01%</span></td><td>7.20</td><td><span class="up">+0.41%</span></td><td>加密矿企随 BTC 回落</td></tr>
+<tr><td>UAL</td><td>联合航空</td><td><span class="down">−6.02%</span></td><td>111.25</td><td><span class="up">+0.35%</span></td><td><b>航空板块领跌</b>：WTI +2.47% / 布油 +3.21% 抬升燃油成本；第一财经 11/12 指高油价下航司业绩分化</td></tr>
+<tr><td>AAL</td><td>美国航空</td><td><span class="down">−5.60%</span></td><td>13.31</td><td><span class="up">+0.38%</span></td><td>同上；Q3 净亏 2.69 亿（新浪财经 11/13）</td></tr>
+<tr><td>ASTS</td><td>AST SpaceMobile</td><td><span class="down">−5.79%</span></td><td>34.50</td><td><span class="up">+0.67%</span></td><td>商业航天高 Beta 回落</td></tr>
+<tr><td>NIO</td><td>蔚来</td><td><span class="down">−5.86%</span></td><td>3.05</td><td><span class="flat">0.00%</span></td><td>中概新能源车普跌（LI −3.71%、XPEV −3.76%）</td></tr>
+<tr><td>DAL</td><td>达美航空</td><td><span class="down">−5.22%</span></td><td>86.55</td><td><span class="up">+0.30%</span></td><td>油价冲击；11/12 新浪盘中口径 −0.95% 为早盘快照（时点差异，已弃用）</td></tr>
+<tr><td>RDDT</td><td>Reddit</td><td><span class="down">−5.78%</span></td><td>99.55</td><td><span class="up">+0.35%</span></td><td>高 Beta 互联网回落</td></tr>
+<tr><td>HIMS</td><td>Hims &amp; Hers</td><td><span class="down">−5.19%</span></td><td>19.73</td><td><span class="up">+0.63%</span></td><td>11/09 收窄全年营收指引后延续弱势</td></tr>
+<tr><td>COIN</td><td>Coinbase</td><td><span class="down">−4.11%</span></td><td>130.67</td><td><span class="up">+0.28%</span></td><td>加密交易量链，BTC 跌破 7.2 万</td></tr>
+<tr><td>GE</td><td>GE 航空航天</td><td><span class="down">−3.47%</span></td><td>330.86</td><td><span class="up">+0.18%</span></td><td>军工 / 航空产业链，ITA −2.06%</td></tr>
+<tr><td>GM</td><td>通用汽车</td><td><span class="down">−2.98%</span></td><td>86.25</td><td><span class="flat">0.00%</span></td><td>利率敏感耐用消费</td></tr>
+<tr><td>F</td><td>福特</td><td><span class="down">−2.86%</span></td><td>11.90</td><td><span class="up">+0.16%</span></td><td>同上</td></tr>
+<tr><td>DBGI</td><td>Digital Brands Group</td><td><span class="up">+39.63%</span></td><td>0.204</td><td><span class="down">−5.34%</span></td><td>微盘极端波动，<b>催化暂未取到</b></td></tr>
+<tr><td>CJMB</td><td>Callan JMB</td><td><span class="up">+22.00%</span></td><td>0.3771</td><td><span class="down">−1.88%</span></td><td>微盘，催化暂未取到</td></tr>
+<tr><td>REED</td><td>Reed's Inc</td><td><span class="up">+14.61%</span></td><td>2.04</td><td><span class="na">暂无</span></td><td>盘后时间戳 08:37 EST 为次日盘前残留，<b>已丢弃</b></td></tr>
+<tr><td>ASND</td><td>Ascendis Pharma</td><td><span class="up">+3.00%</span></td><td>267.07</td><td><span class="flat">0.00%</span></td><td>盘前财报，实际数字暂未取到</td></tr>
+<tr><td>CEG</td><td>Constellation Energy</td><td><span class="up">+2.79%</span></td><td>282.40</td><td><span class="down">−0.11%</span></td><td>AI 数据中心电力主题</td></tr>
+<tr><td>OXY</td><td>西方石油</td><td><span class="up">+2.03%</span></td><td>58.40</td><td><span class="flat">0.00%</span></td><td>油价大涨，能源板块领涨</td></tr>
+<tr><td>XOM</td><td>埃克森美孚</td><td><span class="up">+1.84%</span></td><td>169.78</td><td><span class="up">+0.03%</span></td><td>同上</td></tr>
+<tr><td>SMX</td><td>SMX</td><td><span class="down">−56.75%</span></td><td>4.84</td><td><span class="flat">0.00%</span></td><td>微盘连续极端波动 <span class="cont">延续异动</span>，催化暂未取到</td></tr>
+<tr><td>INLF</td><td>INLIF Ltd</td><td><span class="down">−41.28%</span></td><td>0.411</td><td><span class="up">+2.19%</span></td><td>微盘，催化暂未取到</td></tr>
+<tr><td>OMH</td><td>Ohmyhome</td><td><span class="down">−36.75%</span></td><td>5.06</td><td><span class="down">−5.34%</span></td><td>微盘，催化暂未取到</td></tr>
+<tr><td>RAYA</td><td>Erayak Power</td><td><span class="down">−25.19%</span></td><td>0.48</td><td><span class="down">−2.33%</span></td><td>微盘，催化暂未取到</td></tr>
+</tbody></table></div>
+<p class="small">全市场最大涨幅集中在<b class="up">能源（油服 / 综合油气）与少数微盘题材</b>；最大跌幅集中在<b class="down">中概 ADR（出口管制）、加密链（BTC 与 MSCI 剔除）、航空（燃油成本）、利率敏感地产 / 耐用消费、农业化工（CTVA 指引）</b>等事件冲击板块。微盘极端波动催化多暂未取到，仅列价格、不作定性。</p>
+
+<h3>2. 成交量活跃个股</h3>
+<div class="snap">取数快照：收盘 16:00 ET（11/12 EST）· CNBC 全日成交量快照自算排序 · 北京 11/13 06:00 整理</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>代码</th><th>名称</th><th>成交量（股）</th><th>收盘涨跌幅</th><th>盘后涨跌幅</th></tr></thead><tbody>
+<tr><td>NVDA</td><td>英伟达</td><td>638,548,259</td><td><span class="down">−4.34%</span></td><td><span class="up">+0.37%</span></td></tr>
+<tr><td>SMCI</td><td>超微电脑</td><td>104,632,756</td><td><span class="down">−11.30%</span></td><td><span class="up">+1.27%</span></td></tr>
+<tr><td>SHFS</td><td>SHF Holdings</td><td>97,015,350</td><td><span class="down">−8.16%</span></td><td><span class="up">+4.00%</span></td></tr>
+<tr><td>GRAB</td><td>Grab Holdings</td><td>94,803,321</td><td><span class="down">−2.70%</span></td><td><span class="down">−0.62%</span></td></tr>
+<tr><td>CRWV</td><td>CoreWeave</td><td>93,552,304</td><td><span class="down">−6.86%</span></td><td><span class="up">+0.04%</span></td></tr>
+<tr><td>INTC</td><td>英特尔</td><td>72,385,915</td><td><span class="down">−2.08%</span></td><td><span class="up">+0.04%</span></td></tr>
+<tr><td>IREN</td><td>IREN Limited</td><td>62,476,701</td><td><span class="down">−6.53%</span></td><td><span class="up">+0.10%</span></td></tr>
+<tr><td>CTVA</td><td>Corteva</td><td>62,113,879</td><td><span class="down">−24.30%</span></td><td><span class="up">+0.85%</span></td></tr>
+<tr><td>NOK</td><td>诺基亚</td><td>55,139,224</td><td><span class="down">−1.90%</span></td><td><span class="flat">0.00%</span></td></tr>
+<tr><td>NU</td><td>Nu Holdings</td><td>54,241,390</td><td><span class="down">−3.98%</span></td><td><span class="up">+2.02%</span></td></tr>
+<tr><td>AAL</td><td>美国航空</td><td>54,038,124</td><td><span class="down">−5.60%</span></td><td><span class="up">+0.38%</span></td></tr>
+<tr><td>NBIS</td><td>Nebius Group</td><td>51,058,309</td><td><span class="down">−16.84%</span></td><td><span class="up">+0.75%</span></td></tr>
+</tbody></table></div>
+<p class="small">以上为基于公开信息的异动提示，不构成个股推荐。</p>
+</section>
+
+<section id="s7">
+<h2>七、盘后财报与公司新闻 <span class="tag">美东收盘后 → 北京 11/13 06:00</span></h2>
+<p class="small">按重要性排序。<b>盘后流动性较低，盘后波动可能放大</b>；盘后报价为美东盘后时段快照、截至北京时间 06:00，<b>不得写成收盘价或次日盘前价</b>。</p>
+
+<div class="card">
+<div class="ttl">1. Cerebras Systems（CBRS）Q3 FY26 — 盘后 <span class="up">+16.17%</span>（113.55，17:03 EST 快照）<span class="new">新增</span></div>
+<div class="src">来源：公司财报声明 / MarketDash、Bloomberg（Stock Movers 11/12）、财联社 11/13 · 盘后 16:00–17:06 EST</div>
+<div class="imp">Q3 每股亏损 <b>0.67 美元</b>（共识亏 0.14）、营收 <b>2.108 亿美元</b>（共识 2.147 亿），<b>双 miss</b>；但 GAAP 云收入同比 <b>+265%</b>、核心云收入 1.449 亿 <b>+272%</b>。上调 FY26 营收指引至 <b>9.40–9.60 亿</b>（共识 8.87 亿）；Q4 营收指引约 <b>3.20 亿</b>，远超彭博共识 2.712 亿。CEO Andrew Feldman 称将持续拓展直销 / Cerebras Cloud / 第三方云的接入方式。收盘 97.75 −3.29%，年内至收盘仍跌约 47%。</div>
+<div class="path"><b>影响路径：利多（AI 芯片替代逻辑）／利空（当季盈利质量）</b>——Q4 与全年指引大幅超预期，为「英伟达竞争者受益于其动荡」提供订单侧证据，是当日最大盘后变量；但每股亏损远超预期提示毛利率与费用压力。<b>两源分歧（盘后时点差异）</b>：CNBC 17:03 +16.17% / 17:06 +16.61%，MarketDash +12.92%（110.38）、彭博约 +10%，优先采用 CNBC 17:03 EST 主口径。<b>电话会时点暂未取到</b>。涉及板块：AI 加速芯片 / ASIC / 云计算。</div>
+</div>
+
+<div class="card">
+<div class="ttl">2. 思科（CSCO）Q1 FY27 — 收盘 <span class="up">+1.24%</span>（102.01）｜盘后 <span class="up">+0.97%</span>（103.00，17:03 EST）<span class="new">新增</span></div>
+<div class="src">来源：Cisco IR / PR Newswire（11/12 盘后，一手源）、Yahoo Finance、财联社 / 东方财富 11/13、Bloomberg Stock Movers · 财报后 16:30 ET 电话会</div>
+<div class="imp">Q1 营收 <b>185 亿美元 +24%</b>（纪录，共识 181.1–181.2 亿）、GAAP EPS <b>1.14 +58%</b>、non-GAAP EPS <b>1.40 +40%</b>，为 <b>15 年来最强营收与 non-GAAP EPS 增速</b>；non-GAAP 营业利润率 37.8% 创纪录，各区域与客户市场均双位数增长。Q2 指引营收 180–182 亿、non-GAAP EPS <b>1.34–1.36</b>（高于市场预估 1.23）；上调 FY27 营收至 <b>748–758 亿</b>、non-GAAP EPS 至 <b>5.47–5.53</b>；<b>将超大规模客户 AI 基建收入预期上调至 FY27 90 亿美元</b>（FY26 约 40 亿的两倍以上）。CEO Robbins 称处于「多年网络超级周期的极早期」。</div>
+<div class="path"><b>影响路径：利多（AI 网络需求扩散）</b>——为「AI 支出正从 GPU 向网络 / 交换扩散」提供一手业绩证据，外溢至 ANET / CIEN / CLS / APH；同时上调 FY27 指引缓解「订单前置 + 低毛利硬件占比」担忧（大摩 11/05 曾降至 Equal-weight）。<b>两源分歧（盘后时点差异，差异 &gt; 1 个百分点）</b>：CNBC 17:03 EST +0.97%、17:06 EST <b>−0.30%</b>（101.70），而财联社 / 东方财富报「盘后一度涨超 8%」、彭博 +5.5%、Yahoo 页显 +4.60%；<b>优先采用 CNBC 17:03 EST 主口径并明确标注</b>，媒体高点属财报发布后瞬时冲高、盘后薄量下快速回吐。<b>16:30 ET 电话会已开始 / 进行中</b>。涉及板块：AI 网络 / 企业设备 / 光通信。</div>
+</div>
+
+<div class="card">
+<div class="ttl">3. 应用材料（AMAT）Q4 FY26 — 收盘 <span class="down">−3.58%</span>（380.95）｜盘后 <span class="up">+0.28%</span>（382.00，17:03 EST）<span class="new">新增</span></div>
+<div class="src">来源：Applied Materials IR / SEC EDGAR 8-K 附件 99.1（11/12，一手源）、网易 / 新浪财经 11/13、The Stock Observer · 盘后 16:00–17:06 EST</div>
+<div class="imp">Q4 营收 <b>104.1 亿美元 +53%</b>（纪录，共识 103 亿）、GAAP EPS 3.40 +43%、<b>non-GAAP EPS 4.16 +92%</b>（共识 4.06）；GAAP / non-GAAP 毛利率 50.4% / 50.6%。季度经营现金流 33.0 亿、自由现金流 26 亿，回购 20 亿（八年来最大单季）＋分红 4.21 亿。FY26 营收 344.5 亿 +21%。<b>Q1 FY27 指引营收约 111 亿 ±5 亿</b>（共识 108.9 亿）、non-GAAP EPS 4.15–4.55（共识 4.20）。CEO Dickerson 称 2026 日历年半导体系统业务增速将超 40%；DRAM / HBM、先进逻辑、先进封装驱动，<b>中国营收占比在出口管制下继续下降</b>。</div>
+<div class="path"><b>影响路径：利多（半导体设备链）</b>——超预期指引缓解「存储投资激增后设备订单见顶」担忧，外溢至 LRCX / KLAC / MU / 存储链；中国占比下降提示地缘结构性约束仍在。媒体报「盘后一度上涨约 3%」（网易 / 新浪 11/13），CNBC 17:03 +0.28%、17:06 +0.54%，属<b>盘后时点差异</b>，优先采用主口径。<b>电话会时点暂未取到</b>。涉及板块：晶圆制造设备 / HBM / 先进封装。</div>
+</div>
+
+<div class="card">
+<div class="ttl">4. 英伟达（NVDA）— 盘后 <span class="up">+0.37%</span>（166.80，17:03 EST）｜11/17 财报按原计划 <span class="new">新增</span></div>
+<div class="src">来源：NVIDIA IR / SEC 8-K（11/12）、央视财经 / 中新网 11/12 · 截至北京 11/13 06:00</div>
+<div class="imp">收盘后<b>未取到</b>公司级新增公告；当日 CEO 辞任公告为盘中事件（详见八）。央视财经 11/12 确认公司将<b>按原定计划于美东 11/17 13:20 PT 左右发布 FY27Q3 财报并召开电话会</b>，临时 CEO Colette Kress 与董事会主席 Harvey C. Jones 的表态成焦点。</div>
+<div class="path"><b>影响路径：中性偏变量</b>——盘后小幅回补不构成方向性信号；11/17 从「单季业绩事件」升级为「业绩＋新领导层首次公开指引」双重事件，隐含波动可能被低估。<b>盘后波动可能放大</b>。涉及板块：AI 算力全链。</div>
+</div>
+
+<div class="card">
+<div class="ttl">5. 其他盘后公告与财报（实际数字多暂未取到）</div>
+<div class="src">来源：CNBC restQuote 盘后快照（16:25–17:03 EST）、公司 IR 日历 · 截至北京 11/13 06:00</div>
+<div class="imp">
+• <b>NU（Nu Holdings）</b>盘后 <span class="up">+2.02%</span>（12.07）：盘前 Q3 财报，实际业绩数字 <span class="na">暂未取到</span>，不作定性。<br>
+• <b>FNV（Franco-Nevada）</b>盘后 <span class="up">+0.12%</span>（248.01）：11/11 盘后财报、11/12 08:00 ET 电话会已举行，业绩数字 <span class="na">暂未取到</span>。<br>
+• <b>IQ（爱奇艺）</b>盘后 <span class="up">+4.14%</span>（0.93，16:25 EST 快照，时点较早）：未见公司级盘后公告，不作定性。<br>
+• <b>DDOG（Datadog）</b>盘后 <span class="up">+2.28%</span>（188.66，16:50 EST）、<b>AMPX</b> +1.80%、<b>AEHL</b> +2.68%、<b>SHFS</b> +4.00%：均为盘后薄量报价，<b>催化暂未取到</b>。<br>
+• <b>SPCE（Virgin Galactic）</b>盘后 <span class="down">−1.87%</span>（2.62）、<b>GRAB</b> −0.62%、<b>CKX</b> −2.71%：小型财报 / 公告实际数字 <span class="na">暂未取到</span>。<br>
+• 权重 ETF 盘后小幅回补：SPY +0.06%、QQQ +0.06%、DIA +0.07%、IWM +0.04%、SMH +0.42%、SOXX +0.28%、XLK +0.16%。
+</div>
+<div class="path"><b>影响路径：中性</b>——除 CBRS / CSCO / AMAT 外无大型权重财报；盘后薄量报价不代表次日开盘价。<b>盘后波动可能放大。</b>涉及板块：数字银行 / 版权金 / 中概 / 可观测性 / 商业航天。</div>
+</div>
+<div class="tbc"><b>待证实 / 待发布灰底块：</b>① CBRS、AMAT、NU、FNV、SPCE 电话会具体时点与电话会增量表述（如 2027 融资 / 中国出口管制口径）<b>暂未取到</b>；② CSCO 媒体「盘后一度涨超 8%」与主口径 +0.97% 的差异需在次日开盘后以成交验证；③ 英伟达永久 CEO 遴选进展、董事会独立调查结论 <b>待发布</b>；④ 11/13 盘前 / 盘后重点财报名单<b>暂未取到</b>权威确认，日历以公司 IR 最终公告为准。以上均不写入影响路径或异动定性依据。</div>
+</section>
+
+<section id="s8">
+<h2>八、全天 5–10 条有价值信息 <span class="tag">美东 11/12 9:30–16:30 及盘后至北京 06:00</span></h2>
+<p class="small">已与 memory.md 最近 5 个交易日（11/04、11/05、11/06、11/09、11/10、11/11）已推送清单比对：重复主题剔除，仅写边际变化并标 <span class="new">新增</span>；连续异动无新催化标 <span class="cont">延续异动</span>。</p>
+
+<div class="card">
+<div class="ttl">1. 黄仁勋辞任英伟达 CEO / 总裁 / 董事，即刻生效 <span class="new">新增</span> <span class="pill var">变量</span></div>
+<div class="src">来源：<b>NVIDIA IR / SEC EDGAR 8-K 一手源（11/12）</b>、央视新闻 / 中新网 / CGTN / Reuters（11/12）· 盘中</div>
+<div class="imp">董事会宣布黄仁勋辞去总裁、CEO 及董事职务，即刻生效；<b>CFO Colette Kress 任临时 CEO</b>（继续兼任 EVP / CFO），<b>Harvey C. Jones 出任首任董事会主席</b>，启动内部＋外部继任者遴选。董事会称运营、客户承诺与产品路线图预期不中断；Kress 2013 年 9 月加入，此前在思科、微软等任财务岗位近 25 年。NVDA 开盘一度 <b>−13%~14%</b>（2025 年 1 月以来最大单日跌幅）、市值一度跌破 4 万亿美元（2025 年 7 月以来首次），收 −4.34% 至 166.19，<b>市值蒸发约 1,817–1,820 亿美元（约 1.2 万亿元）</b>，成交 6.39 亿股全场第一；ORTEX 称空头账面盈利约 38 亿美元。中方外交部 11/12 表示坚决反对泛化国家安全概念、划设歧视性清单，并敦促美方勿以涉华间谍指控为由加码技术限制。</div>
+<div class="path"><b>值得关注的原因</b>：这是 memory 中 11/08「董事会独立调查」→ 11/09「股东集体诉讼」→ 11/11「评级下调潮」治理风险链条的<b>质变落地</b>，从"传闻 / 法律风险"升级为"关键人变更已发生"；影响持续性取决于继任者人选与 11/17 财报指引，而非单日情绪。<b>涉及板块</b>：AI 算力全链、GPU vs ASIC 竞争格局、半导体出口政策、中概云。</div>
+</div>
+
+<div class="card">
+<div class="ttl">2. 美商务部拟将 AI 芯片出口管制扩至 7 国，纳入「远程访问」 <span class="new">新增</span> <span class="pill fund">监管</span></div>
+<div class="src">来源：The Information（11/11 首发，援引 2 名知情人士）、中央社 / 中时新闻网 / 星岛头条 / 新浪财经（11/12 转载）、参议员 Michael Bennet 11/11 致函、外交部 11/12 记者会 · 全天</div>
+<div class="imp">据报道，商务部 BIS 正与其他部门协商、最快本月公布新规：<b>禁止中国 AI 企业通过第三国数据中心远程访问先进 AI 芯片</b>，管制国家新增 <b>新加坡、马来西亚、泰国、印尼、巴西、挪威、南非</b> 7 国；Blackwell 及以上级别芯片输往上述国家需事前许可，买方须申报收货对象与用途并接受持续监控，远程访问与走私同样适用。美企运营的数据中心若明确限制禁运国远程访问可豁免，但须履行申报义务。参议员 Bennet 11/11 点名 Megaspeed 在马来 / 印尼子公司自 2023 年购入至少 <b>46 亿美元</b>英伟达先进芯片（含未获批对华出口的 Blackwell）。<b>该规则尚未正式发布</b>。</div>
+<div class="path"><b>值得关注的原因</b>：把「芯片跨境算力租赁」这一现有出口管制的漏洞纳入监管，是对中概云与东南亚数据中心的<b>结构性约束</b>而非单日情绪；当日 BABA −7.05%、KC −7.75%、IQ −7.41%、HXC −3.09%、恒生科技承压。<b>最终条款、生效时点与豁免范围待发布</b>，持续性强但需以官方文本为准。<b>涉及板块</b>：中概云 / AI、东南亚数据中心、GPU 出口链、国产算力。</div>
+</div>
+
+<div class="card">
+<div class="ttl">3. 250 亿美元 30 年期国债拍卖需求疲软、10Y 有效站上 5.1% <span class="new">新增·兑现前日预警</span> <span class="pill down">利空</span></div>
+<div class="src">来源：美国财政部拍卖结果 / 新浪财经 · 环球市场播报、每日经济新闻、东方财富（11/13 北京）、新浪财经纽约尾盘（11/13）· 13:00 ET 拍卖 / 纽约尾盘</div>
+<div class="imp">30 年期拍卖<b>得标利率 5.441%</b>，高于投标截止时发行前交易收益率 5.437%（尾部）；<b>投标倍数 2.36</b>，低于前次 2.54 与过去六次均值 2.37；一级交易商获配升至 11.4%，间接投标人（海外央行等）降至 68.1%，直接投标人 20.5%。纽约尾盘 <b>10Y +12.09bp 至 5.1129%、2Y +12.68bp 至 4.8645%、30Y +8.64bp 至 5.4388%</b>；10Y TIPS 实际收益率 +9.10bp 至 2.8509%。</div>
+<div class="path"><b>值得关注的原因</b>：<b>精确兑现 11/11 简报「范式」观点的预警</b>——「若 10Y 有效站上 5% 并向 5.1% 上行，高杠杆 AI 基建与住宅、REITs 同步承压」；本日 IWM −1.64%、XHB −1.73%、CRWV −6.86%、NBIS −16.84%、TLT −1.48% 同步验证。长端供给吸收能力成为 12 月 FOMC 前的持续约束。<b>涉及板块</b>：利率路径、小盘、地产 / REITs、高杠杆 AI 基建、长久期资产。</div>
+</div>
+
+<div class="card">
+<div class="ttl">4. 10 月成屋销售创 2010 年来最低、初请失业金 20 万略超预期 <span class="new">新增</span> <span class="pill neutral">中性</span></div>
+<div class="src">来源：全美房地产经纪人协会（NAR）/ 美国劳工部（DOL），财联社、每日经济新闻、东方财富（11/12）· 08:30 ET / 10:00 ET</div>
+<div class="imp">美国 10 月成屋销售总数年化 <b>375 万户</b>（预期 385 万，前值由 399 万<b>修正为 397 万</b>），<b>跌至 2010 年以来最低水平</b>；上周初请失业救济人数 <b>20.0 万</b>（预期 19.5 万，前值 18.9 万），为 10 月 CPI 后首份就业数据，略高于预期但未显著恶化。</div>
+<div class="path"><b>值得关注的原因</b>：地产需求对 5% 以上房贷利率的弹性已被数据确认，XHB −1.73% / OPEN −9.52% 当日兑现；但两份数据均<b>未改变 12 月加息定价</b>（通胀仍是主导变量），故对指数的边际影响有限，属"结构性走弱、非新冲击"。<b>涉及板块</b>：住宅建筑、建材、REITs、区域银行、房贷链。</div>
+</div>
+
+<div class="card">
+<div class="ttl">5. 12 月加息定价与票委口径分歧 <span class="cont">延续·新增边际</span> <span class="pill watch">关注</span></div>
+<div class="src">来源：CME FedWatch（经中证网 / 同花顺 / 证券时报 11/12 转引）、TradingKey / Mitrade、Hedgwatch / Markets.com、Reuters（11/12）；高盛 / 德银 / 美银 / 花旗 / 渣打研报（澎湃 11/12）；财联社 11/12 · 全天</div>
+<div class="imp"><b>两源分歧（统计口径与时点差异，差异 &gt; 1 个百分点）</b>：中证网 / 同花顺 / 证券时报 11/12 盘中引 CME 报「12 月维持不变 0%、<b>+25bp 59.6%、+50bp 10.4%</b>」（单次会议口径，并列到明年 1 月累计 +50bp 63.1%）；TradingKey / Mitrade 11/12 引 CME 报「<b>+25bp 90.8%、+50bp 9.2%</b>」，Hedgwatch / Markets.com 报 89% / 11%，Reuters 报约 87%。与 11/11 简报 90.9% 延续一致，<b>主口径采用「12 月加息概率约 90%、其中 50bp 约 9%–11.6%」</b>，前者 59.6% 疑为分项或时点差异，已标注不采信为总概率。基本面：高盛将路径上调为 12 月与 2027/3 各 +25bp、首次降息推迟至 2027/12；德银更鹰；美银 / 花旗 / 渣打称 50bp 风险上升；沃勒 11/10 称核心 CPI ≥0.3% 应考虑 50bp，洛根重申至少再加两次，古尔斯比称 CPI「近乎令人不安」，保尔森称渐进收紧仍合适。<b>11/12 五位票委讲话</b>（北京 22:00 哈马克、23:00 巴尔、00:30 古尔斯比、02:10 戴利、07:30 威廉姆斯），市场聚焦偏鸽的威廉姆斯；<b>截至北京 06:00 其 07:30 讲话尚未开始，具体表态暂未取到</b>。</div>
+<div class="path"><b>值得关注的原因</b>：11/13 PPI 是 12 月 FOMC 前最后通胀窗口，50bp 定价的小幅抬升（由 11/10 的 11.6% 附近）是长端利率上行的直接来源；定价对 PPI 的敏感度高于成屋 / 初请。<b>涉及板块</b>：利率路径、美元、贵金属、成长股估值。</div>
+</div>
+
+<div class="card">
+<div class="ttl">6. 特朗普「不需要与伊朗达成协议」＋霍尔木兹油轮触雷 → 油价大涨、黄金跌至一年多低点 <span class="new">新增·方向反转</span> <span class="pill up">利好能源</span> <span class="pill down">利空贵金属</span></div>
+<div class="src">来源：央视新闻 / 财联社（11/12 特朗普 Truth Social 表态）、21 世纪经济报道 / 央视（伊朗革命卫队）、Reuters / 优分析 / 每日经济新闻（11/12 商品收盘）· 盘中至收盘</div>
+<div class="imp">特朗普 11/12 发文称「我们不需要与伊朗达成协议，那样的日子早已过去」，并称已掌握伊朗数千亿美元资金、「控制了他们的海峡」（霍尔木兹）；伊朗革命卫队海军称前一晚<b>两艘超级油轮（合计载超 400 万桶原油）在霍尔木兹触碰水雷爆炸、被迫停航</b>；伊朗最高国安委秘书雷扎伊称浓缩铀「一个原子也不运出」、拟建波斯湾八国联盟。结果：WTI <b>+2.47%</b> 至 88.67、布伦特 <b>+3.21%</b> 至 95.74、天然气 +4.73%；<b>现货金约 −2.7%~3% 至 3,880 美元、触及 2025 年 10 月以来最低</b>，COMEX 金 −3.01%、银 −3.96%、GDX −3.95%；美元指数逼近 19 个月高位。</div>
+<div class="path"><b>值得关注的原因</b>：与 11/09–11/11 的「美伊缓和 → 供应过剩 → 油价二次暴跌 → 压低通胀与加息必要性」叙事<b>方向反转</b>——本日变为「和平希望消退 → 能源通胀担忧 → 加息定价与美元走强 → 压制贵金属」。黄金下跌主因已不是地缘避险，而是实际利率与美元，故与油价同向的概率下降。<b>涉及板块</b>：能源 / 油服、航空（成本）、贵金属与金矿、通胀预期。</div>
+</div>
+
+<div class="card">
+<div class="ttl">7. AMD / AVGO 逆势大涨，William Blair 上调 AMD、下调 NVDA <span class="new">新增</span> <span class="pill up">利好</span></div>
+<div class="src">来源：William Blair 研报（分析师 Sebastien Naji）经财联社 11/12、재경일보 / Bloomberg Stock Movers 转述；Investrade 11/12 统计 · 盘中</div>
+<div class="imp">William Blair 将 <b>AMD 由「与大盘持平」上调至「跑赢大盘」</b>，同时将 <b>NVDA 由「跑赢大盘」下调至「与大盘持平」</b>，理由：英伟达面临更严审查与潜在领导层真空，AMD 受益于定制项目与 CPU attach，且 Intel Xeon 服务器路线图持续延迟与供应受限。AMD 收 <b>+5.86%</b> 至 585.30、AVGO <b>+5.54%</b>、ANET +5.06%、CLS +4.57%、SWKS +2.73%；Investrade 统计至少五家投行（OPCO、KeyBanc、Evercore、William Blair、Bernstein）下调 NVDA 评级。彭博称「资金在 AI 复合体内移动而非离开」。</div>
+<div class="path"><b>值得关注的原因</b>：把 11/11「半导体方向反转（ASIC / 代工逆势）」推进为<b>由关键人变更驱动的结构性替代交易</b>，且首次有卖方明确以「领导层真空」为评级依据；SOX 仅 −0.54% 与 NVDA −4.34% 的背离由此解释。持续性取决于 11/17 NVDA 财报与继任者信号，属可反转的事件驱动。<b>涉及板块</b>：ASIC / CPU、AI 网络、服务器代工、GPU 竞争格局。</div>
+</div>
+
+<div class="card">
+<div class="ttl">8. AI 基建融资担忧再起：NBIS −16.84% vs 11/11 CRWV +24.71% <span class="new">新增·方向反转</span> <span class="pill down">利空</span></div>
+<div class="src">来源：Nebius 股东信 / 公司财报（11/12 盘前，经智通财经、腾讯新闻转述）、东方财富 11/13、Investrade 11/12 · 盘前</div>
+<div class="imp">NBIS Q3 营收 <b>9.808 亿美元 +571%</b>（超共识约 9.075 亿 8%）、调整后 EBITDA 4.658 亿（预期 3.574 亿）、调整后净利 9,090 万（预期亏 2.714 亿）、<b>营业利润转正 5,040 万</b>；但 GAAP 持续经营净亏 3,750 万（利息支出 1.125 亿＋可转债促转一次性费用 4,950 万）。指引成「双刃剑」：<b>2026 全年营收落在 30–34 亿区间低端</b>（低于预期约 33.7 亿）、2027 营收 120–130 亿（约为 2026 四倍）、<b>2027 资本开支 400–450 亿美元</b>；前三季 capex 154.3 亿，总资产由 124.3 亿增至 387.4 亿、非流动债务 140 亿。管理层称客户以更长合约、更高价、更多预付款锁定产能，预付款覆盖相关合约 capex <b>100% 以上</b>（Q2 为 50%–60%），合同负债增 78.3 亿，并预计预付款＋投资级合约资产抵押融资覆盖 2027 capex 的 75%–85%；Databricks / Datadog / Palantir / Snowflake 首次签多年协议。NBIS 收 <b>−16.84%</b>（7 月以来最差单日），CRWV −6.86%、SMCI −11.30%、IREN −6.53%。</div>
+<div class="path"><b>值得关注的原因</b>：11/11「CRWV 融资担忧缓解 → AI 需求侧被单点验证 → 全链空头回补」的<b>单轨乐观被打断</b>，需求侧超预期与融资体量再度同框；11/12 长端利率破 5.1% 使「400–450 亿 capex」的贴现压力被重新定价。持续性强，是 11/17 NVDA 财报前 AI 基建链的主要约束。<b>涉及板块</b>：Neocloud、AI 数据中心、电力、GPU 租赁、高收益债。</div>
+</div>
+
+<div class="card">
+<div class="ttl">9. 中概与加密双杀、MSTR 被 MSCI 剔除 <span class="cont">延续·新增催化</span> <span class="pill down">利空</span></div>
+<div class="src">来源：Yahoo Finance / The Edge Malaysia / 21 财经（11/12）、MSCI 11 月指数审查结果（经 Investrade / EverHint 11/12 转述）· 全天</div>
+<div class="imp">memory 11/09、11/11 已连续推送「中概走弱 / 加密逆势」，本日<b>仅写新增催化</b>：① 美拟扩大出口管制 7 国＋Megaspeed 关联使中概云算力获取承压，BABA −7.05%（Yahoo / The Edge 指芯片获取担忧，Q2 FY27 财报 11/19、平头哥 T-Head 拟赴港分拆）、HXC −3.09%、KWEB −3.21%、KC −7.75%、IQ −7.41%、NIO −5.86%；② <b>MSCI 11 月审查确认将 MSTR 剔除基准指数、12/1 生效</b>，MSTR −6.49%、BTC −4.16% 跌破 7.2 万、ETH −3.17%、24h 全网超 8 万人爆仓、COIN −4.11%、MARA −6.01%、IBIT −4.45%。</div>
+<div class="path"><b>值得关注的原因</b>：中概下跌驱动由「政策 / 情绪」升级为「算力供给的制度性约束」，加密链则叠加被动资金流出（MSCI 剔除）这一可日历化的技术性冲击；二者均在 11/19 BABA 财报与 12/1 MSCI 生效前有明确验证点。<b>涉及板块</b>：中概 ADR、加密与矿企、东南亚数据中心、港股科技。</div>
+</div>
+
+<div class="card">
+<div class="ttl">10. Corteva（CTVA）次日兑现 −24.30% <span class="cont">延续异动</span> <span class="pill down">利空</span></div>
+<div class="src">来源：Corteva IR / Q3 演示材料（Investing.com 11/12）、格隆汇 / 新浪财经 / Benzinga（11/12 盘前）、Investrade 11/12 · 11/12 全日＋10:30 ET 电话会</div>
+<div class="imp">11/11 简报已推送其盘后财报与指引下调（盘后 −6.34%），本日<b>仅写新增信息</b>：全日收 <b>−24.30% 至 9.19</b>（Investing.com 报 −21.38% 至 9.55，<b>两源分歧 / 时点差异</b>），成交 6,211 万股；Q3 持续经营调整后 EPS <b>0.06</b>（预期 0.10，−57%）、净销售 15.9 亿 −9%（预期 17.7 亿）；<b>FY26 调整后 EPS 指引降至 0.76–0.80</b>（分拆后口径，共识 1.64；原 3.60–3.80 为分拆前口径）、调整后 EBITDA 11–11.25 亿；<b>拉美有机销售 −31%</b>（巴西渠道库存高企、延迟采购、高利率）；拟计提 1.3–1.4 亿净税前重组费用；宣布分拆种子业务后首次季度股息。</div>
+<div class="path"><b>值得关注的原因</b>：为「新兴市场农业敞口＋分拆后口径重估」的复合冲击，属个股事件而非板块系统风险；亦是本日材料板块官方口径 −1.49% 领跌的主要贡献。<b>涉及板块</b>：农业化工、种子 / 农化、新兴市场消费。</div>
+</div>
+
+<div class="tbc"><b>待证实（灰底块，不写入影响路径或异动定性依据）：</b>① 黄仁勋与 Megaspeed 前高管关系的相关情报指控（媒体援引情报评估，未经独立核实，中国外交部 11/09 已明确否认）；② 美国商务部 7 国管制<b>最终条款 / 生效时点</b>（媒体报道拟议规则，尚未正式发布）；③ 黄仁勋 11/18 国会听证、英伟达永久 CEO 人选；④ Anthropic IPO 最终定价 / 挂牌日（11/18 定价、11/19 挂牌为媒体口径，估值 1.4 万亿为讨论区间）；⑤ SpaceX 拟投 740 亿美元建 AI 超算园区、礼来 orforglipron 中国获批、SMCI 遭 DOJ 调查扩大——均为单一二级聚合站口径，<b>未证实</b>；⑥ 微盘极端波动（SMX −56.75%、INLF −41.28%、OMH −36.75%、DBGI +39.63%）催化<b>暂未取到</b>；⑦ 11/12 五位票委讲话中威廉姆斯（北京 07:30）尚未开始，表态<b>待发布</b>。</div>
+</section>
+
+<section id="s9">
+<h2>九、次日关注与风险提示 <span class="tag">11/13（周五）及后续</span></h2>
+<h3>1. 次日 / 下一交易日关注日历</h3>
+<div class="snap">日历来源：BLS / 美联储 / 公司 IR 日程，经华尔街见闻早餐、微信盘前早报、TradingKey / Hedgwatch（11/12）汇总 · 均为 ET，括号内为北京时间</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>时间（ET）</th><th>事件</th><th>预期 / 前值</th><th>重要性</th><th>备注</th></tr></thead><tbody>
+<tr><td>11/13 08:30（21:30）</td><td><b>美国 10 月 PPI</b></td><td>环比 +0.4% / 前值 +1.3%；核心 +0.3% / 前值 +0.7%；同比 +6.6% / 前值 +6.3%；核心同比 +5.0% / 前值 +5.0%</td><td>高</td><td><b>12 月 FOMC 前最后通胀窗口</b>；Dow Jones 调查。若 headline ≥0.6% 或核心 ≥0.4%，50bp 定价升温；部分 PPI 分项直接进入 PCE</td></tr>
+<tr><td>11/13 10:50（23:50）</td><td>美联储理事鲍曼监管讨论</td><td>—</td><td>中</td><td>监管口径，非利率</td></tr>
+<tr><td>11/13 19:00（11/14 08:00）</td><td>美联储副主席杰斐逊讲话</td><td>「生产率之谜与宏观经济」</td><td>中</td><td>AI 生产率与货币政策含义</td></tr>
+<tr><td>11/13 约下午（北京）</td><td>中国 10 月社融 / 新增人民币贷款 / M2</td><td><span class="na">预期暂未取到</span></td><td>中</td><td>人民银行，信用扩张信号</td></tr>
+<tr><td>11/13（北京 16:30 / 18:00）</td><td>中国香港 Q3 GDP 终值 / 欧元区 Q3 GDP 修正值</td><td>香港同比 4.2% / 环比 1.9% 终值</td><td>低</td><td>区域增长验证</td></tr>
+<tr><td>11/13</td><td>苹果 HomeView 智能家居设备上市 / 中芯国际 Q3 业绩说明会</td><td>—</td><td>低</td><td><b>待发布</b>，以公司公告为准</td></tr>
+<tr><td>11/13 盘前 / 盘后</td><td>重点财报</td><td><span class="na">暂未取到权威确认</span></td><td>—</td><td>本期未取得可信名单，不以社区日历作事实依据</td></tr>
+<tr><td>11/16 08:30</td><td>美国 11 月纽约联储制造业指数 / 加拿大 10 月 CPI</td><td><span class="na">预期暂未取到</span></td><td>中</td><td>区域制造业首份 11 月读数</td></tr>
+<tr><td>11/17 08:30 / 09:15 / 10:00</td><td>10 月零售销售、工业产出与产能利用率、9 月企业存货</td><td>零售销售前值 +0.8% MoM</td><td>高</td><td>假期购物季首月读数</td></tr>
+<tr><td><b>11/17 盘后</b></td><td><b>英伟达 FY27Q3 财报</b></td><td><span class="na">一致预期暂未取到</span>（11/11 简报曾列 EPS 2.49–2.53 / 营收约 1,113.6 亿，需以最新为准）</td><td>极高</td><td>约 13:20 PT 发布、17:00 ET 电话会；<b>新领导层首次公开指引</b>；盘前 DIS Q4 / HD Q3 / JD Q3</td></tr>
+<tr><td>11/18 14:00</td><td>FOMC 10/27–28 会议纪要</td><td>—</td><td>高</td><td>同日 PANW 财报、Anthropic 拟定价</td></tr>
+<tr><td>11/19 盘前</td><td>阿里巴巴 Q2 FY27 财报</td><td><span class="na">预期暂未取到</span></td><td>高</td><td>同日 GTA VI 发售、INTU 财报、Anthropic 拟挂牌</td></tr>
+<tr><td>11/26 / 11/27</td><td>感恩节休市 / 次日半日市</td><td>—</td><td>—</td><td>11/27 收盘按美东 13:00 ET</td></tr>
+<tr><td>12/1</td><td>MSCI 剔除 MSTR 生效</td><td>—</td><td>中</td><td>被动资金流出，加密链技术性冲击</td></tr>
+<tr><td>12/8–9 / 12/11</td><td>FOMC 议息 / 罗素 1000 成长再平衡</td><td>加息定价约 90%</td><td>极高</td><td>再平衡或带来 &gt;100 亿美元被动买入（高盛 11/09 口径）</td></tr>
+<tr><td>2026 年 11 月</td><td>REGN cemdisiran（gMG）PDUFA</td><td><span class="na">具体日期暂未取到</span></td><td>中</td><td>NDA 已获 FDA 优先审评</td></tr>
+</tbody></table></div>
+
+<h3>2. 主要风险点</h3>
+<div class="pills">
+  <span class="pill down">利率</span> 10Y 站上 5.1%、30 年期拍卖投标倍数 2.36 低于均值，长端供给吸收能力成持续约束<br>
+  <span class="pill var">地缘</span> 特朗普放弃对伊谈判＋霍尔木兹油轮触雷，油价上行直接抬升通胀与加息定价<br>
+  <span class="pill down">AI 兑现</span> 11/17 NVDA 财报叠加继任者不确定，指引可信度与隐含波动可能被低估<br>
+  <span class="pill watch">财报指引</span> NBIS 全年指引落区间低端＋2027 capex 400–450 亿 vs CSCO / AMAT 上调，链内分化加剧<br>
+  <span class="pill neutral">医疗 PDUFA</span> REGN cemdisiran 11 月行动日期未明，事件股易跳空<br>
+  <span class="pill fund">监管 / 出口管制</span> 7 国远程访问规则待发布，中概云与东南亚数据中心面临结构性重估<br>
+  <span class="pill ah">盘后流动性</span> CBRS +16.17%、CSCO 一度 +8% 与 17:06 转负，薄量报价不代表次日开盘价
+</div>
+
+<h3>3. 对次日开盘情绪、风格与可能活跃方向的判断</h3>
+<p class="view"><b>事实：</b>11/12 是「英伟达 CEO 辞任 + 长端利率破 5.1%」双冲击下的窄幅普跌——11 大板块 9 跌 2 涨、RSP −0.87% 弱于 SPY −0.35%、IWM −1.64%、VIX +6.92%、标普成交放量约 16%；但 SOX 仅 −0.54%，AMD / AVGO / ANET 涨超 5%，资金在 AI 复合体内部调仓。盘后 CBRS +16.17%、CSCO 与 AMAT 双双超预期并上调指引，权重 ETF 小幅回补（SPY +0.06%、QQQ +0.06%、SOXX +0.28%）。<b>11/13 08:30 ET 10 月 PPI 为 12 月 FOMC 前最后通胀窗口。</b></p>
+<p class="view"><b>观点 1</b>（开盘情绪）：11/13 开盘方向<b>由 PPI 单独决定</b>，盘后 AI 网络 / 设备财报偏暖只构成局部对冲、难改利率主导。依据是 10Y 已有效站上 5.1129%（+12.09bp）、30 年期拍卖出现尾部、DXY 逼近 19 个月高位、VIX 回升至 18.70；11/11 简报「利率变量回归」的预警本日已兑现，说明当前定价锚在利率而非 AI 需求。</p>
+<p class="view"><b>观点 2</b>（风格）：大盘权重 / 成长相对抗跌（SPY &gt; RSP、VUG &gt; VTV、XLU ≈ 持平），小盘与利率敏感（IWM、XHB、REITs、TLT）继续承压，防御仅在能源获资金支持。依据是等权 −0.87% 明显弱于加权 −0.35%、IWM −1.64%、10Y 实际收益率 +9.10bp。<b>反向触发</b>：PPI 环比 ≤0.2% 或核心 ≤0.2% → 12 月 50bp 定价快速下修，久期资产、被压制的高杠杆 AI 基建与住宅链同步空头回补；反之 PPI ≥0.6% 则小盘与高 Beta 二次探底。</p>
+<p class="view"><b>观点 3</b>（可能活跃方向）：① 能源与油服（XLE +1.51%、OXY +2.03%，若霍尔木兹局势延续）；② AI 网络 / 设备链（CSCO、AMAT 财报外溢至 ANET / CIEN / CLS / LRCX / KLAC / MU）；③ ASIC / CPU 替代链（AMD、AVGO、MRVL，NVDA 继任不确定性下的相对交易）；④ CBRS 兑现链（AI 芯片竞争者）；⑤ 黄金超跌反抽候选（金 −3.01% 至一年多低点，但需美元与实际利率回落配合）。<b>最弱</b>仍可能是中概 ADR（管制待落地＋11/19 财报前）、加密链（BTC 破 7.2 万＋12/1 MSCI 剔除）、航空（燃油成本）、住宅与利率敏感、高杠杆 Neocloud（NBIS / CRWV / IREN）。</p>
+<p class="view"><b>观点 4</b>（主要风险与范式）：定价锚从 11/11 的「需求验证＋融资方案落地」单轨乐观，回摆为 11/10 的「<b>利率 + 关键人 / 治理 + 融资可持续性 + 出口管制</b>」四轨，并新增「<b>关键人变更已落地</b>」维度——这使 11/17 NVDA 财报从单纯业绩事件升级为「业绩＋临时 CEO 首次公开指引」双重事件，期权隐含波动可能被低估。<b>验证点：11/13 PPI → 11/17 NVDA 财报与 DIS / HD / JD → 11/18 FOMC 纪要与 Anthropic 定价 → 11/19 BABA 财报 → 12/8–9 FOMC。</b></p>
+</section>
+
+<div class="foot">
+<p><b>数据来源：</b>腾讯自选股（收盘及盘后主口径之一）/ 英为财情 / 智通财经 / 第一财经 / 财联社 / CNBC / 富途 / 金十 / 华尔街见闻 / RTTNews / Simply Wall St / 公司 IR 与交易所披露，详见正文逐条来源标注。本期主要实际取数源为 CNBC restQuote（363 标的，17:03 / 17:06 EST 两次盘后快照）、腾讯自选股（qt.gtimg.cn，16:00:01 EST 双源校验 13 只权重股完全一致）、新华社 / 新华网、财联社、每日经济新闻、证券时报、央视新闻 / 中新网 / CGTN、Reuters / Investing.com / Yahoo Finance、新浪财经 / 东方财富 / 格隆汇 / Benzinga、The Information（经中央社 / 中时 / 星岛转载）、NVIDIA IR / SEC EDGAR 8-K、Applied Materials IR / SEC EDGAR、Cisco IR / PR Newswire、Corteva IR、Alnylam IR、CME FedWatch（经媒体转引）、TradingKey / Hedgwatch / Markets.com / Investrade / MarketDash / Bloomberg Stock Movers。</p>
+<p><b>数据说明：</b>① <b>空值规则</b>——返回为空、时间戳早于预期或口径不符的数据一律写「暂无 / 暂未取到 / 待发布」并丢弃，不以其他时段数据替代（日经 / KOSPI 的 11/12 JST 残留 UNCH；VV、HOST、REED、GOW、FRTT、CRMT、HUIZ、SNWV 等带 07:00–09:29 EST 时间戳的「盘后报价」为次日盘前残留，已整体弃用）；② <b>待证实规则</b>——无法核实的传闻仅进灰底块，不写入影响路径或异动定性依据；③ <b>口径</b>——收盘为美东 11/12 16:00 EST，盘后报价为「美东盘后时段快照，截至北京时间 11/13 06:00」，<b>不得写成收盘价或次日盘前价</b>；④ <b>推送时点固定为北京 06:00</b>（不区分夏令时 / 冬令时），本期对应美东 17:00 EST（冬令时），盘后快照约 1 小时；⑤ <b>美债</b>——CNBC <code>change_pct</code> 为收益率相对变化而非基点且与水平值自相矛盾，已整体弃用，bp 变动改采新浪财经「纽约尾盘」口径；⑥ <b>两源分歧（差异 &gt; 1 个百分点）</b>——CSCO 盘后（CNBC 17:03 +0.97% / 17:06 −0.30% vs 媒体「一度 +8%」/ 彭博 +5.5% / Yahoo +4.60%）、CBRS 盘后（+16.17% vs +12.92% / 约 +10%）、CTVA 收盘（−24.30% vs −21.38%）、通信服务板块（官方指数 +0.37% vs XLC ETF −0.96%）、12 月加息定价（90.8% / 89% / 87% / 59.6% 多口径），均<b>优先采用主口径并标注</b>；⑦ 盘后不同时点的报价差异标注为时点差异，优先采用 17:03 EST 主口径快照；⑧ 事实与判断分开，判断统一标「观点」并给简要依据；⑨ 目标价 / 评级仅转述卖方机构并注明机构名与分析师，不含任何买卖建议。</p>
+<p><b>memory.md 状态：</b>已正常读取 <code>.workbuddy/memory/automations/95b76376-.../memory.md</code>，提取 11/04、11/05、11/06、11/09、11/10、11/11 共 6 个交易日已推送清单并完成去重；本期摘要将追加写回，无需新建记录。</p>
+<p><b>免责声明：</b>本简报仅作市场信息整理与展示，不构成任何投资建议或证券咨询服务。投资有风险，决策需谨慎。以上为信息整理，不构成投资建议。</p>
+<p><b>再次提示：</b>盘后报价截至北京时间 11/13 06:00，临近次日盘前可能变动；盘后流动性较低，<b>盘后波动可能放大</b>。异动表所列内容均为基于公开信息的异动提示，不构成个股推荐。</p>
+</div>
+</div>
+</body>
+</html>

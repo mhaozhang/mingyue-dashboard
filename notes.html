@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* 分享链接参数透传：仅当 URL 带 sharecode 时生效（独立域名下完全不执行）。
+   作用：站内相对链接、iframe、按需 fetch 自动补上 sharecode，避免翻页丢参数；
+   并对 js/css 加载失败自动补 sharecode 重试一次，防止网关偶发 403 导致白屏。 */
+(function () {
+  var m = /[?&]sharecode=([^&#]+)/.exec(location.search);
+  if (!m) return;
+  var kv = 'sharecode=' + m[1];
+  function abs(u) { return /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u || ''); }
+  window.__withSC = function (u) {
+    if (typeof u !== 'string' || !u || abs(u) || u.indexOf('sharecode=') > -1) return u;
+    return u + (u.indexOf('?') > -1 ? '&' : '?') + kv;
+  };
+  function fixLinks() {
+    var a = document.querySelectorAll('a[href]'), i, h;
+    for (i = 0; i < a.length; i++) {
+      h = a[i].getAttribute('href');
+      if (h && h.charAt(0) !== '#') a[i].setAttribute('href', window.__withSC(h));
+    }
+    var f = document.querySelectorAll('iframe[src]');
+    for (i = 0; i < f.length; i++) f[i].setAttribute('src', window.__withSC(f[i].getAttribute('src')));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixLinks); else fixLinks();
+  var tried = {};
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || !t.tagName) return;
+    var raw = t.tagName === 'SCRIPT' ? t.getAttribute('src')
+            : (t.tagName === 'LINK' && /stylesheet/i.test(t.rel || '') ? t.getAttribute('href') : null);
+    if (!raw || tried[raw]) return;
+    var n = window.__withSC(raw);
+    if (n === raw) return;
+    tried[raw] = 1;
+    if (t.tagName === 'SCRIPT') {
+      var s = document.createElement('script');
+      s.src = n;
+      document.head.appendChild(s);
+    } else {
+      t.setAttribute('href', n);
+    }
+  }, true);
+})();
+</script>
+<title>每日纪要 · 明月策略</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23e8b64c%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23101620%27%3E%E6%98%8E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./notes.css?v=e42c2ec1">
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="side-head">
+      <div class="h">每日纪要</div>
+      <div class="c" id="cnt">—</div>
+    </div>
+    <div class="search-wrap">
+      <input id="q" type="search" placeholder="搜索标题 / 摘要…" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="list"></div>
+    <div class="side-foot">
+      <button id="sideClose" type="button"><span>✕</span> 收起目录 · 返回阅读</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-head">
+      <button class="dir-btn" id="sideToggle" type="button" aria-label="展开纪要目录">
+        <span class="ic">☰</span><span class="tx">目录</span><span class="nb" id="dirNum">—</span>
+      </button>
+      <a class="back" href="./index.html">← 明月策略</a>
+      <span class="sp"></span>
+      <span id="stageHead" class="tip">← 选择左侧一份纪要查看</span>
+    </div>
+    <iframe id="frame" title="纪要内容"></iframe>
+    <button class="more-bar" id="moreBar" type="button">
+      <span class="mb-ic">☰</span>
+      <span class="mb-tx" id="moreText">点列表展开 · 查看更多纪要</span>
+      <span class="mb-go">查看全部 <b>›</b></span>
+    </button>
+  </main>
+</div>
+
+<script src="./notes-data.js?v=3368ba7b"></script>
+<script src="./notes.js?v=8c19da7c"></script>
+<script src="./analytics.js?v=e06329e1"></script>
+</body>
+</html>

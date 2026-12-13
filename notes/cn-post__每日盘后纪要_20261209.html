@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日盘后纪要 · 2026-12-09（周三）</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2230;--line:#30363d;--txt:#e6edf3;--muted:#8b949e;--up:#ff5c5c;--down:#26c281;--gold:#e3b341;--blue:#58a6ff;--purple:#bc8cff;--tbc:#21262d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.65;padding:18px 14px;max-width:980px;margin:0 auto}
+h1{font-size:22px;line-height:1.3;margin-bottom:8px;font-weight:700}
+h2{font-size:17px;margin:26px 0 12px;padding-left:10px;border-left:4px solid var(--gold);font-weight:700}
+h3{font-size:14.5px;margin:16px 0 8px;color:var(--gold)}
+.meta{font-size:12px;color:var(--muted);margin-bottom:4px}
+.meta b{color:var(--txt)}
+.tip{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin:12px 0}
+.tip b{color:var(--txt)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;font-size:12.5px}
+.nav a{color:var(--blue);text-decoration:none;border:1px solid var(--line);padding:5px 10px;border-radius:20px;background:var(--card)}
+.nav a:hover{background:var(--card2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.kpi-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:150px;flex:1 1 150px}
+.kpi .n{font-size:20px;font-weight:700}
+.kpi .c{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi .t{font-size:11.5px;color:var(--muted);margin-top:6px}
+.kpi-head{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.tag-a{color:#ff9d9d;border-color:#5b3a3a}
+.tag-hk{color:#9db8ff;border-color:#3a4a5b}
+.tag-jp{color:#ffb86b;border-color:#5b4a3a}
+.tag-kr{color:#b8a0ff;border-color:#4a3a5b}
+.up{color:var(--up);font-weight:700}
+.dn{color:var(--down);font-weight:700}
+.flat{color:var(--muted)}
+.tbl-wrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+thead th{position:sticky;top:0;background:var(--card2);z-index:3;font-weight:700;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td:first-child{position:sticky;left:0;background:var(--card);font-weight:600;z-index:2}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(88,166,255,.04)}
+.snap{font-size:11px;color:var(--muted);text-align:right;margin:2px 0 0}
+.pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:12px;margin:2px 4px 2px 0;font-weight:600}
+.pill-red{background:rgba(255,92,92,.16);color:var(--up)}
+.pill-green{background:rgba(38,194,129,.16);color:var(--down)}
+.pill-gray{background:rgba(139,148,158,.16);color:var(--muted)}
+.pill-yellow{background:rgba(227,179,65,.16);color:var(--gold)}
+.pill-blue{background:rgba(88,166,255,.16);color:var(--blue)}
+.pill-purple{background:rgba(188,140,255,.16);color:var(--purple)}
+.tbc{background:var(--tbc);border-left:4px solid #6e7681;border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin:10px 0}
+.tbc b{color:var(--txt)}
+.news{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.news .t{font-weight:700;margin-bottom:4px}
+.news .s{font-size:11.5px;color:var(--muted);margin:4px 0}
+.news .why{font-size:12.5px;color:var(--txt);border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
+.news .why b{color:var(--gold)}
+.view{color:var(--purple);font-weight:600;font-size:12.5px}
+.summary{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card2);font-size:13px;margin:10px 0}
+.summary .lbl{color:var(--muted);font-size:11.5px;margin-bottom:4px}
+.badge-new{display:inline-block;font-size:10px;color:#26c281;border:1px solid #2e6b52;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:middle}
+.badge-cont{display:inline-block;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:middle}
+.badge-pend{display:inline-block;font-size:10px;color:var(--gold);border:1px solid #5b4a3a;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:middle}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--muted)}
+.foot p{margin:4px 0}
+.disc{color:#a8a8b0}
+ul,ol{margin:6px 0 6px 20px}
+li{margin:3px 0}
+.mkt-tag{font-size:11px;padding:1px 7px;border-radius:9px;margin-right:5px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<h1>每日盘后纪要 · 2026-12-09（周三）</h1>
+<div class="meta">北京 <b>2026-12-09 18:15</b> ｜ A股：<b>开市</b> ｜ 港股：<b>开市</b> ｜ 日本：<b>开市</b> ｜ 韩国：<b>开市</b></div>
+<div class="meta">口径：A股 15:00 收盘 ｜ 港股 16:00 收盘 ｜ 日经·韩国 全天收盘 ｜ 新闻公告截至 18:15</div>
+<div class="tip"><b>数据说明：</b>本纪要内容截至北京时间 18:15。A股与港股为全天收盘数据，日韩为全天收盘数据（日经约北京 14:00、韩国约北京 14:30）。涨红跌绿，非投资建议。同一数据双源比对，差异＞1个百分点标注“两源分歧”；无法核实的传闻进入灰底“待证实”块。</div>
+
+<!-- 60秒速览 -->
+<h2>60 秒速览</h2>
+<div class="card">
+<div style="margin-bottom:6px">
+<span class="pill pill-red">A股缩量分化 高低切换</span><span class="pill pill-green">大消费领跌 超市/百货/乳品</span><span class="pill pill-gray">成交1.42万亿 缩量约1300亿</span>
+</div>
+<div style="margin-bottom:6px">
+<span class="pill pill-blue">科创50+1.09%逆势</span><span class="pill pill-red">自主可控/出行链偏强</span><span class="pill pill-green">跌3681家 vs 涨844家</span>
+</div>
+<div style="margin-bottom:6px">
+<span class="pill pill-gray">港股三指齐跌</span><span class="pill pill-green">华润置地折价供股233亿拖累内房</span><span class="pill pill-blue">南向净买37亿港元</span>
+</div>
+<div style="margin-bottom:6px">
+<span class="pill pill-purple">日经-1.10% KOSPI-1.27%</span><span class="pill pill-yellow">美元兑日元破161</span><span class="pill pill-gray">11月CPI+0.6% PPI+5.3%</span>
+</div>
+<div>
+<span class="pill pill-purple">次日最大变量</span><span class="pill pill-yellow">美联储收官决议（北京12-10 03:00）+ 周四晚美国11月CPI</span>
+</div>
+<div class="meta" style="margin-top:10px">A股全天：<b style="color:#26c281">弱（分化偏弱）</b> ｜ 港股全天：<b style="color:#26c281">弱</b> ｜ 日韩全天：<b style="color:#26c281">弱</b> ｜ 次日最大变量：美联储利率决议（北京时间 12-10 03:00，预期加息25bp）</div>
+</div>
+
+<!-- 锚点导航 -->
+<div class="nav">
+<a href="#s1">1 A股全天</a>
+<a href="#s2">2 港股全天</a>
+<a href="#s3">3 日韩收盘</a>
+<a href="#s4">4 异动个股</a>
+<a href="#s5">5 全天信息</a>
+<a href="#s6">6 明日展望</a>
+</div>
+
+<!-- 1 A股 -->
+<h2 id="s1">1）A股全天复盘</h2>
+<div class="card">
+<div class="kpi-head"><span class="mkt-tag tag-a">A股</span>主要指数收盘 <span class="tag">15:00 收盘</span></div>
+<div class="kpi-row">
+<div class="kpi"><div class="n dn">3635.07</div><div class="c dn">上证指数 -0.12%</div><div class="t">-4.52点</div></div>
+<div class="kpi"><div class="n dn">10667.45</div><div class="c dn">深证成指 -0.94%</div><div class="t">-100.73点</div></div>
+<div class="kpi"><div class="n dn">2304.29</div><div class="c dn">创业板指 -1.35%</div><div class="t">-31.55点</div></div>
+<div class="kpi"><div class="n up">1381.00</div><div class="c up">科创50 +1.09%</div><div class="t">+14.84点</div></div>
+<div class="kpi"><div class="n dn">815.79</div><div class="c dn">北证50 -1.20%</div><div class="t">-9.91点</div></div>
+<div class="kpi"><div class="n dn">3995.85</div><div class="c dn">沪深300 -0.45%</div><div class="t">-17.99点</div></div>
+<div class="kpi"><div class="n dn">6115.92</div><div class="c dn">中证1000 -0.96%</div><div class="t">-59.14点</div></div>
+</div>
+<div class="snap">数据来源：东方财富 + 腾讯行情 双源交叉校验一致，截至 2026-12-09 15:00 收盘</div>
+</div>
+
+<div class="card">
+<div class="kpi-head">市场情绪</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>沪深两市成交额</td><td>1.42 万亿元</td><td>较前一交易日缩量约 <b class="dn">1300 亿元</b>（不足1.5万亿，卖盘缩量）</td></tr>
+<tr><td>上涨/下跌家数</td><td class="up">844 涨 ｜ <span class="dn">3,681 跌</span></td><td>跌多涨少，仅约18%个股上涨，<b>普跌</b></td></tr>
+<tr><td>涨停/跌停家数</td><td class="up">53 涨停 ｜ <span class="dn">7 跌停</span></td><td>媒体口径55只涨停；东财涨停池53 / 跌停池7，口径略异</td></tr>
+<tr><td>连板高度</td><td>5 板（电科网安）</td><td>4板：长虹美菱；3板：西安饮食、新坐标、会稽山；神州信息 9天5板</td></tr>
+<tr><td>炸板率</td><td>约 28%</td><td>炸板 21 只 /（涨停 53 + 炸板 21），较前期高位股分歧加剧</td></tr>
+<tr><td>市场风格</td><td class="up">大盘价值 + 硬科技 &gt; 小微盘</td><td>科创50+1.09%、上证50+0.12% 逆势；中证1000-0.96%、北证50-1.20% 走弱</td></tr>
+</tbody>
+</table>
+</div>
+<div class="snap">数据来源：东方财富涨停池/跌停池/炸板池 + 财联社12-09涨停复盘，截至 2026-12-09 15:00</div>
+</div>
+
+<div class="card">
+<div class="kpi-head">板块与风格</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>板块</th><th>方向</th><th>代表个股</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>自然景区/旅游及景区</td><td class="up">领涨</td><td>峨眉山A、西藏旅游、华天酒店、西安饮食(6天4板)</td><td>冬季文旅+冰雪游搜索+240%，出行链主线</td></tr>
+<tr><td>院线/影视</td><td class="up">领涨</td><td>横店影视、金逸影视</td><td>院线 +2.69%，影视短线拉升</td></tr>
+<tr><td>电机/减速器</td><td class="up">领涨</td><td>华新精科、伟创电气、日发精机</td><td>机器人执行器/同步磁阻电机概念，电新+机器人</td></tr>
+<tr><td>半导体设备/集成电路制造</td><td class="up">逆势偏强</td><td>芯源微、晶合集成、诚邦股份</td><td>国产替代+2027晶圆代工涨价预期</td></tr>
+<tr><td>量子科技/网络安全/信创</td><td class="up">逆势主线</td><td>电科网安(5板)、中安科、大唐电信、飞天诚信、中国长城</td><td>美股网络安全大涨(Anthropic禁令)映射，高低切换新主线</td></tr>
+<tr><td>液冷服务器/光刻机</td><td class="up">活跃</td><td>同星科技(20cm)、奥普光电(2板)、万马科技</td><td>算力硬件内部轮动</td></tr>
+<tr><td>超市/百货/一般零售</td><td class="dn">领跌</td><td>—</td><td>超市-4.69%、百货-4.39%、一般零售-3.33%，大消费回吐</td></tr>
+<tr><td>乳品/饮料乳品/食品</td><td class="dn">领跌</td><td>一鸣食品、绝味食品、香飘飘</td><td>乳品-3.86%、饮料乳品-3.34%，消费板块普跌</td></tr>
+<tr><td>彩电/家电/厨房小家电</td><td class="dn">领跌</td><td>海信视像、四川长虹(跌停)</td><td>彩电-3.52%、厨房小家电-3.40%，家电高位补跌</td></tr>
+<tr><td>印制电路板/PCB</td><td class="dn">领跌</td><td>—</td><td>PCB-2.86%，海外算力链情绪降温映射</td></tr>
+</tbody>
+</table>
+</div>
+<div class="snap">数据来源：东方财富行业/概念板块行情 + 财联社12-09盘中快讯，截至 2026-12-09 15:00</div>
+</div>
+
+<div class="summary">
+<div class="lbl">【观点】A股全天一句话总结</div>
+A股缩量分化、整体偏弱：上证微跌 0.12%、创业板跌 1.35%，但<b>科创50 逆势 +1.09%</b>；成交<b>缩量约 1300 亿至 1.42 万亿</b>，跌 3681 家 vs 涨 844 家（普跌）。盘面呈<b>高低切换</b>：前期领涨的大消费（超市/百货/乳品/家电）集中回吐，资金切向<b>出行链（旅游/景区/院线）+ 自主可控（量子科技/网络安全/信创/半导体设备）</b>。量能萎缩+炸板率升至约 28%，高位股分歧加剧，反弹延续需量能企稳。
+</div>
+
+<!-- 2 港股 -->
+<h2 id="s2">2）港股全天复盘</h2>
+<div class="card">
+<div class="kpi-head"><span class="mkt-tag tag-hk">港股</span>主要指数收盘 <span class="tag">16:00 收盘</span></div>
+<div class="kpi-row">
+<div class="kpi"><div class="n dn">22443.29</div><div class="c dn">恒生指数 -0.49%</div><div class="t">-109.49点</div></div>
+<div class="kpi"><div class="n dn">3523.02</div><div class="c dn">恒生科技 -0.73%</div><div class="t">-25.73点</div></div>
+<div class="kpi"><div class="n dn">7518.95</div><div class="c dn">恒生国企 -0.44%</div><div class="t">-33.37点</div></div>
+</div>
+<div class="snap">数据来源：腾讯行情 + 新浪 + 东方财富 三源一致，截至 2026-12-09 16:00 收盘</div>
+</div>
+
+<div class="card">
+<div class="kpi-head">市场情绪与联动</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>主板成交额</td><td>1,560.73 亿港元</td><td>较前一交易日（1778.73亿）缩量约 <b class="dn">218 亿港元</b></td></tr>
+<tr><td>南向资金</td><td class="up">净买入约 37 亿港元</td><td>净买入盈富基金逾 9 亿港元居首；前一日净买入 98 亿，<b>流入放缓</b></td></tr>
+<tr><td>AH 溢价指数</td><td>约 137.3（基本持平）</td><td>新浪 137.83 / 东财 137.32，双源口径略异（差0.5点）</td></tr>
+<tr><td>市场广度</td><td class="dn">普跌</td><td>高低切换：地产、医药、PCB、黄金回调；石油、燃气、物理AI逆势走强</td></tr>
+</tbody>
+</table>
+</div>
+<div class="snap">数据来源：财联社12-09港股收盘 + 东方财富港股通（南向净买近37亿，17:38），截至 2026-12-09 16:00</div>
+</div>
+
+<div class="card">
+<div class="kpi-head">板块与个股</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>板块</th><th>方向</th><th>代表个股</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>内房</td><td class="dn">领跌</td><td>华润置地-8.76%、中国金茂-10.36%、中国海外发展-7.31%、远洋-6.90%</td><td>华润置地折价供股233亿港元，拖累板块</td></tr>
+<tr><td>创新药外包 CXO</td><td class="dn">领跌</td><td>金斯瑞-7.57%(盘中-10%)、药明康德-6.15%、药明生物-4.03%</td><td>前期涨幅大，高位集中获利了结</td></tr>
+<tr><td>海外算力链</td><td class="dn">走弱</td><td>景旺电子-8.59%、广合科技-3.74%、东山精密-2.03%</td><td>隔夜费半-0.65%、英伟达5连跌映射</td></tr>
+<tr><td>黄金</td><td class="dn">走弱</td><td>中国黄金国际-2.21%、招金矿业-1.47%、紫金矿业-1.09%</td><td>金价3800美元关口承压回落</td></tr>
+<tr><td>石油/燃气</td><td class="up">逆势走强</td><td>中海油+0.84%、昆仑能源等</td><td>油价走高（布油90.75美元）</td></tr>
+<tr><td>物理AI</td><td class="up">逆势走强</td><td>—</td><td>板块内部分支活跃</td></tr>
+<tr><td>半导体</td><td class="up">相对抗跌</td><td>中芯国际+0.19%（成交22.6亿港元）</td><td>港股芯片相对抗跌，A股科创50亦逆势</td></tr>
+<tr><td>科网</td><td class="dn">小幅走弱</td><td>腾讯-0.52%、美团-0.88%、小米-1.20%、比亚迪-2.82%、哔哩+1.69%</td><td>恒生科技-0.73%，南向托底有限</td></tr>
+</tbody>
+</table>
+</div>
+<div class="snap">数据来源：财联社/腾讯新闻12-09港股收盘 + 腾讯行情个股，截至 2026-12-09 16:00</div>
+</div>
+
+<div class="summary">
+<div class="lbl">【观点】港股全天一句话总结</div>
+港股<b>三指齐跌</b>，主因<b>华润置地折价供股（233亿港元）拖累内房重挫</b>、CXO与海外算力链高位回调；石油/燃气与物理AI逆势撑住部分跌幅。南向净买入 <b>37 亿港元</b>（较前日98亿放缓）、盈富基金获净买逾9亿，有一定托底但指数仍跌，对次日 A股/港股情绪<b>偏中性略弱</b>，短期风险点仍在今晚美联储决议与内房供股后续。
+</div>
+
+<!-- 3 日韩 -->
+<h2 id="s3">3）日韩股市全天走势与收盘</h2>
+<div class="card">
+<div class="kpi-head"><span class="mkt-tag tag-jp">日本</span> <span class="tag">日本全天收盘（约北京 14:00）</span></div>
+<div class="kpi-row">
+<div class="kpi"><div class="n dn">59354.77</div><div class="c dn">日经225 -1.10%</div><div class="t">-657.56点，失守6万</div></div>
+<div class="kpi"><div class="n dn">3870.89</div><div class="c dn">东证TOPIX -0.57%</div><div class="t">-22.35点</div></div>
+</div>
+<div class="snap">数据来源：新浪 + 东方财富 双源一致（日经225: -1.10% / TOPIX: -0.57%），全天收盘</div>
+</div>
+<div class="card">
+<div class="kpi-head">日本全天走势与驱动</div>
+<p style="font-size:13px;margin-bottom:8px">全天单边走弱，日经225 <b>跌破 60000 点关口</b>，半导体/出口链承压；受隔夜美股费城半导体指数下跌、英伟达连续第5日收跌拖累，科技股领跌。</p>
+<ul style="font-size:13px">
+<li>驱动：全球加息预期升温（美联储今晚+日央行官员称加息有助稳定2%通胀目标，14:39）+ <b>美元兑日元突破161</b>（13:41）+ 美股芯片链走弱；日元贬值对出口链的支撑有限（来源：财联社 12-09）</li>
+<li>映射：台股加权指数收跌 0.88% 报 38633.29（13:34），亚太风险偏好整体回落</li>
+</ul>
+</div>
+<div class="card">
+<div class="kpi-head"><span class="mkt-tag tag-kr">韩国</span> <span class="tag">韩国全天收盘（约北京 14:30）</span></div>
+<div class="kpi-row">
+<div class="kpi"><div class="n dn">5260.88</div><div class="c dn">KOSPI -1.27%</div><div class="t">-67.53点，失守5300</div></div>
+<div class="kpi"><div class="n dn">724.63</div><div class="c dn">KOSDAQ -0.67%</div><div class="t">-4.90点</div></div>
+</div>
+<div class="snap">数据来源：新浪 + 东方财富 双源一致（KOSPI: -1.27% / KOSDAQ: -0.67%），全天收盘</div>
+</div>
+<div class="card">
+<div class="kpi-head">韩国全天走势与驱动</div>
+<p style="font-size:13px;margin-bottom:8px">KOSPI <b>单边下行、失守 5300 点</b>，芯片股（三星/SK海力士）与科技成长股领跌，KOSDAQ 亦回落。</p>
+<ul style="font-size:13px">
+<li>驱动：全球加息预期（美联储今晚）+ 美股存储/芯片链走弱（美光目标价遭大砍、NAND现货价两周跌约20%）+ 韩元/外资动向；市场观望情绪浓（来源：财联社 12-09）</li>
+</ul>
+<div class="tbc"><b>【待证实】</b>日韩下跌的宏观导火索主要指向全球加息预期与美股芯片链，属外部流动性变量；若今晚美联储偏鸽，日韩或迎超跌修复——此为观点，待决议落地后验证。</div>
+</div>
+
+<div class="summary">
+<div class="lbl">【观点】日韩对 A股/港股次日风险偏好的映射</div>
+日韩集体收跌（日经-1.10%、KOSPI-1.27%），亚太风险偏好<b>边际转弱</b>，对次日 A股/港股情绪构成<b>温和压制</b>；但日韩跌幅未极端、属外部加息预期+美股科技股传导，若今晚美联储决议未超预期鹰派、英伟达10-Q顺利补交，日韩与A股科技链或迎情绪修复。映射力度有限，A股独立性取决于量能与国内政策（政治局定调延续）。
+</div>
+
+<!-- 4 异动个股 -->
+<h2 id="s4">4）异动个股关注（A股+港股）</h2>
+<div class="card">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>名称/代码</th><th>市场</th><th>收盘价</th><th>涨跌幅</th><th>成交·换手·振幅</th><th>异动表现</th><th>异动原因与来源时间</th><th>值得关注点</th><th>标记</th></tr></thead>
+<tbody>
+<tr><td>电科网安<br>002268</td><td>A股</td><td>22.51</td><td class="up">+10.02%</td><td>40.9亿 / 21.8% / 5.7%</td><td><b>5连板</b>，涨停封单约6.8亿</td><td>量子科技+网络安全概念走强；美股网络安全大涨（Anthropic禁令，CIBR+4.55%）映射（09:42/09:38）</td><td>连板高度龙头，但5板高位、炸板率升，短线分歧风险加大</td><td><span class="badge-new">新增</span></td></tr>
+<tr><td>中国长城<br>000066</td><td>A股</td><td>14.61</td><td class="up">+10.02%</td><td>52.7亿 / 11.9% / 12.7%</td><td>涨停，主力净流入约<b>19.1亿</b>（计算机设备领涨）</td><td>信创/自主可控+算力主线，资金净流入居板块前列（10:48前后）</td><td>国产算力+信创共振，量能配合，关注主线延续性</td><td><span class="badge-new">新增</span></td></tr>
+<tr><td>中际旭创<br>300308</td><td>A股</td><td>404.52</td><td class="dn">-2.99%</td><td>123.5亿（A股第一）/ 2.8% / 3.0%</td><td>高位天量，成交额居A股榜首</td><td>海外算力链降温：隔夜费半-0.65%、英伟达5连跌；摩根士丹利12-04减持H股5.26%→4.51%（17:14）</td><td>光模块/CPO龙头，高位放量整理，海外映射压制仍在</td><td><span class="badge-cont">延续异动</span></td></tr>
+<tr><td>四川长虹<br>600839</td><td>A股</td><td>8.44</td><td class="dn">-10.02%</td><td>63.0亿 / 15.5% / 9.6%</td><td><b>跌停</b>，换手15.5%</td><td>华为算力+家电高位补跌；家电/彩电板块今日领跌（彩电-3.52%）</td><td>前期连板高位股集体退潮，警惕补跌风险</td><td><span class="badge-new">新增</span></td></tr>
+<tr><td>同星科技<br>301252</td><td>A股</td><td>52.63</td><td class="up">+20.00%</td><td>7.5亿 / 10.9% / 20.8%</td><td><b>20cm涨停</b></td><td>液冷服务器/数据中心温控概念走强（09:38 液冷服务器震荡走高）</td><td>算力硬件内部分支活跃，20cm弹性大、波动高</td><td><span class="badge-new">新增</span></td></tr>
+<tr><td>华润置地<br>01109</td><td>港股</td><td>26.68</td><td class="dn">-8.76%</td><td>38.9亿港元 / 2.1% / 6.0% / 量比10.7</td><td>盘中一度<b>-13.89%</b>，领跌内房</td><td>拟非包销供股：100供15、认购价21.82港元、较前收折让<b>25.38%</b>、募资约<b>233.4亿</b>（12-08公告）</td><td>摊薄+情绪冲击；80%资金投核心城市开发、20%购物中心，长期基本面未变</td><td><span class="badge-new">新增</span></td></tr>
+<tr><td>金斯瑞生物<br>01548</td><td>港股</td><td>29.54</td><td class="dn">-7.57%</td><td>8.8亿港元 / 1.3% / 10.6%</td><td>盘中一度<b>-10%</b>，领跌CXO</td><td>创新药外包板块集中回调，高位获利了结（13:32）</td><td>CXO高位筹码密集，资金或向估值更安全的创新药/中药切换</td><td><span class="badge-new">新增</span></td></tr>
+<tr><td>美东汽车<br>01268</td><td>港股</td><td>0.305</td><td class="up">+31.47%</td><td>1732万港元 / 5.2% / 40.5%</td><td>涨幅榜居前，振幅40.5%</td><td>无明确公告催化；汽车经销商板块异动（消息未证实）</td><td>低价仙股，波动极大，注意流动性</td><td><span class="badge-pend">原因待证实</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="snap">数据来源：腾讯行情（个股）+ 财联社/21经济网 12-09；异动均为盘面+可追溯消息，截至 2026-12-09 15:00（A股）/16:00（港股）</div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px">注：本表与已推送纪要比对，中际旭创为延续异动（12-04/12-07 已提示，今日只列新增信息）；其余为今日新确认异动。无新催化且已连续推送的高位股（常山北明、华胜天成、拓维信息等）未重复列示。</p>
+</div>
+
+<!-- 5 全天信息 -->
+<h2 id="s5">5）全天 5—10 条有价值信息</h2>
+
+<div class="news">
+<div class="t">① 11月CPI同比+0.6%、PPI同比+5.3%，存储涨价明显向终端传导 <span class="badge-new">新增</span></div>
+<div class="s">国家统计局 12-09 09:30 发布：CPI环比-0.2%（由平转降）、同比+0.6%（回落0.1pct）；核心CPI同比+0.8%持平；PPI环比-0.3%（由+0.7%转降）、同比+5.3%（回落0.4pct）。亮点：数据存储设备+40.3%、平板电脑+27.6%、计算机+22.9%、移动电话机+18.3%（合计拉CPI约+0.28pct）；汽油+23.7%；黄金饰品同比-8.5%（2022年3月以来首次转降）。</div>
+<div class="why"><b>值得关注：</b>通胀温和回落为政策留出空间；<b>存储超级周期正从成本端向消费终端传导</b>（数据存储设备价格+40.3%），强化存储链景气；黄金饰品需求走弱值得警惕。<b>影响路径：</b>宏观>存储链/黄金。持续期：中期。</div>
+</div>
+
+<div class="news">
+<div class="t">② 美联储 2026 收官利率决议今夜落地，预期加息25bp、焦点转向2027点阵图 <span class="badge-cont">延续（新增进展）</span></div>
+<div class="s">北京时间 12-10 03:00 公布决议、03:30 沃什发布会。市场普遍预期加息25bp 至 4.00%—4.25%（概率约95%）；焦点在<b>2027年点阵图</b>、投票分歧、1月27日是否再加（定价约17bp，接近五五开）。华泰预计点阵图或转鹰（2027年至少加息1次）。</div>
+<div class="why"><b>值得关注：</b>若点阵图偏鹰+沃什无指引→美债/美元走强，压制全球风险偏好；摩根大通威尔逊称若因无指引抛售则趁机买入（鹰派已极致）。<b>影响路径：</b>全球流动性>风险偏好。持续期：短中期。来源：财联社/证券时报 12-09。</div>
+</div>
+
+<div class="news">
+<div class="t">③ 英伟达连续第5日收跌，10-Q补交截止今夜、审计机构传闻发酵 <span class="badge-cont">延续（新增进展）</span></div>
+<div class="s">隔夜英伟达收跌0.77%，<b>连续第5个交易日下跌</b>、距10月高点回撤超45%、累计跌近17%；其10-Q季报补交截止期限为美东周三（北京12-10凌晨）；市场传言普华永道考虑辞任审计机构（<b>未证实</b>）；黄仁勋周四（12-10）重返国会出席众议院情报委员会闭门听证。</div>
+<div class="why"><b>值得关注：</b>英伟达逻辑由算力需求转向<b>审计与财务披露治理风险</b>，是A股/港股AI算力链短期定价分歧核心；若补交顺利+审计稳定→情绪修复，反之继续承压。<b>影响路径：</b>AI算力链>风险偏好。来源：中国证券网/中国青年网 12-09。</div>
+</div>
+
+<div class="tbc"><b>【待证实】</b>普华永道辞任英伟达审计机构仅为市场传言，尚未获公司或事务所证实，本纪要不据此定性英伟达或A股算力链走向。</div>
+
+<div class="news">
+<div class="t">④ 华润置地拟折价供股募资约233亿港元，港股内房集体重挫 <span class="badge-new">新增</span></div>
+<div class="s">华润置地（01109）拟非包销基准“100供15”、认购价21.82港元、较12-08收市折让25.38%、募资最高约233.4亿港元；控股股东华润集团（持股约59.55%）承诺全额认购。收盘跌8.76%（盘中-13.89%），中国金茂-10.36%、中国海外发展-7.31%跟跌。约80%资金投一线及核心二线城市优质开发物业、20%投购物中心为主的经营性不动产。</div>
+<div class="why"><b>值得关注：</b>供股短期摊薄+情绪冲击，但政治局（12-07）定调“努力稳住房地产市场”后，中信建投指行业制度已从顶层设计迈入实操；供股资金投向核心资产，中长期基本面未坏。<b>影响路径：</b>港股内房>地产链情绪。来源：财联社/21经济网 12-09。</div>
+</div>
+
+<div class="news">
+<div class="t">⑤ 存储链多空分歧：美光目标价遭大砍、NAND现货两周跌约20%，A股存储概念却逆势拉升 <span class="badge-new">新增</span></div>
+<div class="s">加拿大皇家银行将美光目标价从1500美元大砍至1000美元（14:44）；NAND现货价格两周下跌约20%（15:55，手机/PC需求转弱、厂商抛库存）；美股存储板块盘前普跌、闪迪-3.43%（17:04）。但机构称DRAM 2027年持续紧缺（15:41）、晶圆代工2027年有望再涨价（15:39）、SEMI预计2028年全球半导体设备销售额2790亿美元（17:24）；A股存储概念逆势拉升（同有科技涨超15%、瑞芯微-9.07%）。</div>
+<div class="why"><b>值得关注：</b>存储链出现<b>基本面（NAND走弱）与中长期景气（DRAM紧缺）分歧</b>；美光目标价大幅下调+美股存储走弱是边际利空，但国产替代+AI芯片需求提供支撑，A股/港股存储股短期或随美股高波动。<b>影响路径：</b>半导体/存储链。来源：财联社 12-09。</div>
+</div>
+
+<div class="news">
+<div class="t">⑥ 量子科技/网络安全/信创成高低切换新主线，电科网安5连板 <span class="badge-new">新增</span></div>
+<div class="s">量子科技概念反复走强（+1.43%）、网络安全+0.92%、VPN+2.32%、电子身份证+2.00%；电科网安5连板、中安科/大唐电信/飞天诚信涨停。催化：隔夜美股网络安全大涨（Anthropic宣布禁止用户利用Claude开发密码破解方法，CIBR ETF +4.55%、飞塔+9.6%）映射 + 国内信创/自主可控预期。</div>
+<div class="why"><b>值得关注：</b>在消费与算力硬件回吐背景下，<b>自主可控/网络安全成为承接方向</b>；但属事件驱动+高位股，需防连板分歧。<b>影响路径：</b>网络安全/信创/量子科技。来源：财联社/中国证券网 12-09。</div>
+</div>
+
+<div class="news">
+<div class="t">⑦ 冬季文旅+扩内需预期，出行链（旅游/景区/院线）涨停潮 <span class="badge-new">新增</span></div>
+<div class="s">旅游酒店板块再度拉升：西安饮食6天4板、西藏旅游/华天酒店/峨眉山A涨停；自然景区+2.86%、院线+2.69%、酒店+1.79%。去哪儿旅行：12月以来“冰雪”“滑雪”关键词搜索量环比增长240%（10:46）。</div>
+<div class="why"><b>值得关注：</b>政治局“扩内需”定调+冬季冰雪游旺季共振，出行链成大消费中少数逆势方向；但今日大消费整体回吐，出行链能否独立持续待观察。<b>影响路径：</b>旅游/酒店/院线/零售。来源：财联社 12-09。</div>
+</div>
+
+<div class="news">
+<div class="t">⑧ 南向资金净买入约37亿港元，盈富基金获净买逾9亿港元 <span class="badge-new">新增</span></div>
+<div class="s">南向资金净买近37亿港元（17:38），净买入盈富基金逾9亿港元居首；较前一交易日净买入98亿港元明显放缓。港股恒指仍收跌0.49%，主板成交1,560.7亿港元、缩量约218亿。</div>
+<div class="why"><b>值得关注：</b>南向为港股提供<b>结构性托底</b>（红利/ETF配置），但流入放缓、指数仍跌，说明外资避险（美联储决议前）占主导；南向若持续净买或成港股相对抗跌支撑。<b>影响路径：</b>港股红利/ETF/大市值。来源：东方财富港股通 12-09。</div>
+</div>
+
+<div class="news">
+<div class="t">⑨ 阿里成立企业AI事业部；11月集成电路出口额同涨122.05%，国产算力/自主可控加速 <span class="badge-new">新增</span></div>
+<div class="s">阿里巴巴成立企业AI事业部，整合千问办公、钉钉、Qoder、瓴羊团队（11:44/12:14）；商汤大装置与昆明市呈贡区签约，共建国产智算中心并探索Token工厂运营模式（10:43）；11月我国集成电路出口额同涨122.05%（09:46）；中国信通院：MiniMax M4为全球大模型前10中唯一国产模型（17:50）。</div>
+<div class="why"><b>值得关注：</b>中国AI基础设施进入加速期（伯恩斯坦此前唱多），国产算力/自主可控主线获产业+政策共振，是科创50逆势走强的基本面支撑。<b>影响路径：</b>国产算力/半导体/信创。来源：财联社 12-09。</div>
+</div>
+
+<div class="news">
+<div class="t">⑩ 央行开展2425亿元隔夜逆回购、净投放570亿元，资金面平稳 <span class="badge-new">新增</span></div>
+<div class="s">央行今日开展2425亿元隔夜逆回购操作，利率1.25%；当日1855亿元到期，实现净投放570亿元。在岸人民币兑美元收盘报6.6758（16:30）；国债期货全线上涨（15:28）。</div>
+<div class="why"><b>值得关注：</b>资金面中性偏松、股跌债涨格局延续，流动性非A股主要矛盾；人民币在6.67附近窄幅波动，关注美联储决议后汇率与北向情绪。<b>影响路径：</b>流动性/债券。来源：中国金融信息网/财联社 12-09。</div>
+</div>
+
+<!-- 6 明日展望 -->
+<h2 id="s6">6）盘后关注与明日展望</h2>
+<div class="card">
+<ul style="font-size:13px">
+<li><span class="pill pill-purple">变量</span><b>美联储 2026 收官决议（北京时间 12-10 03:00 / 03:30 沃什发布会）</b>：预期加息25bp 至 4.00%—4.25%。【事实】市场对25bp定价约95%、50bp约5%。【观点】焦点在2027点阵图与1月27日是否再加（定价约17bp，接近五五开）；若点阵图转鹰+沃什无指引，美债/美元走强或压制全球风险偏好；若偏鸽则利好反弹。</li>
+<li><span class="pill pill-purple">变量</span><b>美国 11 月 CPI（周四 12-10 晚间公布）</b>：【事实】多数策略师认为其重要性高于决议，连续三个月核心CPI+0.3%是“第二次加息”近乎板上钉钉的原因。【观点】CPI将决定1月27日加息路径，是今晚之后的下一个关键节点。</li>
+<li><span class="pill pill-purple">变量</span><b>英伟达 10-Q 补交截止今夜 + 黄仁勋周四国会闭门听证</b>：【事实】补交截止为美东周三，黄仁勋周四（12-10）出席众议院情报委员会闭门听证；普华永道辞任为未证实传言。【观点】若补交顺利+审计稳定，AI算力链情绪修复；若治理风险坐实，继续承压。</li>
+<li><span class="pill pill-yellow">观点</span><b>A股量能与主线</b>：今日缩量至1.42万亿、跌3681家，高低切换（消费→自主可控/出行链）。【观点】次日关注量能能否企稳、量子科技/网络安全主线延续性、大消费是否止跌；缩量普跌后若无量能确认，反弹延续需谨慎。</li>
+<li><span class="pill pill-yellow">观点</span><b>港股内房与南向</b>：华润置地供股对内房情绪形成压制，政治局“稳地产+扩内需”定调延续。【观点】关注南向是否持续净买、CXO/算力链高位股能否企稳；恒指在22400一带支撑，若美联储不超预期鹰派，港股或先于A股企稳。</li>
+</ul>
+<div class="tbc"><b>【待更新】</b>美联储决议、美国11月CPI、英伟达10-Q补交结果均在 18:15 后落地，本纪要未能覆盖；相关结论待 12-10 早间更新。南向资金为盘中/收盘口径（净买约37亿港元），最终数据以交易所披露为准。</div>
+</div>
+
+<!-- 页脚 -->
+<div class="foot">
+<p><b>数据来源：</b>东方财富 ｜ 英为财情 ｜ 国家统计局 ｜ 巨潮资讯 ｜ 东方财富研报中心 ｜ 智通财经 ｜ 格隆汇 ｜ 第一财经 ｜ 财联社 ｜ 金十 ｜ 华尔街见闻，详见正文来源标注。</p>
+<p><b>数据说明：</b>空值规则：取不到或口径不符一律标注“暂无/暂未取到”，不使用其他时段数据替代；待证实规则：无法核实的传闻仅进灰底“待证实”块；各市场时效口径：A股 15:00 收盘、港股 16:00 收盘、日经/韩国全天收盘（约北京 14:00/14:30）。</p>
+<p><b>免责声明：</b>本纪要仅作市场信息整理与展示，不构成任何投资建议或证券咨询服务。投资有风险，决策需谨慎。</p>
+<p class="disc">再次提示：A股与港股为全天收盘数据，日韩为全天收盘数据；半日市按交易所公告标注；盘后消息敏感，传闻已标注。本纪要由商汤“商量”辅助生成，信息整理不构成投资建议。</p>
+</div>
+
+</body>
+</html>

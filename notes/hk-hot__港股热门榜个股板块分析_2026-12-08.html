@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>港股热门榜个股板块分析_2026-12-08（盘后版）</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2230;--line:#30363d;--txt:#e6edf3;--muted:#8b949e;--up:#ff5c5c;--down:#26c281;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:16px;font-size:15px;}
+.wrap{max-width:1080px;margin:0 auto;}
+h1{font-size:22px;color:#fff;line-height:1.4;}
+h2{font-size:18px;color:#fff;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--up);}
+h3{font-size:15px;color:#fff;margin:14px 0 8px;}
+.sub{color:var(--muted);font-size:14px;margin:6px 0;}
+.meta{font-size:13px;color:var(--muted);margin:4px 0;}
+.note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--muted);margin:10px 0;}
+.alert{background:rgba(255,92,92,.08);border:1px solid var(--up);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--txt);margin:10px 0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;}
+.hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.hd .t{font-size:16px;color:#fff;font-weight:700;}
+.hd .ts{font-size:12px;color:var(--muted);}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0;}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;}
+.kpi .n{font-size:20px;font-weight:700;}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:4px;}
+.up{color:var(--up);}
+.down{color:var(--down);}
+.mut{color:var(--muted);}
+.b{font-weight:700;}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;}
+thead th{position:sticky;top:0;background:var(--card2);z-index:3;color:#fff;font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+tbody td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tbody td:first-child{position:sticky;left:0;background:var(--card);font-weight:600;white-space:nowrap;z-index:2;}
+tbody tr:nth-child(even){background:rgba(255,255,255,.02);}
+tbody tr:last-child td{border-bottom:none;}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;white-space:nowrap;}
+.pill-up{background:rgba(255,92,92,.15);color:var(--up);}
+.pill-down{background:rgba(38,194,129,.15);color:var(--down);}
+.pill-neutral{background:rgba(139,148,158,.15);color:var(--muted);}
+.pill-warn{background:rgba(240,200,80,.15);color:#e8c04a;}
+.pill-fund{background:rgba(80,150,255,.15);color:#5aa0ff;}
+.pill-var{background:rgba(180,120,255,.15);color:#b478ff;}
+.pill-tag{background:var(--card2);color:var(--txt);border:1px solid var(--line);}
+.src{font-size:12px;color:var(--muted);}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:middle;}
+.badge-new{background:rgba(38,194,129,.2);color:#4ad9a0;}
+.badge-cont{background:rgba(139,148,158,.2);color:var(--muted);}
+.tbc{background:var(--card);border-left:4px solid #6e7681;padding:10px 14px;border-radius:4px;font-size:13px;color:var(--muted);margin:10px 0;}
+.tbc .tt{font-weight:700;color:#9aa3ad;margin-bottom:4px;}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+.nav a{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:13px;color:var(--txt);text-decoration:none;}
+.nav a:hover{border-color:var(--up);}
+ul{margin:6px 0 6px 18px;}
+li{margin:4px 0;}
+.foot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0;font-size:12px;color:var(--muted);line-height:1.8;}
+.foot b{color:#c9d1d9;}
+.divider{height:1px;background:var(--line);margin:16px 0;}
+.speed{border-left:3px solid var(--up);padding:8px 12px;margin:8px 0;background:var(--card);border-radius:0 6px 6px 0;}
+.speed .tt{font-size:13px;color:#fff;font-weight:600;margin-bottom:2px;}
+.verdict{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 〇 头部 -->
+<h1>港股热门榜个股板块分析_2026-12-08</h1>
+<div class="sub">【图解复盘】港股热门榜上涨个股 · 板块与上涨原因分析（盘后版）</div>
+<div class="meta">数据时间：2026-12-08 16:00 收盘（盘后信息截至 18:10）｜来源：港股热门榜收盘数据 / 公开行情 + 全天公开资讯；颜色约定：涨=红，跌=绿。</div>
+<div class="note">📌 数据说明：行情为<b>当日收盘数据（16:00），非盘中快照</b>；盘后信息截至 18:10，临近次日开盘可能变动；涨=红、跌=绿（中文习惯）；本报告为公开信息整理与逻辑分析，<b>非投资建议</b>。今日港股/A股均正常全日交易，非休市、非半日市，无需休市提示。</div>
+
+<!-- 60秒速览 -->
+<div class="card">
+<h2>60 秒速览</h2>
+<div class="speed"><span class="pill pill-up">核心</span>恒指两连涨 +0.90% 报 22,552.78，恒科 +1.33%，但缩量至 1,778.7 亿，反弹根基偏弱。<span class="badge badge-new">新增</span></div>
+<div class="speed"><span class="pill pill-up">主线</span>物理AI/机器人 + 半导体 + 黄金 + 医药CXO 领涨；智谱 +12.75%（浙商买入）、商米 +16.25% 再创新高。</div>
+<div class="speed"><span class="pill pill-up">最强</span>酷芯（00977）新股首日 +115.70% —— 迷你盘超购 4515 倍，端侧AI芯片龙头。<span class="badge badge-new">新增</span></div>
+<div class="speed"><span class="pill pill-down">风险</span>西普尼 -66.75% 午后闪崩、博雷顿 -55%、MINIMAX -2%；锂电/新能源车承压（花旗看淡2027锂）。</div>
+<div class="speed"><span class="pill pill-fund">资金</span>南向净买 98.31 亿；净买盈富 40.26 亿托举指数，但净卖智谱 9.91 亿/百度 5.14 亿。<span class="badge badge-new">新增</span></div>
+<div class="verdict">当日最强主线：<b>物理AI/机器人 + 半导体/端侧AI芯片</b> ｜ 上榜主线个股数量：<b>2/10</b>（酷芯端侧AI芯片、金泰丰SAF；其余8席为微盘无催化，真主线在榜外）｜ 最强个股：<b>酷芯 +115.70%</b>（新股首日）｜ 明日最大变量：<b>智谱浙商评级发酵 vs 南向净卖9.91亿的多空分歧</b></div>
+</div>
+
+<!-- 锚点导航 -->
+<div class="nav">
+<a href="#s0">速览</a><a href="#s1">一 大盘背景</a><a href="#s2">二 榜单归类</a><a href="#s3">三 板块归堆</a><a href="#s4">四 板块驱动</a><a href="#s5">五 逐一点评</a><a href="#s6">六 最强拆解</a><a href="#s7">七 盘后增量</a><a href="#s8">八 风险提示</a>
+</div>
+
+<!-- 一 大盘背景 -->
+<div class="card" id="s1">
+<h2>一、当日港股大盘背景（盘后版）</h2>
+<div class="kpis">
+<div class="kpi"><div class="n up">22,552.78</div><div class="l">恒生指数 +0.90%（+200.92）</div></div>
+<div class="kpi"><div class="n up">3,548.75</div><div class="l">恒生科技 +1.33%（+46.58）</div></div>
+<div class="kpi"><div class="n up">7,552.32</div><div class="l">国企指数 +0.76%（+57.13）</div></div>
+<div class="kpi"><div class="n up">3,794.11</div><div class="l">红筹指数 +0.83%（+31.09）</div></div>
+<div class="kpi"><div class="n">1,778.7亿</div><div class="l">主板成交（较12-07的1,973.10亿 <span class="down">缩量9.9%</span>）</div></div>
+<div class="kpi"><div class="n up">+98.31亿</div><div class="l">南向净买入（沪+71.63/深+26.69）</div></div>
+</div>
+<p>恒指收涨 <b class="up">0.90%</b> 报 <b>22,552.78</b>（+200.92），实现<b>两连涨</b>；恒生科技 <b class="up">+1.33%</b> 报 <b>3,548.75</b>（+46.58）；国企指数 <b class="up">+0.76%</b> 报 <b>7,552.32</b>；红筹 <b class="up">+0.83%</b> 报 <b>3,794.11</b>；主板成交 <b>约 1,778.73 亿港元</b>，较 12-07 的 1,973.10 亿<b class="down">缩量约 9.9%</b>，<b>量能未放大</b>。</p>
+<p>三大指数<b>低开高走、全天稳步上行</b>：恒指开 22,398.40（-0.21%）→ 收 +0.90%，全天单边上行；恒科开 3,514.83 → 盘中高 3,568.07 / 低 3,468.53 → 收 +1.33%，振幅 2.84%。<b>结构分化显著</b>：物理AI/医药/黄金/半导体领涨，新能源车/锂电/银行/石油回调；科网权重托举（腾讯 +3.01% 成交 78.44 亿、小米 +3.14%、美团 +2.65%、联想 +4.03%）。A 股同日正常（上证 +1.08% 报 3,639.59），无需休市提示。南向资金净买入 <b class="up">98.31 亿</b>（12-07 曾净卖 96.33 亿，今日回补）。<span class="src">来源：恒指/恒科/国指/红筹为 16:08 收盘口径（东财 basic_info / 新浪 / 每经 / 中新经纬 / 凤凰财经多源一致）；主板成交为恒指成交额口径 177,872,583,990 元。</span></p>
+</div>
+
+<!-- 二 榜单归类 -->
+<div class="card" id="s2">
+<h2>二、榜单个股 → 板块归类（一图看懂）</h2>
+<div class="hd"><span class="t">港股热门榜 · 收盘涨幅榜前 10（上涨个股）</span><span class="ts">取数快照：16:08 收盘 / 盘后信息截至 18:10</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>排名</th><th>名称·代码</th><th>收盘价(港元)</th><th>当日涨幅</th><th>所属板块</th><th>上涨核心逻辑</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>酷芯 <span class="mut">00977</span></td><td>283.00</td><td class="up b">+115.70%（红）</td><td><span class="pill pill-tag">端侧AI芯片/半导体</span></td><td>新股首日：迷你盘（仅10%流通/无基石/无绿鞋）+超购4515倍+端侧AI景气 <span class="badge badge-new">新增</span></td></tr>
+<tr><td>2</td><td>中亚烯谷集团 <span class="mut">00063</span></td><td>0.117</td><td class="up b">+69.57%（红）</td><td><span class="pill pill-tag">微盘·工业</span></td><td>无公开催化，成交极低 <span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+<tr><td>3</td><td>中国金融国际 <span class="mut">00721</span></td><td>0.07</td><td class="up b">+37.74%（红）</td><td><span class="pill pill-tag">微盘·金融</span></td><td>无公开催化 <span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+<tr><td>4</td><td>三爱健康集团 <span class="mut">01889</span></td><td>0.14</td><td class="up b">+28.57%（红）</td><td><span class="pill pill-tag">微盘·医药</span></td><td>无公开催化 <span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+<tr><td>5</td><td>锐信控股 <span class="mut">01399</span></td><td>0.28</td><td class="up b">+25.00%（红）</td><td><span class="pill pill-tag">微盘·电子</span></td><td>无公开催化 <span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+<tr><td>6</td><td>联洋智能控股 <span class="mut">01561</span></td><td>0.07</td><td class="up b">+24.53%（红）</td><td><span class="pill pill-tag">微盘·软件</span></td><td>无公开催化 <span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+<tr><td>7</td><td>金泰丰国际控股 <span class="mut">09689</span></td><td>2.95</td><td class="up b">+23.95%（红）</td><td><span class="pill pill-tag">能源·SAF</span></td><td>12-04 拟1.96亿购珠海虹彩生物51%切入40万吨/年SAF，意向书延续发酵，无新公告 <span class="badge badge-cont">延续分析</span></td></tr>
+<tr><td>8</td><td>荣晖控股 <span class="mut">08213</span></td><td>0.18</td><td class="up b">+22.00%（红）</td><td><span class="pill pill-tag">微盘·餐饮</span></td><td>无公开催化（历史回撤镜鉴：11-19 +21%→-51.52%）<span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+<tr><td>9</td><td>吉星新能源 <span class="mut">03395</span></td><td>0.19</td><td class="up b">+20.00%（红）</td><td><span class="pill pill-tag">微盘·油气</span></td><td>无公开催化 <span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+<tr><td>10</td><td>恒月控股 <span class="mut">01723</span></td><td>0.47</td><td class="up b">+18.99%（红）</td><td><span class="pill pill-tag">微盘·地产</span></td><td>无公开催化（12-04曾+96.88%、12-07+24.32%持续）<span class="tbc" style="display:inline;padding:1px 6px;">待证实</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:10px;"><b>一句话归纳：</b>这不是分散的个股行情——涨幅榜前 10 中<b>仅 2 席</b>（酷芯=端侧AI芯片、金泰丰=SAF）有真实催化，其余 <b>8 席为微盘/GEM 无量无催化</b>（待证实）；当日<b>真正的主线（物理AI/机器人、半导体、黄金、医药CXO、内房、科网权重）几乎全在榜外</b>。最强主线：<span class="pill pill-up">物理AI/机器人</span><span class="pill pill-up">半导体/端侧AI芯片</span>。</p>
+</div>
+
+<!-- 三 板块归堆 -->
+<div class="card" id="s3">
+<h2>三、板块归堆（当日结构）</h2>
+<div class="hd"><span class="t">五大方向 · 强/中/弱</span><span class="ts">口径：16:00 收盘</span></div>
+<h3>方向一：AI大模型/应用 <span class="pill pill-up">最强</span></h3>
+<p>智谱 02513 <b class="up">+12.75%</b> 收387.40（浙商"买入"）<span class="pill pill-up">强</span>｜商米科技-W <b class="up">+16.25%</b> 收270.40（再创新高）<span class="pill pill-up">强</span>｜MINIMAX <b class="down">-2%+</b> 报170（回落翻绿）<span class="pill pill-down">弱</span>。上榜约 1/10，主线在榜外。</p>
+<h3>方向二：物理AI/机器人/具身智能 <span class="pill pill-up">强</span></h3>
+<p>商米科技-W +16.25%（再创新高）｜优必选 09880 +6.18%｜欢创科技 06802 +5.66%（三星订单）｜微亿智造 03275 +12.77%（回升至接近上市价）｜傅里叶 03625 +10.66%；空头端博雷顿 <b class="down">-55%+</b>（概念内分化）。</p>
+<h3>方向三：半导体/端侧AI芯片 <span class="pill pill-up">强</span>（板块 +4.04%）</h3>
+<p>酷芯 00977 +115.70%（新股首日）｜澜起科技 06809 +4.67% 收172.60｜兆易创新 03986 +3.14%（酷芯最大外部股东）｜上海复旦 +3%+｜峰岹科技 01304 +9.90%｜宏芯宇 02681 +8.34%｜曦智科技 01879 +9.19%｜普源精电 00537 +8.73%｜纳真科技 09856 +12.71%。</p>
+<h3>方向四：黄金/贵金属 + 医药CXO <span class="pill pill-up">避险+基本面双轮·强</span></h3>
+<p><b>黄金</b>（板块 +3.37%）：赤峰黄金 06693 +5.84% 收34.06｜潼关黄金 00340 +5.71%｜山东黄金 01787 +5.47% 收17.35｜招金矿业 01818 +4.95% 收16.95｜紫金黄金国际 02259 +3.28% 收119.5。<br><b>医药CXO</b>：再鼎医药 09688 +7.56%｜康龙化成 03759 +5.81% 收32.44｜药明生物 02269 +4.75% 收47.68｜药明康德 02359 +4.26%｜药明合联 02268 +8.54%｜云顶新耀 01952 +4.35%｜博安生物 +9.47%｜康沣生物 +11.58%｜健世科技 +10.89%。</p>
+<h3>方向五：内房/地产 + 科网权重 <span class="pill pill-warn">政策修复+托举·中</span></h3>
+<p><b>内房</b>（延续）：绿城中国 03900 +6.35% 收4.775｜龙湖集团 00960 +4.56% 收3.785｜世茂集团 00813 +5.41%｜融创中国 01918 +2.90%｜中国奥园 +11.76%｜宝龙商业 +9.13%｜花样年 +9.09%｜合景泰富 +8.11%。<br><b>科网权重</b>：腾讯 00700 +3.01% 收349.40（成交78.44亿）｜小米 01810 +3.14% 收24.96｜美团 03690 +2.65% 收67.80｜联想集团 00992 +4.03% 收19.09。</p>
+<div class="tbc"><span class="tt">⚠ 空头/分化侧</span>新能源车/锂电承压（宁德时代 -4%、理想 -3%、蔚来/比亚迪 -2%+）；MINIMAX -2%；博雷顿 -55%；西普尼 02583 -66.75% 午后闪崩；银行/石油/食品/电气设备回调。花旗 12-07 看淡 2027 锂需求、电池价格 2027 进入下行周期。</div>
+</div>
+
+<!-- 四 板块驱动 -->
+<div class="card" id="s4">
+<h2>四、为什么会涨？——板块级驱动（当日真实催化）</h2>
+<div class="hd"><span class="t">驱动因素 → 具体内容 → 来源时点</span><span class="ts">盘后版·全天视角</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:120px;">驱动因素</th><th>具体内容</th><th style="width:170px;">来源时点</th></tr></thead>
+<tbody>
+<tr><td><span class="pill pill-up">黄金</span></td><td>央行连续<b>25个月</b>增持黄金（11月末7,894万盎司，环比+64万盎司）；美国就业数据弱→国际金价反弹；财信证券：加息预期或反复，短期金价震荡修复。</td><td>央行官方储备资产 12-07；凤凰财经/每经 12-08</td></tr>
+<tr><td><span class="pill pill-up">AI大模型</span></td><td>浙商证券 12-08 给予<b>智谱"买入"</b>——GLM-5.4架构创新降低算力成本、网安业务打开第二曲线、预计2028年营收229亿元并扭亏、纳入恒指有望成为催化、国产算力闭环与模型迭代验证期投资价值凸显。</td><td>财联社 12-08；每经 12-08</td></tr>
+<tr><td><span class="pill pill-up">医药CXO</span></td><td>花旗重申对中国领先CRDMO建设性看法，<b>康龙化成H股/药明生物为首选</b>（2027年预测PE约16倍/22倍，低于同业约30倍）；12月首周大批国内外药企产品获FDA批准，行业由管线建设过渡至商业化收获期。</td><td>腾讯/凤凰财经 12-08；花旗</td></tr>
+<tr><td><span class="pill pill-up">内房</span></td><td>12-07 政治局会议"推动房地产发展新模式基础制度平稳落地、努力稳住房地产市场"；浙商证券：指引性与前瞻性突出，若中央经济工作会议及部委跟进给出具体政策工具，板块存在政策预期修复弹性。</td><td>每经/浙商证券 12-08</td></tr>
+<tr><td><span class="pill pill-up">物理AI</span></td><td>欢创科技 12-08 公告业务进展：2025年已切入<b>三星电子数码家电事业部</b>合格供应商名单并已收到订单（智能机器人核心传感器）；2026-08与全球水下机器人头部企业达成水下激光合作，已获首个量产订单。</td><td>凤凰财经/公司公告 12-08</td></tr>
+<tr><td><span class="pill pill-var">AI硬件/算力</span></td><td>上周五WSJ报道"Q4环比仅增25%"与今日表态形成反差，夯实AI商业化与算力需求逻辑；另 Anthropic/OpenAI 被曝发现椭圆曲线密码学漏洞（细节待核）。</td><td>腾讯新闻 12-08</td></tr>
+<tr><td><span class="pill pill-down">锂电/新能源车（利空）</span></td><td>花旗 12-07 报告：2027年锂需求前景仍偏淡、电池价格2027年进入下行周期（宁德时代Q3业绩逊色+11月下调生产计划后市场预期转弱）。</td><td>申万宏源/花旗 12-08</td></tr>
+<tr><td><span class="pill pill-fund">南向资金</span></td><td>净买入 <b>98.31亿</b>（沪+71.63/深+26.69，买433.28/卖334.97）；净买盈富基金40.26亿+恒生中国企业13.13亿（指数ETF托举）、MINIMAX 4.58亿/中芯4.26亿；<b>净卖智谱9.91亿</b>/百度5.14亿。</td><td>财联社/人民财讯 12-08</td></tr>
+<tr><td><span class="pill pill-neutral">机构观点</span></td><td>招商证券：悲观预期（海外AI融资风险/互联网盈利下修/流动性收紧）已较充分反映，负反馈缓解，短期有望维持修复动能；银河证券：港股互联网进入估值与情绪双底部，建议AI应用及内容制作产业链+头部互联网平台。</td><td>每经 12-08</td></tr>
+<tr><td><span class="pill pill-neutral">结构性</span></td><td>光大证券：冬令时港股与美股夜盘重叠约5小时，港股首次与美股现货在全球风险资产主要定价时段并行，"白天两地共同定价"。</td><td>申万宏源/光大 12-08</td></tr>
+<tr><td><span class="pill pill-warn">全天情绪演变</span></td><td>低开高走、全天稳步上行：恒指开22,398.40（-0.21%）→收22,552.78（+0.90%）；恒科开3,514.83→高3,568.07→收3,548.75。尾盘西普尼-66.75%闪崩、智谱冲高399后回落至387.40，题材股情绪尾部转弱。</td><td>各媒体收盘稿 12-08</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- 五 逐一点评 -->
+<div class="card" id="s5">
+<h2>五、每只股票"为什么涨"逐一点评</h2>
+<div class="hd"><span class="t">榜单前10逐一短评 + 榜外主线点睛</span><span class="ts">16:00收盘口径</span></div>
+<h3>榜单前10</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>个股</th><th>点评（1-2句）</th></tr></thead>
+<tbody>
+<tr><td>酷芯 00977 <span class="badge badge-new">新增</span></td><td>+115.70%。新股首日，端侧AI芯片（无人机/AR眼镜视觉处理SoC），驱动=迷你盘（10%流通/无基石/无绿鞋）+超购4515倍+端侧AI景气，属"筹码稀缺+情绪"驱动，无基本面锚、无券商评级。</td></tr>
+<tr><td>中亚烯谷 00063 <span class="badge badge-cont">延续分析</span></td><td>+69.57%。微盘（0.117港元），无公告无催化，成交极低；12-07曾+53.33%，持续异动，追高极易被套。待证实。</td></tr>
+<tr><td>中国金融国际 00721</td><td>+37.74%。微盘（0.07港元），无公开催化。待证实。</td></tr>
+<tr><td>三爱健康 01889</td><td>+28.57%。微盘（0.14港元），无公开催化。待证实。</td></tr>
+<tr><td>锐信控股 01399</td><td>+25.00%。微盘（0.28港元），无公开催化。待证实。</td></tr>
+<tr><td>联洋智能 01561</td><td>+24.53%。微盘（0.07港元），无公开催化。待证实。</td></tr>
+<tr><td>金泰丰 09689 <span class="badge badge-cont">延续分析</span></td><td>+23.95% 收2.95。SAF意向书延续发酵（12-04拟1.96亿购珠海虹彩生物51%切入40万吨/年SAF），今日无新公告；薄毛利主业、换手极低，涨幅已大。</td></tr>
+<tr><td>荣晖控股 08213 <span class="badge badge-cont">延续分析</span></td><td>+22.00%。微盘（0.18港元），无公开催化；11-19曾+21%后-51.52%为回撤镜鉴。待证实。</td></tr>
+<tr><td>吉星新能源 03395</td><td>+20.00%。微盘（0.19港元），无公开催化。待证实。</td></tr>
+<tr><td>恒月控股 01723 <span class="badge badge-cont">延续分析</span></td><td>+18.99%。微盘（0.47港元），12-04曾+96.88%/12-07+24.32%持续，无公开催化。待证实。</td></tr>
+</tbody>
+</table>
+</div>
+<h3>榜外主线点睛（重点）</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>个股</th><th>点评</th></tr></thead>
+<tbody>
+<tr><td>智谱 02513 <span class="badge badge-new">新增</span></td><td><b class="up">+12.75%</b> 收387.40（成交76.71亿/换手7.83%/振幅21.89%）。催化=浙商证券12-08"买入"（GLM-5.4降本/网安第二曲线/2028扭亏229亿/恒指纳入）；但南向净卖9.91亿、冲高399后回落，多空分歧大。<b>（评级≠立刻上涨）</b></td></tr>
+<tr><td>商米科技-W 06810 <span class="badge badge-cont">延续分析</span></td><td><b class="up">+16.25%</b> 收270.40 <b>再创新高</b>。物理AI主线共振（高盛物理AI研报+欢创三星订单带动），无新公告；注意12-02/03/07已拆解、高位波动大。</td></tr>
+<tr><td>微亿智造 03275 <span class="badge badge-cont">延续分析</span></td><td><b class="up">+12.77%</b> 收13.60。工业具身智能，回升至接近12-04上市价13.55；12-04上市首日曾浮亏41%，波动大。</td></tr>
+<tr><td>优必选 09880</td><td><b class="up">+6.18%</b> 收62.75。机器人主线beta，跟随物理AI/具身智能情绪。</td></tr>
+<tr><td>欢创科技 06802 <span class="badge badge-new">新增</span></td><td><b class="up">+5.66%</b> 收84.00。个股专属催化：切入三星数码家电合格供应商并收订单（智能机器人核心传感器）+水下机器人激光首个量产订单。</td></tr>
+<tr><td>澜起科技 06809 / 兆易创新 03986</td><td>澜起 <b class="up">+4.67%</b> 收172.60 / 兆易 <b class="up">+3.14%</b> 收256.60。半导体板块+4.04%；兆易为酷芯最大外部股东（上市后持股11.5%），与端侧AI芯片主线共振。</td></tr>
+<tr><td>赤峰黄金 06693 / 山东黄金 01787 / 招金 01818</td><td>赤峰 <b class="up">+5.84%</b> 收34.06 / 山东 <b class="up">+5.47%</b> 收17.35 / 招金 <b class="up">+4.95%</b> 收16.95。央行连续25个月增持黄金+美国就业弱+金价反弹，避险与基本面双轮。</td></tr>
+<tr><td>再鼎 09688 / 康龙化成 03759 / 药明生物 02269</td><td>再鼎 <b class="up">+7.56%</b> / 康龙 <b class="up">+5.81%</b> 收32.44 / 药明生物 <b class="up">+4.75%</b> 收47.68。CRDMO商业化收获期+花旗重申建设性（康龙/药明生物首选），估值修复。</td></tr>
+<tr><td>绿城 03900 / 龙湖 00960</td><td>绿城 <b class="up">+6.35%</b> 收4.775 / 龙湖 <b class="up">+4.56%</b> 收3.785。12-07政治局会议"努力稳住房地产市场"政策预期修复。</td></tr>
+<tr><td>腾讯 00700 / 小米 01810 / 美团 03690 / 联想 00992</td><td>腾讯 <b class="up">+3.01%</b> 收349.40（成交78.44亿）/ 小米 <b class="up">+3.14%</b> 收24.96 / 美团 <b class="up">+2.65%</b> 收67.80 / 联想 <b class="up">+4.03%</b> 收19.09。科网权重托举指数，无个股专属新催化。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- 六 重点拆解 -->
+<div class="card" id="s6">
+<h2>六、重点拆解：酷芯（00977.HK）—— 当日涨幅第一（+115.70%，新股首日）</h2>
+<h3>1. 它是什么公司</h3>
+<p><b>合肥酷芯微电子</b>，2011年成立（姚海平/沈泊/钟琪联合创办），<b>2026-12-08 港交所主板上市</b>，华泰金融控股（香港）独家保荐；<b>无晶圆厂（Fabless）视觉处理AI SoC供应商</b>，产品=视觉处理AI SoC + 无线视频传输SoC + 配套智能模组，应用于<b>无人机、智能物联、智能可穿戴（AR/AI眼镜）</b>；总部合肥高新区，上海/香港设子公司。</p>
+<p>市场地位（2025年收入，弗若斯特沙利文）：中国视觉处理AI SoC市场<b>第八</b>（份额1.1%）、无人机视觉处理AI SoC市场<b>第三</b>（份额6.9%）、AR眼镜视觉处理AI SoC市场<b>第二</b>。成长数据：2023-25营收 1.05→4.49→4.98亿元（CAGR约118%），毛利率 11.2%→32.2%→44.2%，2023/24亏损3.08亿/2.16亿元，<b>2025年净利1650万（经调整7040万）扭亏</b>；2026年前5月营收2.29亿+14.7%、毛利率41.4%、期内亏损1857万。客户：前五大客户占比 72.3%/76.1%/60.1%/65.4%（客户集中度高）。股东：IPO前姚海平6.90%/沈泊7.63%/钟琪6.33%，三人（一致行动人）+上海灵眸/慧眸/基璇合计约<b>32.84%</b>为单一最大股东集团；<b>兆易创新为最大外部股东</b>（上市后持股11.5%）；合肥/北京/上海国资产业基金参与。</p>
+<h3>2. 上涨的直接催化剂（逻辑链）</h3>
+<p><b>12-08 上市首日</b>。① 发行价<b>131.2港元</b>（上限定价）；② 全球发售仅<b>343.185万股，占发行后总股本10%</b>，且<b>未引入基石投资者、未设置超额配股权</b>→上市初期<b>流通盘极小（"迷你盘"）</b>；③ 公开发售<b>超购约4515.73倍</b>（11.3万人申请、一手中签率1%、认筹总额约2056亿港元）、国际配售2.08倍；④ <b>端侧AI硬件爆发周期</b>（无人机/AR眼镜/机器人视觉处理SoC需求拐点+端侧大模型轻量化部署），高毛利AI芯片出货占比提升。</p>
+<p><b>时间线</b>：暗盘三大券商报捷、最多升约1.02倍→12-08 开261.6（+99.4%）→尾市升幅扩大→<b>收283.00（+115.70%）</b>，总市值约<b>97亿港元</b>，一手（50股）账面赚约7590港元。</p>
+<h3>3. 上涨的"助攻"因素</h3>
+<p>次新/新股情绪（2026下半年港股新股认购榜前三）；兆易创新股东背书与半导体主线共振；国产算力/端侧AI主线；迷你盘低流通博弈（无早期机构锁定期牵制）；首日无解禁压力。</p>
+<h3>4. 必须提示的风险（客观）</h3>
+<ul>
+<li><b>招股书提示：2026年全年仍可能录得净亏损</b>（赎回负债账面值增幅较大、研发开支增加、上市相关费用）——基本面尚未稳定盈利。</li>
+<li><b>客户集中度高</b>（前五大客户占比约65.4%），单一大客户订单波动可能影响业绩。</li>
+<li><b>仅10%流通盘、首日爆炒后波动极大</b>，无基本面锚、无券商覆盖/无目标价；次日回吐风险高（参考微亿智造12-04上市首日冲高后浮亏41%的镜鉴）。</li>
+<li>发行股本结构特殊（一致行动人约32.84%+兆易创新11.5%），关注后续解禁与股东结构变化。</li>
+</ul>
+<p class="src">注：酷芯暂无券商评级，本段未引用"评级=上涨"类表述；以上为公司招股书与港交所披露整理，媒体转述作补充。</p>
+</div>
+
+<!-- 七 盘后增量 -->
+<div class="card" id="s7">
+<h2>七、盘后增量信息（盘后版 · 截至18:10）</h2>
+<div class="hd"><span class="t">按重要性列5条</span><span class="ts">盘后信息截至 18:10</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th style="width:200px;">事件</th><th>内容</th><th style="width:180px;">来源时间</th><th>对次日影响（1句）</th></tr></thead>
+<tbody>
+<tr><td><span class="pill pill-fund">南向资金明细</span></td><td>净买盈富基金40.26亿+恒生中国企业13.13亿（指数ETF托举）；净买MINIMAX-W 4.58亿/中芯国际4.26亿；<b>净卖智谱9.91亿</b>/百度集团-W 5.14亿。</td><td>财联社/人民财讯 12-08</td><td>指数权重托举，但AI大模型龙头遭南向逢高减仓，多空分歧。</td></tr>
+<tr><td><span class="pill pill-up">券商研报</span></td><td>浙商证券 12-08：<b>智谱"买入"</b>（GLM-5.4降本/网安第二曲线/2028营收229亿扭亏/恒指纳入）；<b>MINIMAX"买入"</b>（M4适配国产算力/网安商业化/毛利率升至55%）。</td><td>财联社 12-08</td><td>AI大模型双雄获券商唱好，但需与南向净卖/短线涨幅对照，属中期逻辑。</td></tr>
+<tr><td><span class="pill pill-up">公司回购</span></td><td>中石化（00386）12-08 回购537.60万股@4.46-4.50港元，代价2411.24万港元，<b>拟注销</b>。</td><td>21财经/东财 12-08</td><td>央企回购延续，高股息防御端支撑。</td></tr>
+<tr><td><span class="pill pill-up">机构观点</span></td><td>花旗重申对中国领先CRDMO建设性看法，<b>康龙化成H股/药明生物为首选</b>（2027年PE约16/22倍 vs 同业30倍）。</td><td>腾讯/凤凰 12-08</td><td>医药CXO估值修复逻辑延续。</td></tr>
+<tr><td><span class="pill pill-down">风险事件</span></td><td>西普尼（02583）午后闪崩<b>-66.75%</b>收26.80——黄金表壳手表股，无明确新公告，或为流动性/获利了结事件。</td><td>每经/腾讯 12-08</td><td>高位题材股流动性风险警示，无直接关联榜单。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">注：西普尼闪崩动因未获公告核实，列"待证实"；其余为可核实公开信息。暂无明显针对榜单前10其余个股的重大盘后公告。</p>
+</div>
+
+<!-- 八 风险提示 -->
+<div class="card" id="s8">
+<h2>八、风险提示（当日榜单需注意的3点）</h2>
+<div class="speed"><span class="pill pill-warn">风险1</span><b>微盘/新股无基本面锚</b>：涨幅榜前10中<b>8席为微盘无催化</b>（中亚烯谷/中国金融国际/三爱健康/锐信/联洋/荣晖/吉星/恒月，成交极低），酷芯首日+115.7%后次日波动大（仅10%流通盘）；荣晖（11-19 +21%→-51.52%）、恒月（12-04 +96.88%后回落）等历史回撤镜鉴在前，<b>追高极易被套</b>。</div>
+<div class="speed"><span class="pill pill-warn">风险2</span><b>评级≠立刻上涨、估值与业绩匹配度低</b>：智谱机构目标均价1295.06（现价387.4，为历史高位口径、隐含+234%），但<b>南向净卖9.91亿</b>、冲高399后回落；商米+16.25%再创新高但高位波动大；酷芯无券商覆盖且2026年或仍亏损——浙商"买入"属中期逻辑，<b>短线仍受大盘情绪与资金主导</b>。</div>
+<div class="speed"><span class="pill pill-warn">风险3</span><b>主线分化+外围扰动</b>：MINIMAX-2%、博雷顿-55%、西普尼-66.75%显示题材股情绪脆弱；花旗看淡2027锂、新能源车/锂电承压（宁德-4%/理想-3%）；港股<b>缩量反弹至1,778.7亿</b>，量能未放大，反弹持续性待验证；12月加息预期与美股波动仍压制风险偏好。</div>
+</div>
+
+<!-- 页脚 -->
+<div class="foot">
+<b>数据来源：</b>致富CHIEF热门榜（原文未取，以公开行情替代）/ 东方财富港股行情指标·basic_info / 新浪财经 / 腾讯财经（qt.gtimg.cn） / 每经·腾讯新闻 / 中新经纬 / 凤凰财经 / 财联社 / 21财经·人民财讯 / 香港经济日报 / 智通财经 / 公司IR·港交所披露 / 巨潮资讯（辅助核验），详见正文来源标注。<br>
+<b>数据说明：</b>行情为当日16:00收盘数据（非盘中快照）；盘后信息截至18:10，临近次日开盘可能变动；无法核实的数据标注"暂无/待更新"，传闻仅进灰底"待证实"块；同一数据双源差异&gt;1个百分点标注"两源分歧"并优先采用主口径；颜色约定：涨=红、跌=绿（中文习惯）；个股价格与涨幅以收盘数据及公开报道为准。<br>
+<b>免责声明：</b>本文为公开信息整理与逻辑分析，<b>非投资建议</b>；券商评级引用已注明机构名与日期，并注明"评级≠立刻上涨"；股票有风险，投资需谨慎。本报告由 AI 编辑生成，可能存在信息不完整或滞后，仅供参考。
+</div>
+
+</div>
+</body>
+</html>

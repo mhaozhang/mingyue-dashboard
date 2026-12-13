@@ -1,0 +1,159 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b11;--card:#111722;--card-h:#161e2b;--line:#1f2836;--line2:#2a3546;
+  --txt:#e7ecf5;--sub:#9aa5b8;--muted:#616d82;
+  --gold:#e3b85f;--gold2:#f7dc9a;--up:#ff4d5e;--down:#25c98a;
+}
+html,body{height:100%;background:#080b11}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  color:var(--txt);-webkit-font-smoothing:antialiased;font-size:14px;overflow:hidden;
+}
+.layout{display:flex;height:100vh}
+
+/* ---------- 侧栏 ---------- */
+.side{
+  width:322px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+}
+.side-head{
+  padding:18px 18px 14px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.side-head .h{font-size:15px;font-weight:700;letter-spacing:2px;
+  background:linear-gradient(90deg,#f7dc9a,#e3b85f 50%,#fff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;font-family:"Songti SC","STSong",serif}
+.side-head .c{font-size:11px;color:var(--muted)}
+#list{flex:1;overflow-y:auto;padding:10px 12px 30px}
+/* 搜索框 */
+.search-wrap{padding:10px 12px 2px}
+#q{
+  width:100%;padding:8px 11px;border-radius:8px;border:1px solid var(--line2);
+  background:#0d131d;color:var(--txt);font-size:12.5px;font-family:inherit;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+#q::placeholder{color:var(--muted)}
+#q:focus{border-color:rgba(227,184,95,.55);background:#101724}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.group.hide{display:none}
+.group{margin-bottom:14px}
+.g-head{display:flex;align-items:center;gap:7px;padding:7px 6px 6px;font-size:12.5px}
+.g-head b{font-weight:600;color:var(--txt);flex:1}
+.g-head em{font-style:normal;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mkt{font-size:9.5px;padding:2px 5px;border-radius:4px;font-weight:600;background:rgba(255,255,255,.06);color:var(--sub)}
+.m-A股{background:rgba(227,184,95,.16);color:var(--gold2)}
+.m-港股{background:rgba(167,139,250,.18);color:#c4b5fd}
+.m-美股{background:rgba(72,201,222,.15);color:#7dd3e0}
+.m-科技{background:rgba(37,201,138,.15);color:#5fe0ad}
+.m-商品{background:rgba(251,146,60,.16);color:#fdba74}
+.m-产业{background:rgba(244,114,182,.16);color:#f9a8d4}
+.m-前沿{background:rgba(96,165,250,.18);color:#93c5fd}
+.m-综合{background:rgba(148,163,184,.16);color:#cbd5e1}
+.m-社媒{background:rgba(168,85,247,.18);color:#d8b4fe}
+.item{
+  display:flex;gap:9px;align-items:center;width:100%;text-align:left;
+  background:transparent;border:1px solid transparent;border-radius:8px;
+  padding:7px 9px;cursor:pointer;color:var(--sub);font-family:inherit;font-size:12px;
+  transition:.14s;
+}
+.item:hover{background:var(--card-h);color:var(--txt)}
+.item.on{background:linear-gradient(135deg,rgba(227,184,95,.16),rgba(227,184,95,.04));border-color:rgba(227,184,95,.4);color:var(--gold2)}
+.item .d{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.item .h{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0;opacity:.75;min-width:30px}
+.item.on .d{color:var(--gold)}
+.item.on .h{color:var(--gold);opacity:.85}
+.item .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{font-size:11.5px;color:var(--muted);padding:6px 10px;font-style:italic}
+
+/* ---------- 右侧 ---------- */
+.stage{flex:1;display:flex;flex-direction:column;min-width:0}
+.stage-head{
+  height:54px;flex-shrink:0;border-bottom:1px solid var(--line);background:var(--card);
+  display:flex;align-items:center;gap:10px;padding:0 18px;font-size:13px;
+}
+.stage-head .mkt{font-size:10px}
+.stage-head .dt{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.stage-head .sp{flex:1}
+.back{
+  color:var(--sub);text-decoration:none;font-size:12.5px;padding:6px 11px;border-radius:8px;
+  border:1px solid var(--line);transition:.15s;white-space:nowrap;
+}
+.back:hover{border-color:var(--gold);color:var(--gold2);background:rgba(227,184,95,.06)}
+#frame{flex:1;width:100%;border:0;background:#0a0e14}
+.tip{color:var(--muted);font-size:12.5px}
+
+/* ---------- 手机端「目录」入口：桌面端全部隐藏 ---------- */
+.dir-btn,.more-bar,.side-foot{display:none}
+@media(max-width:780px){
+  .layout{flex-direction:column}
+  /* 展开时目录是整屏抽屉，13 类 88 份能一次翻完，而不是只给半屏 */
+  .side{
+    width:100%;height:100%;min-height:0;border-right:0;border-bottom:0;
+    position:fixed;inset:0;z-index:60;background:var(--card);
+  }
+  .layout.side-hidden .side{display:none}
+  .stage{flex:1;min-height:0;height:100%}
+  .side-head{padding:14px 16px 12px;border-bottom:1px solid var(--line2)}
+  .side-head .c{font-size:11.5px;color:var(--gold);font-weight:700}
+  .search-wrap{padding:10px 12px 4px}
+  #q{font-size:14px;padding:11px 12px}
+  #list{flex:1;overflow-y:auto;padding:6px 12px 20px}
+  .item{padding:10px;font-size:13px}
+  .item .d,.item .h{font-size:11.5px}
+
+  /* 目录抽屉底部常驻「收起」大按钮 */
+  .side-foot{
+    display:block;flex-shrink:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line2);background:#0d131d;
+  }
+  .side-foot button{
+    display:block;width:100%;height:46px;border:1px solid rgba(227,184,95,.5);
+    border-radius:10px;background:rgba(227,184,95,.10);color:var(--gold2);
+    font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;
+  }
+  .side-foot button span{font-size:16px;margin-right:6px}
+
+  /* 顶栏：金色实心目录按钮，带总数徽标 */
+  .stage-head{height:50px;padding:0 10px;gap:8px}
+  .stage-head .mkt,.stage-head .sp{display:none}
+  .dir-btn{
+    display:inline-flex;align-items:center;gap:5px;flex-shrink:0;
+    height:34px;padding:0 10px;border:0;border-radius:9px;cursor:pointer;
+    background:linear-gradient(135deg,#f7dc9a,#e3b85f);color:#101620;
+    font-family:inherit;font-size:13px;font-weight:800;white-space:nowrap;
+    box-shadow:0 2px 10px rgba(227,184,95,.3);
+  }
+  .dir-btn .ic{font-size:15px;line-height:1}
+  .dir-btn .nb{
+    min-width:20px;padding:1px 4px;border-radius:5px;background:rgba(16,22,32,.16);
+    font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;
+  }
+  .dir-btn:active{transform:scale(.97)}
+  .stage-head .back{font-size:11.5px;padding:6px 8px;flex-shrink:0;opacity:.85}
+  #stageHead{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--sub)}
+  #stageHead .dt{flex-shrink:0;margin-left:6px}
+
+  /* 正文底部常驻的「还有更多」提示条：最大、最显眼的入口 */
+  .more-bar{
+    display:flex;align-items:center;gap:9px;flex-shrink:0;
+    width:100%;height:52px;padding:0 14px;
+    border:0;border-top:1px solid rgba(247,220,154,.55);cursor:pointer;
+    background:linear-gradient(100deg,#f7dc9a,#e3b85f 58%,#d9a94a);
+    color:#101620;font-family:inherit;text-align:left;
+    animation:mbPulse 2.8s ease-in-out infinite;
+  }
+  @keyframes mbPulse{
+    0%,100%{box-shadow:0 -3px 14px rgba(227,184,95,.18)}
+    50%{box-shadow:0 -3px 26px rgba(227,184,95,.6)}
+  }
+  .layout:not(.side-hidden) .more-bar{display:none}
+  .more-bar .mb-ic{font-size:20px;line-height:1;flex-shrink:0}
+  .more-bar .mb-tx{
+    flex:1;min-width:0;font-size:13.5px;font-weight:800;line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .more-bar .mb-go{flex-shrink:0;font-size:11.5px;font-weight:700;opacity:.8;white-space:nowrap}
+  .more-bar .mb-go b{font-size:17px;vertical-align:-1px}
+  .more-bar:active{filter:brightness(.94)}
+  @media(prefers-reduced-motion:reduce){.more-bar{animation:none}}
+}

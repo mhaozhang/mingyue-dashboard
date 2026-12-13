@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大宗商品动态纪要 · 2026-11-13</title>
+<style>
+:root{
+  --bg:#0d1117; --card:#161b22; --card2:#1c2230; --line:#30363d;
+  --txt:#e6edf3; --muted:#8b949e; --up:#ff5c5c; --down:#26c281;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55;}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 12px 60px;}
+h1{font-size:21px;margin:6px 0 2px;}
+h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--up);}
+h3{font-size:14px;margin:16px 0 8px;color:var(--muted);}
+.meta{color:var(--muted);font-size:12px;margin:4px 0;}
+.note{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--muted);font-size:12px;margin:10px 0;}
+.note b{color:var(--txt);}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:11px;margin:2px 3px 2px 0;white-space:nowrap;border:1px solid transparent;}
+.p-bull{background:rgba(255,92,92,.16);color:#ff8a8a;border-color:rgba(255,92,92,.4);}
+.p-bear{background:rgba(38,194,129,.16);color:#5fe0ac;border-color:rgba(38,194,129,.4);}
+.p-neutral{background:rgba(139,148,158,.18);color:#b9c0c8;border-color:rgba(139,148,158,.4);}
+.p-watch{background:rgba(240,190,40,.16);color:#f0c850;border-color:rgba(240,190,40,.4);}
+.p-inv{background:rgba(56,139,253,.16);color:#79b8ff;border-color:rgba(56,139,253,.4);}
+.p-var{background:rgba(163,113,247,.16);color:#c79bff;border-color:rgba(163,113,247,.4);}
+.p-tbc{background:rgba(139,148,158,.12);color:#9aa3ab;border-color:rgba(139,148,158,.35);}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:11px;margin:0 4px 0 0;background:var(--card2);border:1px solid var(--line);color:var(--muted);}
+.kpi-group{margin:10px 0;}
+.kpi-row{display:flex;flex-wrap:wrap;gap:8px;}
+.kpi{flex:1 1 120px;min-width:110px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 10px;}
+.kpi .nm{font-size:12px;color:var(--muted);}
+.kpi .pr{font-size:16px;font-weight:700;margin-top:2px;}
+.kpi .ch{font-size:12px;margin-top:1px;}
+.kpi .kp{font-size:10px;color:var(--muted);margin-top:3px;}
+.up{color:var(--up);} .down{color:var(--down);} .flat{color:var(--muted);}
+.na{font-style:italic;color:var(--muted);}
+.tbl-wrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px;}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:520px;}
+thead th{position:sticky;top:0;background:var(--card2);z-index:3;padding:8px 9px;text-align:right;border-bottom:1px solid var(--line);color:var(--txt);font-weight:600;white-space:nowrap;}
+thead th:first-child{position:sticky;left:0;background:var(--card2);z-index:4;text-align:left;}
+tbody td{position:relative;padding:7px 9px;text-align:right;border-bottom:1px solid rgba(48,54,61,.55);white-space:nowrap;}
+tbody td:first-child{position:sticky;left:0;background:var(--card);z-index:2;text-align:left;font-weight:600;}
+.tbl-cap{font-size:11px;color:var(--muted);padding:6px 10px 0;}
+.tbl-cap .r{float:right;}
+.tbc{background:rgba(139,148,158,.08);border-left:3px solid #6e7681;border-radius:6px;padding:9px 12px;margin:10px 0;color:#b9c0c8;font-size:12.5px;}
+.tbc b{color:var(--txt);}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:6px;overflow-x:auto;white-space:nowrap;}
+.nav a{display:inline-block;font-size:11.5px;color:var(--muted);text-decoration:none;padding:4px 7px;margin:2px 1px;border:1px solid var(--line);border-radius:14px;white-space:nowrap;}
+.nav a:hover{color:var(--txt);border-color:var(--up);}
+.corner{font-size:10px;vertical-align:super;margin-left:3px;}
+.corner.new{color:#26c281;} .corner.cont{color:#8b949e;}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;}
+.foot p{margin:5px 0;}
+.disc{color:#6e7681;}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:12px 0;}
+.summary .item{margin:7px 0;}
+ul.drv{margin:8px 0 8px 0;padding-left:18px;}
+ul.drv li{margin:6px 0;font-size:12.5px;}
+.src{color:var(--muted);font-size:11.5px;}
+.op{color:#c79bff;font-size:11px;border:1px solid rgba(163,113,247,.4);border-radius:9px;padding:0 5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>大宗商品动态纪要 · 2026-11-13（周五）</h1>
+<div class="meta">北京 2026-11-13 06:30 · 外盘：收盘（美东／伦敦 11-12）· 国内期货：夜盘收盘（11-12 夜 → 11-13 02:30）· 数据口径：EIA / CFTC / USDA / World Bank / LME / 新浪期货 / 东方财富 / SMM / Mysteel / 金十 / 财联社 / 新华财经 / 第一财经 / 北方有色网 / 国家发改委</div>
+<div class="note">
+  <b>数据说明：</b>推送内容截至北京时间 <b>2026-11-13 06:30</b>。外盘为上一交易日收盘（美东／伦敦 <b>周四 11-12</b>；冬令时 16:00 ET ≈ 北京 11-13 05:00）；国内期货为 <b>周四 11-12 夜盘收盘</b>，按品种分三档——23:00（多数商品）、01:00（有色金属）、02:30（贵金属与原油），11-12 日盘（15:00 收盘）为独立场次单列。<b>LME 库存为伦敦 11-12 09:00 发布的前一日（11-11）库存</b>；<b>COT 本周待更新</b>（截至 11-03 已于 11-09 期纳入，下期 11-14 凌晨发布截至 11-10），不得以旧数据冒充新数据；<b>EIA 周报因退伍军人节顺延至北京 11-13 01:00 已发布</b>，覆盖截至 11-06 当周。涨红跌绿（A股习惯），非投资建议。<br>
+  <b>运行分支：</b>今日为国内期货<b>正常交易日</b>（周五，非周末、非法定休市），不写「国内期货休市」，今日日盘 09:00、夜盘 21:00 正常开盘；外盘美东周四常规收盘，<b>无西方节假日／半日市／临时休市</b>，不写「外盘休市」。执行记忆已正常读取（最近 9 期，10-23 至 11-12），按「已推送清单」去重。<b>本期为「全增量日」</b>：相对上一期（11-12 版覆盖美东 11-11 + 11-11 夜盘），外盘、夜盘、日盘均为全新增量。<br>
+  <b>本期定位：</b>上期留下的六个「下次写」本期全部有答案——<b>EIA 实际值 +466 万桶（确认 API 方向、幅度仅其约一半）</b>、<b>IEA 11 月 OMR 在 06:30 前未取到官方发布稿</b>、<b>LME 铝逼空升级至升水 176.80 美元且托克被曝建仓、LME 表态有头寸管理机制但未启动</b>、<b>焦炭第三轮提降今日零点执行</b>、<b>成品油实际下调 645／625 元／吨远超机构预测</b>、<b>英伟达黄仁勋辞职令 AI 主线反转</b>。重复主题仅写边际变化并标「新增／延续提示」。
+</div>
+
+<div class="nav">
+  <a href="#s0">速览</a>
+  <a href="#s1">一 外盘与夜盘总览</a>
+  <a href="#s2">二 能源</a>
+  <a href="#s3">三 贵金属</a>
+  <a href="#s4">四 有色</a>
+  <a href="#s5">五 黑色</a>
+  <a href="#s6">六 农产品</a>
+  <a href="#s7">七 库存与持仓</a>
+  <a href="#s8">八 机构观点与日程</a>
+  <a href="#s9">九 A股映射与风险</a>
+</div>
+
+<h2 id="s0">〇 60 秒速览</h2>
+<div class="summary">
+  <div class="item"><span class="pill p-bear">利空</span><span class="corner new">新增</span>COMEX 金创 52 周新低，银跌近 4%</div>
+  <div class="item"><span class="pill p-bull">利好</span><span class="corner new">新增</span>沙特设施遇袭，油价大涨 2.55%／3.30%</div>
+  <div class="item"><span class="pill p-inv">库存信号</span><span class="corner new">新增</span>EIA 意外累库 466 万桶，终结连降五周</div>
+  <div class="item"><span class="pill p-var">变量</span><span class="corner new">新增</span>黄仁勋辞职，英伟达收跌 4.34%</div>
+  <div class="item"><span class="pill p-watch">关注</span><span class="corner new">新增</span>成品油降 645／625 元，远超机构预测</div>
+  <div class="meta" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;">
+    <b>最强品种：</b>ICE 英国天然气 +8.09%、TTF +7.88%、NYMEX 天然气 +3.89%、Brent +3.30%（外盘收盘）／ 乙二醇 +3.32%、玻璃 +2.93%、苯乙烯 +2.68%（夜盘）／ 苹果 +4.41%、苯乙烯 +3.65%、鸡蛋 +2.97%（日盘 11-12）<br>
+    <b>最弱品种：</b>COMEX 白银 -3.99%、COMEX 黄金 -3.02%、现货银 -3.27%（外盘收盘）／ 沪银 -3.43%、沪金 -2.87%（夜盘）／ 沪金 -2.07%、焦煤 -1.91%、铂 -1.90%（日盘 11-12）<br>
+    <b>库存信号最值得关注：</b><b>EIA 原油 +466 万桶＋馏分油 +407.1 万桶</b>（推翻连降五周、馏分油 23 年低位大幅回补）＋<b>LME 铜 +8,925 吨至 328,600 吨</b>（单日大幅累库）＋<b>LME 铝 226,350 吨为 1990 年来最低</b>且现货升水盘中 176.80 美元<br>
+    <b>今日最大变量：</b><b>11-13 21:30 美国 10 月 PPI</b> → IEA 11 月 OMR（06:30 前未发布）→ <b>23:30 EIA 天然气库存</b>（顺延，预期 +67 Bcf）；11-14 COT（截至 11-10）、11-15 外汇存准率、11-17 英伟达财报
+  </div>
+</div>
+
+<h2 id="s1">一、外盘与夜盘总览</h2>
+<div class="kpi-group">
+  <h3><span class="tag">能源</span>外盘收盘 ／ 国内夜盘收盘</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="nm">WTI 原油(12月)</div><div class="pr up">88.74</div><div class="ch up">+2.55%</div><div class="kp">外盘收盘·官方结算11-12</div></div>
+    <div class="kpi"><div class="nm">Brent 原油(1月)</div><div class="pr up">95.82</div><div class="ch up">+3.30%</div><div class="kp">外盘收盘·官方结算11-12</div></div>
+    <div class="kpi"><div class="nm">NYMEX 天然气(12月)</div><div class="pr up">3.3400</div><div class="ch up">+3.89%</div><div class="kp">外盘收盘·6月来最高结算</div></div>
+    <div class="kpi"><div class="nm">SC 原油(连续)</div><div class="pr up">610.50</div><div class="ch up">+2.45%</div><div class="kp">夜盘02:30收盘</div></div>
+  </div>
+</div>
+<div class="kpi-group">
+  <h3><span class="tag">贵金属</span>外盘收盘 ／ 国内夜盘收盘</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="nm">COMEX 黄金(当月连续)</div><div class="pr down">3879.5</div><div class="ch down">-3.02%</div><div class="kp">外盘收盘·52周新低</div></div>
+    <div class="kpi"><div class="nm">COMEX 白银(当月连续)</div><div class="pr down">49.925</div><div class="ch down">-3.99%</div><div class="kp">外盘收盘·外盘最弱</div></div>
+    <div class="kpi"><div class="nm">沪金(连续)</div><div class="pr down">835.78</div><div class="ch down">-2.87%</div><div class="kp">夜盘02:30收盘</div></div>
+    <div class="kpi"><div class="nm">沪银(连续)</div><div class="pr down">12066</div><div class="ch down">-3.43%</div><div class="kp">夜盘02:30收盘·夜盘最弱</div></div>
+  </div>
+</div>
+<div class="kpi-group">
+  <h3><span class="tag">有色</span>外盘收盘 ／ 国内夜盘收盘</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="nm">LME 铜(3M)</div><div class="pr down">13588</div><div class="ch down">-1.66%</div><div class="kp">外盘收盘·官方11-12</div></div>
+    <div class="kpi"><div class="nm">LME 铝(3M)</div><div class="pr down">3030</div><div class="ch down">-1.24%</div><div class="kp">外盘收盘·逼空延续</div></div>
+    <div class="kpi"><div class="nm">LME 锡(3M)</div><div class="pr up">46652</div><div class="ch up">+0.27%</div><div class="kp">外盘收盘·有色最强</div></div>
+    <div class="kpi"><div class="nm">沪铜(连续)</div><div class="pr down">105060</div><div class="ch down">-0.08%</div><div class="kp">夜盘01:00收盘</div></div>
+    <div class="kpi"><div class="nm">沪铝(连续)</div><div class="pr down">22070</div><div class="ch down">-0.74%</div><div class="kp">夜盘01:00收盘</div></div>
+  </div>
+</div>
+<div class="kpi-group">
+  <h3><span class="tag">黑色</span><span class="tag">农产品</span>国内夜盘收盘 ／ 外盘收盘</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="nm">乙二醇(连续)</div><div class="pr up">5159</div><div class="ch up">+3.32%</div><div class="kp">夜盘23:00收盘·夜盘最强</div></div>
+    <div class="kpi"><div class="nm">玻璃(连续)</div><div class="pr up">913</div><div class="ch up">+2.93%</div><div class="kp">夜盘23:00收盘</div></div>
+    <div class="kpi"><div class="nm">焦煤(连续)</div><div class="pr up">1417.5</div><div class="ch up">+1.72%</div><div class="kp">夜盘23:00收盘·日盘领跌反转</div></div>
+    <div class="kpi"><div class="nm">螺纹钢(连续)</div><div class="pr down">3030</div><div class="ch down">-0.03%</div><div class="kp">夜盘23:00收盘</div></div>
+    <div class="kpi"><div class="nm">豆粕(连续)</div><div class="pr down">3115</div><div class="ch down">-0.76%</div><div class="kp">夜盘23:00收盘</div></div>
+    <div class="kpi"><div class="nm">CBOT 大豆</div><div class="pr down">12.1950</div><div class="ch down">-0.93%</div><div class="kp">外盘收盘·纽约尾盘</div></div>
+  </div>
+</div>
+<div class="note" style="margin-top:8px;">
+  <b>一句话总结 <span class="op">观点</span>：</b>外盘<b>极端分化</b>——能源与天然气全线走强（地缘＋寒潮），贵金属崩跌创阶段新低（美元＋实际利率双升），工业金属多数收跌；国内夜盘<b>能化链集体反弹、贵金属跟跌</b>与外盘同向，但焦煤由日盘领跌 -1.91% 转夜盘 +1.72% 形成日内反转。依据：DXY 103.174 +0.26%、10Y 5.1129% +12.09bp、10Y TIPS 2.8509% +9.10bp 同步上行，而 EIA 意外累库与沙特设施遇袭并存 → <b>本期驱动以「宏观利率定价 + 品种自身供给扰动」双线并行，宏观主导贵金属、地缘主导能源</b>（<span class="op">观点</span>）。
+</div>
+
+<h2 id="s2">二、能源</h2>
+<div class="tbl-cap">行情表 <span class="r">取数时点：外盘 11-12 官方结算／国内 11-12 夜盘收盘</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>品种</th><th>收盘价</th><th>涨跌幅</th><th>口径</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>WTI 原油(12月)</td><td>88.74 美元/桶</td><td class="up">+2.55%</td><td>外盘收盘·官方结算</td><td>新华社／东财／The Star，11-12</td></tr>
+<tr><td>Brent 原油(1月)</td><td>95.82 美元/桶</td><td class="up">+3.30%</td><td>外盘收盘·官方结算</td><td>新华社／中央社引路透，11-12</td></tr>
+<tr><td>NYMEX 天然气(12月)</td><td>3.3400 美元/MMBtu</td><td class="up">+3.89%</td><td>外盘收盘·官方结算</td><td>Dow Jones Market Data，11-12 14:57 ET</td></tr>
+<tr><td>TTF 荷兰天然气</td><td>93.693 欧元/MWh</td><td class="up">+7.88%</td><td>外盘收盘·欧市尾盘</td><td>新浪财经 7×24，11-12</td></tr>
+<tr><td>ICE 英国天然气</td><td>233.520 便士/千卡</td><td class="up">+8.09%</td><td>外盘收盘·欧市尾盘</td><td>新浪财经 7×24，11-12</td></tr>
+<tr><td>SC 原油(连续)</td><td>610.50 元/桶</td><td class="up">+2.45%</td><td>夜盘 02:30 收盘</td><td>新浪 nf_SC0，11-13 02:30</td></tr>
+<tr><td>燃料油</td><td>4081 元/吨</td><td class="up">+1.11%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_FU0／财联社 23:05</td></tr>
+<tr><td>沥青</td><td>4366 元/吨</td><td class="up">+1.87%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_BU0</td></tr>
+<tr><td>低硫燃料油 LU</td><td>4961 元/吨</td><td class="up">+0.87%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_LU0</td></tr>
+<tr><td>LPG</td><td>5993 元/吨</td><td class="up">+0.57%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_PG0</td></tr>
+<tr><td>新加坡铁矿石掉期</td><td class="na">暂未取到</td><td class="na">暂无</td><td>外盘收盘</td><td class="na">暂未取到</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src">校验：86.53＋2.21＝88.74、92.76＋3.06＝95.82，与上期官方结算逐项衔接 ✓；3.2150＋0.1250＝3.3400 与天然气前结算衔接 ✓。新浪外盘日 K（CL 88.690／OIL 95.950）与官方结算差 &lt;0.2%，属连续合约口径差异，主表取官方。</div>
+
+<h3>库存与供给</h3>
+<div class="tbl-cap">EIA 周度石油数据 <span class="r">口径：EIA 周报，截至 11-06 当周，因退伍军人节顺延至北京 11-13 01:00 发布</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>实际值</th><th>市场预期</th><th>前值</th><th>方向</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>EIA 原油库存</td><td class="up">+466 万桶</td><td>-85.26 万桶</td><td>-86.5 万桶</td><td class="up">累库·终结连降五周</td><td>财联社／东财／腾讯，11-13 01:00</td></tr>
+<tr><td>EIA 馏分油</td><td class="up">+407.1 万桶</td><td>-96.8 万桶</td><td>-356.5 万桶</td><td class="up">累库·23年低位大幅回补</td><td>investingLive 引 EIA，11-12</td></tr>
+<tr><td>EIA 汽油</td><td class="up">+179.9 万桶</td><td>-8.4 万桶</td><td>-22.2 万桶</td><td class="up">累库</td><td>investingLive 引 EIA，11-12</td></tr>
+<tr><td>库欣原油库存</td><td>2736 万桶</td><td class="na">暂无</td><td>+28.0 万桶</td><td class="up">+10.6 万桶</td><td>财联社，11-13</td></tr>
+<tr><td>炼厂开工率</td><td class="na">暂未取到</td><td>+0.4pct</td><td>+1.7pct</td><td class="up">+0.7pct</td><td>investingLive，11-12</td></tr>
+<tr><td>API 原油（对照）</td><td class="up">+896.8 万桶</td><td>-32.7 万桶</td><td>-526.7 万桶</td><td class="up">累库</td><td>四源一致，11-11 发布</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src"><b>新增：上期「EIA 是否推翻 API」的答案＝方向确认、幅度减半</b>。EIA 原油 +466 万桶（英文一手源 +4.657M）确认 API 的累库方向，但仅为 API +896.8 万桶的约一半；<b>馏分油 EIA +407.1 万桶反而远超 API +151.5 万桶</b>，为 8 月以来最大单周原油增量（Trading Economics 11-12）。财联社补充：取暖油 +33.5 万桶至 746 万桶、原油净进口 +54.4 万桶/日至 324 万桶/日、原油出口 -22 万桶/日至 346 万桶/日、成品油进口 -25 万桶/日至 116 万桶/日、过去四周成品油总需求 2079 万桶/日同比 +0.9%、乙醇产量 -1.3 万桶/日至 113 万桶/日。EIA 天然气库存报告顺延至 <b>11-13 23:30</b>（预期 +67 Bcf；上次工作气 3,801 Bcf，同比 -2.8%、较五年均值 +1.4%）。</div>
+
+<h3>驱动逻辑（事实，均带来源与时点）</h3>
+<ul class="drv">
+<li><span class="pill p-bull">利好</span><span class="corner new">新增</span><b>沙特能源基础设施遇袭升级＋霍尔木兹航运受阻</b>：路透 11-12 称胡塞武装袭击沙特东西输油管泵站、红海延布石油设施及利雅得沙特阿美大楼；伊朗军方称当日 4 艘油轮未理警告在海峡遭爆炸攻击；UKMTO 11-12 独立通报一油轮通过海峡时遭不明发射物击中；乌克兰无人机袭俄波罗的海乌斯季卢加港燃料储罐。→ 油价自两月低位反弹逾 2 美元（中央社／Yahoo财经引路透 11-12、腾讯国际新闻 11-13、中新社 11-12）。</li>
+<li><span class="pill p-bear">利空</span><span class="corner new">新增</span><b>特朗普「不需要与伊朗达成协议」</b>：「那些日子早已过去，我们拿到了他们数千亿美元，而且掌控着他们的海峡」→ 油价开盘承压、美债收益率 20:00 后走高；伊朗最高国安委秘书雷扎伊 11-12 称不会让一点浓缩铀出境、需要浓缩铀设计核动力船舶与潜艇（东财早餐 11-13、期货日报 11-12）。<span class="src">上期「美方是否回应两日计划」的延续：本期由「未回应」转为「公开拒谈」，但普京与美代表威特科夫／库什纳 11-12 在克里姆林宫启动乌克兰和谈并同意下轮纳入欧洲代表，构成对冲。</span></li>
+<li><span class="pill p-bear">利空</span><span class="corner cont">延续提示</span><b>供应端宽松未改</b>：OPEC 11 月 MOMR（11-11）显示 OPEC+ 10 月产量 4123 万桶/日 +204 万，沙特向 OPEC 通报 10 月 1056.3 万桶/日（9 月 837.2 万，2 月来最高、+26%），伊拉克增至近 490 万桶/日创战时新高；科威特将 12 月销亚洲 KEC／KSLC 官方售价下调至较阿曼/迪拜均价贴水 8.75 美元/桶（财联社 11-12 15:54、路透／澳洲财经见闻 11-13）。</li>
+<li><span class="pill p-watch">关注</span><span class="corner new">新增</span><b>国内成品油年内第六降落地，幅度远超机构预测</b>：国家发改委 11-12 公告，自 11-12 24 时起汽、柴油（标准品）每吨分别下调 <b>645 元、625 元</b>；92号／95号／0号柴油每升分别 -0.51／-0.54／-0.53 元，私家车加满 50L 少花约 25.5 元、大货车约 270 元。<span class="src">上期机构预测 410／415／430／440 元/吨（四口径两源分歧）由官方值收敛；央广网 0 号柴油 -0.54 元/升与东财 -0.53 元/升差 0.01 元，并列标注。发改委价格监测中心：后续需持续关注美伊局势对国际油价的冲击。</span></li>
+<li><span class="pill p-bull">利好</span><span class="corner new">新增</span><b>美国东北首场 nor'easter 寒潮推升天然气</b>：气温较季节低 20–25°F、11-16～20 维持偏冷；11 月 LNG feedgas 均值创纪录 19.3 Bcf/d、Lower 48 产量降至 112.3 Bcf/d（10 月 113.4）；欧洲 TTF ≈29.21 美元/MMBtu、亚洲 JKM ≈31.33，约为 HH 九倍；CFTC 截至上周五基金空头 636,576 手仍为纪录级（Premier Energy Management 11-12）。<span class="src">对冲：EIA 11 月 STEO 仍预计冬季 HH 均价仅 2.87 美元/MMBtu、11-20 后气温回归正常。</span></li>
+</ul>
+<div class="tbc"><b>待证实（不进入驱动逻辑与方向判断）：</b>① 胡塞武装宣称打击利雅得沙特阿美大楼、延布 11 号石油泵站、哈立德国王国际机场（3 枚巡航导弹），沙特主导联军 11-11 称 3 枚巡航导弹及无人机均被拦截摧毁、<b>沙特方面未证实石油设施遇袭</b>——双方说法冲突，待独立核实。② 伊朗军方「4 艘油轮遭爆炸攻击／又有 2 艘触雷起火」，<b>路透明确无法立即核实</b>，仅 UKMTO 通报可独立确认一艘油轮遭袭。③ 路透引 4 名业界消息人士称华府拟在未来几天延长《琼斯法案》豁免，允许外国籍船舶在美国港口间运输石油等商品。④ Saudi 10 月产量<b>两源分歧 &gt;1pct</b>：OPEC 二手来源 919 万桶/日 vs 沙特直接通报 1056.3 万桶/日（差约 15%），二者同见 OPEC 11 月 MOMR，判为口径差异，不混用。</div>
+
+<h2 id="s3">三、贵金属</h2>
+<div class="tbl-cap">行情表 <span class="r">取数时点：外盘 11-12 收盘／国内 11-12 夜盘 02:30 收盘</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>品种</th><th>收盘价</th><th>涨跌幅</th><th>口径</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>COMEX 黄金(当月连续)</td><td>3879.5 美元/盎司</td><td class="down">-3.02%</td><td>外盘收盘</td><td>东财《财经早餐 11-13》，11-12</td></tr>
+<tr><td>COMEX 白银(当月连续)</td><td>49.925 美元/盎司</td><td class="down">-3.99%</td><td>外盘收盘</td><td>东财《财经早餐 11-13》，11-12</td></tr>
+<tr><td>现货黄金</td><td>3873.73 美元/盎司</td><td class="down">-2.86%</td><td>外盘收盘</td><td>东财／金价查询网，11-13 凌晨</td></tr>
+<tr><td>现货白银</td><td>49.99 美元/盎司</td><td class="down">-3.27%</td><td>外盘收盘</td><td>东财，11-12</td></tr>
+<tr><td>COMEX 黄金(11月前月)</td><td>3878.40 美元/盎司</td><td class="down">-2.85%</td><td>外盘收盘·结算价</td><td>Dow Jones Market Data，11-12</td></tr>
+<tr><td>沪金(连续)</td><td>835.78 元/克</td><td class="down">-2.87%</td><td>夜盘 02:30 收盘</td><td>新浪 nf_AU0／金价查询网双源</td></tr>
+<tr><td>沪银(连续)</td><td>12066 元/千克</td><td class="down">-3.43%</td><td>夜盘 02:30 收盘</td><td>新浪 nf_AG0</td></tr>
+<tr><td>铂(日盘/无夜盘)</td><td>374.85 元/克</td><td class="down">-1.61%</td><td>日盘 11-12 收盘</td><td>新浪 nf_PT0</td></tr>
+<tr><td>钯(日盘/无夜盘)</td><td>246.80 元/克</td><td class="down">-0.36%</td><td>日盘 11-12 收盘</td><td>新浪 nf_PD0</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src">口径说明：东财「当月连续」3879.5 -3.02% 与 Dow Jones「11 月前月结算」3878.40 -2.85% 差 0.17pct（&lt;1pct），属具体交割月与连续合约差异，并列标注、不相减算累计。Dow Jones 口径：<b>创 52 周新低、2025-10-02 以来最低结算价、三连跌累计 -226.60 美元／-5.52%、较 2026-01-29 高点 5318.40 回撤 27.08%</b>。现货金盘中一度下探 3852.33 美元（一年新低）。沪金主力 835.78 -2.87% 与金价查询网「上海期货交易所」口径完全一致 ✓。</div>
+
+<h3>宏观锚与背离</h3>
+<div class="tbl-cap">利率／美元／波动率 <span class="r">取数时点：11-12 纽约尾盘／北京 11-13 06:31 快照</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>最新值</th><th>日变化</th><th>口径</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>美元指数 DXY</td><td>103.174</td><td class="up">+0.26%</td><td>汇市尾市</td><td>东财／新华社，11-12；新浪 DINIW 06:31 103.1764</td></tr>
+<tr><td>10Y 美债收益率</td><td>5.1129%</td><td class="up">+12.09bp</td><td>纽约尾盘·现券</td><td>东财《财经早餐 11-13》</td></tr>
+<tr><td>2Y 美债收益率</td><td>4.8645%</td><td class="up">+12.68bp</td><td>纽约尾盘·现券</td><td>东财，11-12</td></tr>
+<tr><td>30Y 美债收益率</td><td>5.4388%</td><td class="up">+8.64bp</td><td>纽约尾盘·现券</td><td>东财，11-12</td></tr>
+<tr><td>2/10 年期利差</td><td>+24.415bp</td><td class="down">-0.591bp</td><td>纽约尾盘</td><td>东财，11-12</td></tr>
+<tr><td>10Y TIPS 实际利率</td><td>2.8509%</td><td class="up">+9.10bp</td><td>纽约尾盘</td><td>东财，11-12（上期「暂无」本期恢复）</td></tr>
+<tr><td>VIX</td><td>18.69</td><td class="up">+6.92%</td><td>收盘快照</td><td>新浪 znb_VIX，11-13 05:15；昨收 17.48</td></tr>
+<tr><td>在岸人民币 CNY</td><td>6.6689</td><td class="up">+16 点</td><td>16:30 收盘</td><td>东财，11-12；离岸 18:00 6.6698（-10 点）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><b>共振而非背离 <span class="op">观点</span>：</b>本期美元、名义利率、实际利率 <b>三者同步上行</b>（DXY 19 个月高位、10Y 破 5.11%、10Y TIPS +9.10bp），金银由上一交易日的「金跌银涨背离」转为 <b>同向暴跌且白银跌幅更大</b>，是对上期「加息定价与金银反弹背离」二次收敛的完成。依据：美国 10 月 CPI 环比 +0.4%／核心 +0.3% 双超预期后 12 月加息被完全定价、沃勒提出「核心环比 ≥0.3% 应考虑加息 50bp」，叠加特朗普拒谈伊朗后美债收益率 20:00 起持续走高（东财 11-13 债市纵览）。<span class="op">观点</span>：<b>贵金属目前由实际利率主导，地缘避险溢价未能对冲</b>。</div>
+
+<h3>持仓</h3>
+<div class="tbc"><b>COT 待更新。</b>CFTC 每周五发布、数据截至周二；截至 11-03 的数据已于 11-09 期正式纳入（黄金净多 104,297 -3,107、白银 2,665 -238、铜 34,444 -5,988、WTI 86,469 -17,846），按规则不得沿用为新数据。下期 <b>11-14 凌晨发布截至 11-10</b>。另 Premier Energy Management 11-12 引「截至上周五 CFTC 数据，天然气基金空头 636,576 手为纪录级」，属机构转述、非本期 COT 新发布，仅作背景。</div>
+
+<h2 id="s4">四、有色</h2>
+<div class="tbl-cap">行情表 <span class="r">取数时点：LME／COMEX 11-12 官方收盘；国内 11-12 夜盘 01:00 收盘</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>品种</th><th>收盘价</th><th>涨跌幅</th><th>口径</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>LME 铜(3M)</td><td>13588 美元/吨</td><td class="down">-1.66%</td><td>外盘收盘·官方</td><td>东财《财经早餐 11-13》，-229 美元</td></tr>
+<tr><td>LME 铝(3M)</td><td>3030 美元/吨</td><td class="down">-1.24%</td><td>外盘收盘·官方</td><td>东财，-38 美元</td></tr>
+<tr><td>LME 锌(3M)</td><td>3716 美元/吨</td><td class="down">-1.06%</td><td>外盘收盘·官方</td><td>东财，-40 美元</td></tr>
+<tr><td>LME 铅(3M)</td><td>1886 美元/吨</td><td class="up">+0.21%</td><td>外盘收盘·官方</td><td>东财，+4 美元</td></tr>
+<tr><td>LME 镍(3M)</td><td>16226 美元/吨</td><td class="up">+0.15%</td><td>外盘收盘·官方</td><td>东财，+25 美元</td></tr>
+<tr><td>LME 锡(3M)</td><td>46652 美元/吨</td><td class="up">+0.27%</td><td>外盘收盘·官方</td><td>东财，+124 美元</td></tr>
+<tr><td>LME 钴</td><td>33525 美元/吨</td><td class="flat">0.00%</td><td>外盘收盘·官方</td><td>东财，收平</td></tr>
+<tr><td>COMEX 铜(11月)</td><td>6.1825 美元/磅</td><td class="down">-1.47%</td><td>外盘收盘·结算价</td><td>Dow Jones Market Data，11-12；7月8日来最低</td></tr>
+<tr><td>沪铜(连续)</td><td>105060 元/吨</td><td class="down">-0.08%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_CU0</td></tr>
+<tr><td>沪铝(连续)</td><td>22070 元/吨</td><td class="down">-0.74%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_AL0</td></tr>
+<tr><td>沪锌(连续)</td><td>25200 元/吨</td><td class="down">-0.51%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_ZN0</td></tr>
+<tr><td>沪镍(连续)</td><td>122350 元/吨</td><td class="down">-0.11%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_NI0</td></tr>
+<tr><td>沪锡(连续)</td><td>349470 元/吨</td><td class="down">-0.11%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_SN0</td></tr>
+<tr><td>沪铅(连续)</td><td>15755 元/吨</td><td class="up">+0.54%</td><td>夜盘 01:00 收盘·有色最强</td><td>新浪 nf_PB0</td></tr>
+<tr><td>国际铜 BC</td><td>93480 元/吨</td><td class="down">-0.32%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_BC0</td></tr>
+<tr><td>氧化铝(连续)</td><td>2630 元/吨</td><td class="down">-0.53%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_AO0</td></tr>
+<tr><td>不锈钢(连续)</td><td>13975 元/吨</td><td class="up">+0.14%</td><td>夜盘 01:00 收盘</td><td>新浪 nf_SS0</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src">校验：LME 六品涨跌额与上期官方收盘逐项衔接（13817-229=13588、3068-38=3030、3756-40=3716、1882+4=1886、16201+25=16226、46528+124=46652）六项全中 ✓。新浪外盘 HG 日 K 619.150 美分（=6.1915 美元/磅）与 Dow Jones 6.1825 差 0.15%，属连续合约口径差异。</div>
+
+<h3>库存（详见第七节跨品种汇总）</h3>
+<div class="note"><b>新增：LME 铝逼空二次升级，上期「LME 是否启动大户头寸管理」有答案。</b>彭博／腾讯 11-12：<b>托克（Trafigura）已在 LME 铝市场建立规模可观的净多头头寸</b>，意在将金属卖往亚洲套利；<b>现货对 3M 升水盘中飙至 176.80 美元/吨</b>（逾 30 年最高，上期 147 美元），<b>LME 库存降至 226,350 吨为 1990 年来最低且多头持仓规模已超过全部库存</b>；上期所 12 月铝对 1 月升水一度 550 元/吨，为 2002 年来最陡峭近月逆价差。两个实体累计持有可用库存 60–80%、11 月合约四个大多头占未平仓量至少 25%、单一实体持权证 30–39%。<b>LME 回应：已针对大额及主导性头寸设有多项防范机制、有权要求相关持仓方进行头寸管理——截至 06:30 尚未见正式启动</b>。现有库存全部为俄罗斯铝；高盛认为两地争夺金属、价差短期难缓解，Wood Mackenzie 称「LME 铝价实质是俄罗斯金属的价格」。<span class="op">观点</span>：极端近端紧张与远月复产预期（EGA／Al Taweelah 复产 50%、巴林铝业推进、EGA 2027Q1 满产）继续构成「强现实弱预期」，故 LME 铝 -1.24% 与现货升水创新高并存。</div>
+
+<h3>驱动逻辑（事实，均带来源与时点）</h3>
+<ul class="drv">
+<li><span class="pill p-bear">利空</span><span class="corner new">新增</span><b>宏观定价压制有色估值</b>：DXY +0.26% 至 103.174（19 个月高位）、10Y +12.09bp 破 5.11%、12 月加息完全定价，LME 铜/铝/锌同步收跌，COMEX 铜 6.1825 创 7 月 8 日来最低结算（东财 11-13、Dow Jones 11-12、光大期货有色日报 11-12）。</li>
+<li><span class="pill p-inv">库存信号</span><span class="corner new">新增</span><b>LME 铜单日 +8,925 吨至 328,600 吨</b>（财联社／21财经 11-12 17:03，为上期 +3,050 的近 3 倍），打断任何去库叙事；但国内端仍偏紧：SMM 1# 电解铜现货升水 775 元/吨、沪铜主连 104950 -0.27%、国内社库继续下降、铜精矿 TC 持续下行且 11 月冶炼厂检修增多、Comex-LME 铜价差修复至 0 美元附近（期货日报／光大期货 11-12）。<span class="src">两源口径提示：光大期货 11-12 日报「LME 铜 +3,050 至 319,675」为 11-11 库存（上期值），本期应取 11-12 财联社 +8,925／328,600，已按发布日区分。</span></li>
+<li><span class="pill p-watch">关注</span><span class="corner new">新增</span><b>印尼镍政策再度转向收紧</b>：期货日报 11-12 引印尼 2027 年 RKAB 配额将低于 2.9–3.0 亿湿吨、MHP 11 月产量预估环比 -19.28%、浙江华友钴业／Harita 镍业／青山控股计划明年削减镍产量，「印尼联合减产实质性兑现」。但北方有色网 11-12 同时强调 LME 镍库存增 894 吨至 272,526 吨历史高位、不锈钢及新能源需求走弱、下游畏高接货意愿低。<span class="src">对上期「RKAB 新增放量→减产叙事降温」构成反向边际，标「新增」。</span></li>
+<li><span class="pill p-neutral">中性</span><span class="corner cont">延续提示</span>锡低库存与现货升水、铜进口窗口与极端升水、印尼 RKAB 主线本期无新催化，仅按去重写边际变化；<b>上期所 11-12 六项仓单四降两升</b>见第七节。</li>
+</ul>
+
+<h2 id="s5">五、黑色</h2>
+<div class="tbl-cap">行情表 <span class="r">取数时点：国内 11-12 夜盘 23:00 收盘／部分品种日盘 15:00 收盘</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>品种</th><th>收盘价</th><th>涨跌幅</th><th>口径</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>螺纹钢</td><td>3030 元/吨</td><td class="down">-0.03%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_RB0</td></tr>
+<tr><td>热轧卷板</td><td>3179 元/吨</td><td class="down">-0.09%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_HC0</td></tr>
+<tr><td>铁矿石</td><td>669.50 元/吨</td><td class="down">-0.52%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_I0／财联社 23:05</td></tr>
+<tr><td>焦煤</td><td>1417.5 元/吨</td><td class="up">+1.72%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_JM0</td></tr>
+<tr><td>焦炭</td><td>1948.5 元/吨</td><td class="up">+0.75%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_J0</td></tr>
+<tr><td>玻璃</td><td>913 元/吨</td><td class="up">+2.93%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_FG0／财联社 23:05</td></tr>
+<tr><td>纯碱</td><td>991 元/吨</td><td class="up">+1.54%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_SA0</td></tr>
+<tr><td>硅铁(日盘/无夜盘)</td><td>5778 元/吨</td><td class="up">+0.10%</td><td>日盘 11-12 收盘</td><td>新浪 nf_SF0</td></tr>
+<tr><td>锰硅(日盘/无夜盘)</td><td>5830 元/吨</td><td class="down">-0.78%</td><td>日盘 11-12 收盘</td><td>新浪 nf_SM0</td></tr>
+<tr><td>新加坡铁矿石掉期</td><td class="na">暂未取到</td><td class="na">暂无</td><td>外盘收盘</td><td class="na">暂未取到</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src">日内反转：焦煤日盘 -1.91% 领跌黑色（放量 55.6 万手、增仓下跌），夜盘转为 +1.72%；铁矿日盘 -1.61%、夜盘 -0.52% 跌幅收窄。新浪 nf_ 与财联社 11-12 23:05 夜盘播报（乙二醇 +3.32%、玻璃 +2.93%、燃油 +1.11%、铁矿 -0.52%、白糖 -0.87%、豆粕 -0.76%）<b>6/6 精确吻合</b> ✓。</div>
+
+<h3>库存与供给</h3>
+<div class="tbl-cap">Mysteel 周度／日度 <span class="r">口径：Mysteel 11-12 周（周四盘后发布）；47 港库存沿用 11-06 周</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>最新值</th><th>环比</th><th>来源与时点</th><th>信号</th></tr></thead>
+<tbody>
+<tr><td>五大材总库存</td><td>1356.29 万吨</td><td class="down">-23.53 万吨(-1.7%)</td><td>Mysteel 11-12 周</td><td>去库·较上期 -24.96 收窄</td></tr>
+<tr><td>钢厂库存</td><td>376.19 万吨</td><td class="down">-0.59 万吨</td><td>Mysteel 11-12 周</td><td>去库（由 +2.59 转降）</td></tr>
+<tr><td>社会库存</td><td>980.10 万吨</td><td class="down">-22.94 万吨</td><td>Mysteel 11-12 周</td><td>去库</td></tr>
+<tr><td>建材／板材库存</td><td class="na">—</td><td class="down">-19.83／-3.70 万吨</td><td>Mysteel 11-12 解读</td><td>建材去库为主</td></tr>
+<tr><td>唐山钢坯库存</td><td>175.13 万吨</td><td class="up">+4.88 万吨</td><td>Mysteel 11-12 周</td><td>累库·连续两周</td></tr>
+<tr><td>523 家煤矿产能利用率</td><td>70.7%</td><td class="down">-0.5pct</td><td>Mysteel 11-12 周</td><td>供给收缩</td></tr>
+<tr><td>精煤库存</td><td>249.5 万吨</td><td class="up">+7.3 万吨</td><td>Mysteel 11-12 周</td><td>累库·连续两周</td></tr>
+<tr><td>原煤库存</td><td>434.3 万吨</td><td class="up">+9.1 万吨</td><td>Mysteel 11-12 周</td><td>累库</td></tr>
+<tr><td>全球铁矿发运</td><td>3548 万吨</td><td class="up">+181 万吨</td><td>Mysteel 11-12 周</td><td>由 -556.8 反转</td></tr>
+<tr><td>47 港铁矿到港</td><td>3014 万吨</td><td class="up">+654 万吨</td><td>Mysteel 11-12 周</td><td>到港大幅回升</td></tr>
+<tr><td>47 港铁矿库存</td><td>17533.20 万吨</td><td class="up">+244.43 万吨</td><td>Mysteel 11-06 周（沿用）</td><td>累库·同比高位</td></tr>
+<tr><td>电炉建筑钢材平均利润</td><td>-53 元/吨</td><td class="na">日环比 -2 元成本</td><td>Mysteel 11-12</td><td>亏损</td></tr>
+<tr><td>铁水／钢厂盈利率</td><td>230.69 万吨／11.26%</td><td class="down">-1.18 万吨／持平</td><td>Mysteel 11-06 周（沿用）</td><td>需求偏弱</td></tr>
+<tr><td>300 家钢厂废钢库存</td><td>531.36 万吨</td><td class="up">+1.51 万吨(+0.28%)</td><td>Mysteel 11-12 日度</td><td>小幅累库</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src">校验：上期总库存 1379.82－23.53＝1356.29 ✓、厂库 376.78－0.59＝376.19 ✓、社库 1003.04－22.94＝980.10 ✓、唐山钢坯 170.25＋4.88＝175.13 ✓、精煤 242.3＋7.3≈249.5 ✓，逐项衔接。Mysteel 11-12 解读定性「本周五大钢材品种<b>供需双降</b>、总库存维持去库、基本面中性偏差」；新周产量／表需具体数值暂未取到，标 <span class="na">暂无</span>。</div>
+
+<h3>驱动逻辑（事实，均带来源与时点）</h3>
+<ul class="drv">
+<li><span class="pill p-bear">利空</span><span class="corner new">新增</span><b>焦炭第三轮提降今日零点正式执行</b>：唐山、邢台、石家庄、天津部分钢厂对湿熄焦 -50 元/吨、干熄焦 -55 元/吨，2026-11-13 零点起执行，焦企无明显抵触、基本落地；Mysteel 11-11 称钢厂利润偏低「仍不排除第四轮提降」。<span class="src">上期「基本落地」到本期「已执行」，为落地确认而非新增预期。</span></li>
+<li><span class="pill p-bear">利空</span><span class="corner cont">延续提示</span><b>焦煤供给宽松化</b>：蒙煤口岸通关持续恢复、国内主产区产量边际修复，线上竞拍流拍抬升、成交价下移，现货由卖方市场转向买方主导；但 Mysteel 11-12 周显示 523 家煤矿产能利用率反而 -0.5pct、精煤与原煤库存双累，形成「预期宽松 vs 当期产量仍低」的分歧（腾讯《焦煤领跌黑色系》11-12、Mysteel 晚餐 11-12）。</li>
+<li><span class="pill p-watch">关注</span><span class="corner cont">延续提示</span>河北环保限产（以烧结为主、高炉未受明显影响）、煤炭保供政策 12-01、10 月实际钢材采购 700 万吨 +4.8% 而 11 月预计 674 万吨 -2.9%，本期无新增政策催化，仅写边际。</li>
+<li><span class="pill p-bull">利好</span><span class="corner new">新增</span><b>建材「反内卷＋涨价」股期共振</b>：玻璃夜盘 +2.93%、纯碱 +1.54%，A股 11-12 水泥股 2 家涨停（福建水泥），期货日报 11-12 提示为少数股期同向方向。</li>
+</ul>
+
+<h2 id="s6">六、农产品</h2>
+<div class="tbl-cap">行情表 <span class="r">取数时点：CBOT／ICE 11-12 收盘；国内 11-12 夜盘 23:00 收盘</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>品种</th><th>收盘价</th><th>涨跌幅</th><th>口径</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>CBOT 大豆</td><td>12.1950 美元/蒲式耳</td><td class="down">-0.93%</td><td>外盘收盘·纽约尾盘</td><td>东财／新浪外盘日 K 双源</td></tr>
+<tr><td>CBOT 玉米</td><td>4.4225 美元/蒲式耳</td><td class="down">-1.28%</td><td>外盘收盘·纽约尾盘</td><td>东财（原文 44.225 疑小数位笔误，按前值校正）</td></tr>
+<tr><td>CBOT 小麦</td><td>5.9750 美元/蒲式耳</td><td class="down">-2.85%</td><td>外盘收盘·纽约尾盘</td><td>东财；新浪日 K 5.8225 -3.04%（合约口径）</td></tr>
+<tr><td>CBOT 豆油</td><td>63.640 美分/磅</td><td class="down">-0.36%</td><td>外盘收盘·日 K</td><td>新浪外盘日 K，11-12</td></tr>
+<tr><td>彭博谷物分类指数</td><td>29.4833</td><td class="down">-1.53%</td><td>外盘收盘·纽约尾盘</td><td>东财，11-12（上期 29.9423）</td></tr>
+<tr><td>ICE 原糖</td><td>18.210 美分/磅</td><td class="down">-1.41%</td><td>外盘收盘·日 K</td><td>新浪外盘日 K，11-12</td></tr>
+<tr><td>ICE 咖啡</td><td>275.050 美分/磅</td><td class="up">+3.62%</td><td>外盘收盘·日 K</td><td>新浪外盘日 K，11-12</td></tr>
+<tr><td>ICE 可可</td><td>5184 美元/吨</td><td class="up">+2.43%</td><td>外盘收盘·日 K</td><td>新浪外盘日 K，11-12</td></tr>
+<tr><td>豆粕(连续)</td><td>3115 元/吨</td><td class="down">-0.76%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_M0／财联社 23:05</td></tr>
+<tr><td>豆油(连续)</td><td>8768 元/吨</td><td class="down">-0.08%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_Y0</td></tr>
+<tr><td>棕榈油(连续)</td><td>8990 元/吨</td><td class="up">+0.76%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_P0</td></tr>
+<tr><td>玉米(连续)</td><td>2181 元/吨</td><td class="down">-0.32%</td><td>夜盘 23:00 收盘</td><td>新浪 nf_C0</td></tr>
+<tr><td>白糖(连续)</td><td>5149 元/吨</td><td class="down">-0.87%</td><td>夜盘 23:00 收盘·农产最弱</td><td>新浪 nf_SR0／财联社 23:05</td></tr>
+<tr><td>苹果(日盘/无夜盘)</td><td>6201 元/吨</td><td class="up">+4.41%</td><td>日盘 11-12 收盘·日盘最强</td><td>新浪 nf_AP0／财富号</td></tr>
+<tr><td>鸡蛋(日盘/无夜盘)</td><td>3294 元/500千克</td><td class="up">+3.39%</td><td>日盘 11-12 收盘</td><td>新浪 nf_JD0</td></tr>
+<tr><td>ICE 棉花</td><td class="na">暂未取到</td><td class="na">暂无</td><td>外盘收盘</td><td class="na">暂未取到</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src">口径提示：东财「CBOT 玉米 44.225 美元/蒲式耳」按其前值 4.48 与 -1.28% 校正为 4.4225 并标注原文；新浪连续合约 11-12 收 454.50 美分、前日 448.50 美分存在换月跳空，跨合约涨跌幅不可比，<b>不做方向判断、不用于主表</b>。CBOT 大豆新浪日 K 1219.25 美分与东财 12.1950 精确吻合 ✓；小麦东财 5.9750 -2.85% 与新浪 5.8225 -3.04% 绝对价差 2.6% 属具体月份与连续合约口径，并列标注。</div>
+
+<h3>供给与报告</h3>
+<ul class="drv">
+<li><span class="pill p-watch">关注</span><span class="corner cont">延续提示</span><b>USDA 11 月 WASDE（11-10 发布）本期无新月报</b>：玉米单产 179.6、大豆期末库存 3.00 亿蒲／库存消费比 6.5%，已于 11-11 期纳入；本期谷物指数 -1.53% 回吐部分 WASDE 后涨幅，仅写边际。下期 12-10。</li>
+<li><span class="pill p-bull">利好</span><span class="corner new">新增</span><b>马棕减产与出口改善共振</b>：SPPOMA 11 月 1-10 日马棕产量环比 -26.05%、单产 -24.52%；船运机构同期出口环比 +8%~+12%，印度排灯节后补库与中国采购同步放量 → 棕榈油日盘 +2.55%、夜盘 +0.76%；中储粮两轮豆油收储合计成交 18.5 万吨（期货日报 11-12、东财 11-12 午盘）。<span class="src">上期 ITS -1.9% vs 船运机构 +8~12% 的「两源分歧」本期由减产数据提供旁证，但 ITS 口径仍未统一，不做方向判断。</span></li>
+<li><span class="pill p-watch">关注</span><span class="corner new">新增</span><b>中美「300亿对300亿」对等降税框架推进</b>：商务部发言人何亚东 11-12 例行发布会称该安排有利于稳定和拓展中美双边贸易，双方就实施保持密切沟通，希望尽快落地「为两国农产品贸易创造更多有利条件」（东财早餐 11-13、Mysteel 晚餐 11-12）。</li>
+<li><span class="pill p-bear">利空</span><span class="corner cont">延续提示</span><b>国内高库存压制反弹高度</b>：豆油商业库存 150.77 万吨同比 +9.92%、国内棕榈油港口库存 120 万吨以上／豆粕 134.69 万吨高位、苹果冷库高位，期货日报 11-12 判断「产地减产与出口改善共振，但国内高库存限制高度」。</li>
+</ul>
+<div class="tbc"><b>待证实／两源分歧：</b>苹果冷库库存 <b>894.07 万吨（Mysteel 截至 11-05，同比 +28.01%）</b> vs <b>966.8 万吨（东财财富号 11-12 转述）</b>，差 8.1% &gt;1pct；机构入库量分歧区间 894~1002 万吨，不做方向判断。陕西库容比 86.07%、甘肃 97.35%、山西 49.36%、辽宁 68.19%、河南 56.24%（Mysteel 11-12 午盘）为分区数据，与总量口径不同，不混用。</div>
+
+<h2 id="s7">七、库存与持仓（跨品种汇总）</h2>
+<div class="tbl-cap">库存汇总 <span class="r">口径：LME 为伦敦 11-12 09:00 发布的 11-11 前一日库存；EIA 为周报；上期所仓单为 11-12 15:20；Mysteel 为 11-12 周</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>品种／指标</th><th>最新值</th><th>日／周环比</th><th>数据来源与时点</th><th>信号</th></tr></thead>
+<tbody>
+<tr><td>EIA 原油商业库存</td><td>+466 万桶（增量）</td><td class="up">预期 -85.26 万／前 -86.5 万</td><td>EIA 周报，11-13 01:00（截至 11-06 周）</td><td class="up">累库·终结连降五周</td></tr>
+<tr><td>EIA 馏分油库存</td><td>+407.1 万桶（增量）</td><td class="up">预期 -96.8 万</td><td>investingLive 引 EIA，11-12</td><td class="up">累库·23年低位回补</td></tr>
+<tr><td>EIA 汽油库存</td><td>+179.9 万桶（增量）</td><td class="up">预期 -8.4 万</td><td>investingLive 引 EIA，11-12</td><td class="up">累库</td></tr>
+<tr><td>API 原油（对照）</td><td>+896.8 万桶（增量）</td><td class="up">预期 -32.7 万</td><td>四源一致，11-11 发布</td><td class="up">累库·EIA 为其约一半</td></tr>
+<tr><td>LME 铜</td><td>328,600 吨</td><td class="up">+8,925</td><td>财联社／21财经，伦敦 11-12 09:00</td><td class="up">大幅累库</td></tr>
+<tr><td>LME 铝</td><td>226,350 吨</td><td class="down">-375</td><td>同上＋彭博／腾讯双源</td><td class="down">去库·1990年来最低</td></tr>
+<tr><td>LME 锌</td><td>142,625 吨</td><td class="down">-950</td><td>财联社／21财经，11-12</td><td class="down">去库</td></tr>
+<tr><td>LME 铅</td><td>286,650 吨</td><td class="down">-5,475</td><td>财联社／21财经，11-12</td><td class="down">去库·单日最大</td></tr>
+<tr><td>LME 镍</td><td>272,526 吨</td><td class="up">+894</td><td>财联社＋北方有色网双源，11-12</td><td class="up">累库·历史高位</td></tr>
+<tr><td>LME 锡</td><td>3,790 吨</td><td class="flat">持平</td><td>财联社，11-12</td><td class="flat">中性·绝对低位</td></tr>
+<tr><td>LME 六金属合计</td><td>1,260,541 吨</td><td class="up">+3,019</td><td>由上期 1,257,522 逐项加减 ✓</td><td class="up">转为净累库</td></tr>
+<tr><td>上期所铜仓单</td><td>2,444 吨</td><td class="down">-76</td><td>SMM／世铝网双源，11-12 15:20</td><td class="down">去库·续创低位</td></tr>
+<tr><td>上期所铝仓单</td><td>46,509 吨</td><td class="down">-1,031</td><td>SMM，11-12</td><td class="down">去库</td></tr>
+<tr><td>上期所锌仓单</td><td>54,130 吨</td><td class="down">-470</td><td>SMM，11-12</td><td class="down">去库</td></tr>
+<tr><td>上期所铅仓单</td><td>8,245 吨</td><td class="up">+1,057</td><td>SMM，11-12</td><td class="up">累库</td></tr>
+<tr><td>上期所镍仓单</td><td>88,422 吨</td><td class="up">+667</td><td>SMM＋北方有色网，11-12</td><td class="up">累库</td></tr>
+<tr><td>上期所锡仓单</td><td>1,646 吨</td><td class="down">-6</td><td>SMM，11-12</td><td class="down">去库</td></tr>
+<tr><td>Mysteel 五大材总库存</td><td>1356.29 万吨</td><td class="down">-23.53</td><td>Mysteel 11-12 周</td><td class="down">去库·收窄</td></tr>
+<tr><td>47 港铁矿库存</td><td>17,533.20 万吨</td><td class="up">+244.43</td><td>Mysteel 11-06 周（沿用）</td><td class="up">累库·同比高位</td></tr>
+<tr><td>523 家煤矿精煤库存</td><td>249.5 万吨</td><td class="up">+7.3</td><td>Mysteel 11-12 周</td><td class="up">累库</td></tr>
+<tr><td>豆油商业库存</td><td>150.77 万吨</td><td class="up">同比 +9.92%</td><td>Mysteel 截至 11-06（沿用）</td><td class="up">高库存</td></tr>
+<tr><td>EIA 天然气工作气</td><td>3,801 Bcf</td><td class="flat">同比 -2.8%／较五年 +1.4%</td><td>EIA 11-05（截至 10-30 周）</td><td class="flat">中性</td></tr>
+</tbody>
+</table>
+</div>
+<div class="src"><b>校验链</b>：LME 六项与上期绝对值逐项加减衔接（铜 319,675+8,925=328,600、铝 226,725-375=226,350 与彭博「仅 226,350 吨」精确吻合、锌 143,575-950、铅 292,125-5,475、镍 271,632+894、锡 3,790 持平）✓；上期所六项与上期逐项衔接（铜 2,520-76、铝 47,540-1,031、锌 54,600-470、铅 7,188+1,057、镍 87,755+667、锡 1,652-6）✓。</div>
+
+<div class="tbc"><b>COT 汇总表：<span class="na">COT 待更新</span></b>。CFTC 每周五发布、数据截至周二；截至 11-03 的数据已于 11-09 期纳入，下期 <b>11-14 凌晨发布截至 11-10</b>。本期不列投机净持仓、不判极端分位，避免以旧数据冒充新数据。背景（非本期发布）：Premier Energy Management 11-12 引「截至上周五基金天然气空头 636,576 手为纪录级」。</div>
+
+<div class="note"><b>库存与持仓在验证还是反驳价格方向 <span class="op">观点</span>：</b><b>能源被库存反驳、金属被库存分化、黑色被库存温和验证</b>。① 油价 +2.55%/+3.30% 与 EIA 三大品类全线累库（原油 +466 万、馏分油 +407.1 万）方向相反，说明本轮反弹由地缘供给风险溢价而非需求驱动，库存构成上方约束（<span class="op">观点</span>）。② 有色出现「LME 大幅累库（铜 +8,925）vs 上期所六项四降两升」的内外再分化，与 LME 铜 -1.66%、沪铜夜盘仅 -0.08% 的相对抗跌一致；铝更极端——库存 1990 年来最低＋现货升水 176.80 美元却收跌 -1.24%，属近端紧张与远月复产的期限结构定价。③ 黑色新周报总库存去化收窄、唐山钢坯与精煤继续累库，与日盘焦煤领跌、夜盘反弹的震荡格局相符。</div>
+
+<h2 id="s8">八、机构观点与日程</h2>
+<h3>机构月报</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>报告</th><th>发布日期</th><th>本期状态</th><th>核心数字／与前值差异</th></tr></thead>
+<tbody>
+<tr><td>OPEC 11 月 MOMR</td><td>2026-11-11</td><td><span class="tag">延续提示</span>上期已纳入</td><td>首次停降需求（2026 +18 万／2027 +255 万桶/日）、GDP 3.0→3.1%、OPEC+ 10 月 4123 万桶/日 +204 万；本期新增沙特直接通报 1056.3 万桶/日（9 月 837.2 万，+26%）</td></tr>
+<tr><td>EIA 11 月 STEO</td><td>2026-11-10</td><td><span class="tag">延续提示</span>上期已纳入</td><td>2026/2027 Brent 均价 97／86 美元、2027 美产量 1430 万桶/日创纪录；<b>新增 11-12《Today in Energy》：阿拉斯加 2027 产量 +13% 至 50.5 万桶/日、2014 年来最高</b></td></tr>
+<tr><td>USDA 11 月 WASDE</td><td>2026-11-10</td><td><span class="tag">延续提示</span>上期已纳入</td><td>玉米单产 179.6、大豆期末库存 3.00 亿蒲／库存消费比 6.5%</td></tr>
+<tr><td>IEA 11 月 OMR</td><td class="na">06:30 前未发布</td><td><span class="tag">待发布</span><span class="na">暂无官方稿</span></td><td>Newsquawk《Daily Economic Release 13 Nov 2026》列为 11-13 当日事件；06:30 前未取到 IEA 官方发布稿，不编造数字</td></tr>
+<tr><td>World Bank Pink Sheet</td><td class="na">本月暂无</td><td><span class="na">暂无</span></td><td class="na">本月新序列暂未取到</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tbc"><b>IEA 口径分歧（不做方向判断）：</b>上期承诺「写 11-13 IEA OMR 与 OPEC 的分歧」，但 06:30 前官方稿未发布，仅检索到两组<b>方向相反</b>的媒体转述：① 金十整理（页面刷新 11-12 09:01）称「IEA 预计 2026 上半年供应过剩 &gt;400 万桶/日、全年平均 &gt;370 万桶/日、2026 需求增速 +93 万桶/日、需求总量略低于 1.05 亿桶/日」；② 中华网 11-11／网易 11-12 引「IEA 10 月月报：2026 全球供应同比 -580 万桶/日、需求 -260 万桶/日，总供应比需求低 173 万桶/日」，discoveryalert 亦引「IEA 预计 2026 消费萎缩、2027 反弹约 200 万桶/日」。二者对 2026 供需缺口判断完全相反，判为不同月份／不同口径（且金十页面 URL 指向旧稿），一律进灰底块，<b>待 11-13 官方 OMR 发布后再正式纳入</b>。</div>
+
+<h3>未来 1—2 周日程</h3>
+<div class="tbl-cap">日程表 <span class="r">时点均为北京时间；标「待发布」者以官方公告为准</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>日期</th><th>事件</th><th>关注度</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>11-13（今日）</td><td>美国 10 月 PPI</td><td><span class="pill p-var">变量</span></td><td>21:30；12 月加息已完全定价，成分项影响 Fed 偏好通胀口径</td></tr>
+<tr><td>11-13（今日）</td><td>IEA 11 月 OMR</td><td><span class="pill p-watch">关注</span></td><td>06:30 前未发布，官方时点待确认</td></tr>
+<tr><td>11-13（今日）</td><td>EIA 天然气库存</td><td><span class="pill p-watch">关注</span></td><td>23:30（退伍军人节顺延），预期 +67 Bcf；截至 11-06 周</td></tr>
+<tr><td>11-13（今日）</td><td>中国全社会用电量／豆粕周度库存</td><td><span class="pill p-neutral">中性</span></td><td>金十期货日历；中国 10 月社融／金融数据处 11 月中旬发布窗口，具体时点待官方</td></tr>
+<tr><td>11-14</td><td>CFTC COT</td><td><span class="pill p-inv">库存信号</span></td><td>凌晨发布，数据截至 11-10；本期标「待更新」</td></tr>
+<tr><td>11-15</td><td>外汇存准率调整</td><td><span class="pill p-watch">关注</span></td><td>延续提示</td></tr>
+<tr><td>11-17</td><td>英伟达财报／美国 10 月零售</td><td><span class="pill p-var">变量</span></td><td><b>新增变量：黄仁勋 11-12 辞职后财报与指引安排待观察</b></td></tr>
+<tr><td>每周三</td><td>EIA Weekly Petroleum Status Report</td><td><span class="pill p-inv">库存信号</span></td><td>下期恢复常规节奏（本周因假期顺延至 11-13 01:00）</td></tr>
+<tr><td>11-26</td><td>国内成品油下一轮调价窗口</td><td><span class="pill p-watch">关注</span></td><td>本轮 11-12 24 时已落地 -645／-625 元/吨</td></tr>
+<tr><td>11-29</td><td>OPEC+ 会议</td><td><span class="pill p-watch">关注</span></td><td>12 月产量目标维持不变、2027 框架待产能评估</td></tr>
+<tr><td>12-01</td><td>煤炭保供新规</td><td><span class="pill p-watch">关注</span></td><td>延续提示</td></tr>
+<tr><td>12/8-9</td><td>FOMC</td><td><span class="pill p-var">变量</span></td><td>12 月加息完全定价、50bp 押注约 10%</td></tr>
+<tr><td>12-10</td><td>USDA WASDE／美国 11 月 CPI</td><td><span class="pill p-watch">关注</span></td><td>延续提示</td></tr>
+<tr><td>每日伦敦 09:00</td><td>LME 库存日报</td><td><span class="pill p-inv">库存信号</span></td><td>前一日库存口径，非当日</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s9">九、A股映射与风险</h2>
+<div class="tbl-cap">A股 11-12 收盘基准 <span class="r">沪 3655.83 -0.67%／深成 11197.98 -1.68%／创业板 2509.43 -2.44%／沪深300 4043.93 -0.78%；成交 1.95 万亿放量约 2571 亿、超 4600 只下跌</span></div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>商品／事件</th><th>方向变化</th><th>可能受影响的 A股板块</th><th>影响路径</th><th>标记</th></tr></thead>
+<tbody>
+<tr><td>英伟达黄仁勋辞职</td><td class="down">英伟达 -4.34%（盘中近 -13%）、费半 -0.54%、存储链全线下挫</td><td>算力／CPO／光模块／PCB／存储／半导体设备</td><td>GPU 出货与配套 HBM/DRAM 需求可持续性预期、估值折现率（10Y 5.11%）</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>COMEX 金／银暴跌</td><td class="down">-3.02%／-3.99%；沪金夜盘 -2.87%、沪银 -3.43%</td><td>黄金股、白银及贵金属矿企</td><td>金属售价→矿企营收与库存收益；A股 11-12 贵金属板块已领跌</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>原油 +2.55%／+3.30%</td><td class="up">自两月低位反弹，但 EIA 累库对冲</td><td>油气开采／油服／油运</td><td>售价与库存收益；海峡袭击推升油运风险溢价与保费</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>能化夜盘全线反弹</td><td class="up">乙二醇 +3.32%、苯乙烯 +2.68%、PX +1.60%、PTA +1.47%</td><td>炼化／化纤（涤纶长丝）／煤化工</td><td>原料成本与产品售价同步、炼厂加工利润（&gt;80 美元时按规则扣减）</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>成品油 -645／-625 元/吨</td><td class="down">年内第六降、幅度远超预测</td><td>航空／物流／化工中下游</td><td>燃油成本下降；私家车与大货车用油支出减少</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>LME 铝逼空升级</td><td class="up">现货升水 176.80 美元，但 LME 铝 -1.24%、沪铝夜盘 -0.74%</td><td>电解铝／铝加工／再生铝</td><td>售价、进口成本、加工利润；内外与近远月背离</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>LME 铜 +8,925 吨</td><td class="down">LME 铜 -1.66% vs 沪铜夜盘 -0.08%</td><td>铜资源／铜加工／电线电缆</td><td>原料成本（累库利好下游用铜）与资源股估值</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>天然气欧美同涨</td><td class="up">NYMEX +3.89%、TTF +7.88%</td><td>LNG／燃气／天然气开采</td><td>海外气价与进口 LNG 成本、冬季取暖需求</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>苹果／鸡蛋／棕榈油领涨</td><td class="up">+4.41%／+3.39%／+2.55%（日盘）</td><td>果蔬种植／畜牧养殖／油脂加工／农产品贸易</td><td>售价与原料成本；中美「300亿对300亿」降税框架利好农产品贸易</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>碳酸锂 +2.76%</td><td class="up">90900 元/吨，津巴布韦维持 2027/1 停出口</td><td>锂矿／锂盐／锂电上游</td><td>资源售价；但 11 月锂电排产下滑、去库放缓与仓单回升构成约束</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>焦炭第三轮提降执行</td><td class="down">11-13 零点 -50／-55 元/吨</td><td>钢铁／焦化／煤炭</td><td>成材成本下移，焦企利润压缩；Mysteel 新周报供需双降</td><td><span class="corner cont">延续提示</span></td></tr>
+<tr><td>玻璃／纯碱反弹</td><td class="up">+2.93%／+1.54%（夜盘）</td><td>玻璃玻纤／水泥建材</td><td>「反内卷＋涨价」股期共振（A股 11-12 水泥 2 家涨停）</td><td><span class="corner new">新增</span></td></tr>
+<tr><td>稀土／关税暂停、出口链</td><td class="flat">本期无新催化</td><td>稀土永磁／出口链</td><td>出口配额与关税成本</td><td><span class="corner cont">延续提示</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="src">A股 11-12 结构：科创 50 逆势 +0.73%、中证半导体 H30184 +0.72%，白酒逆势走强，贵金属／影视传媒／数字媒体回调；股指期货跌幅大于现货（IM -2.23%、IC -2.07%、IF -1.17%），小盘贴水扩大。以上仅描述影响路径，不构成个股或板块推荐。</div>
+
+<h3>风险提示</h3>
+<div class="summary">
+  <div class="item"><span class="pill p-var">变量</span><b>宏观利率与美元反复</b>：10Y 5.1129% +12.09bp、DXY 103.174 19 个月高位、10Y TIPS +9.10bp，今晚 21:30 美国 10 月 PPI 若再超预期，将同步压制贵金属、有色与高久期成长股估值。</div>
+  <div class="item"><span class="pill p-watch">关注</span><b>地缘扰动双向</b>：胡塞袭沙特阿美／延布泵站、伊朗 4 艘油轮遭爆袭、特朗普拒谈构成溢价上行风险；普京与美代表启动乌克兰和谈、卡塔尔斡旋构成下行风险，油价风险溢价易反复。</div>
+  <div class="item"><span class="pill p-inv">库存信号</span><b>库存累积超预期</b>：EIA 原油 +466 万桶终结连降五周、馏分油 +407.1 万桶、LME 铜 +8,925 吨至 32.86 万吨、47 港铁矿 17,533.2 万吨、精煤 249.5 万吨连增，与价格反弹方向相左。</div>
+  <div class="item"><span class="pill p-bear">利空</span><b>国内需求不及预期</b>：Mysteel 新周报供需双降、钢厂盈利率 11.26%、铁水 230.69 续降、电炉平均利润 -53 元/吨、11 月钢材采购预计 -2.9%、锂电 11 月排产下滑。</div>
+  <div class="item"><span class="pill p-neutral">中性</span><b>政策与事件调控</b>：成品油已落地（下一轮 11-26）、焦炭提降今日执行且不排除第四轮、河北环保限产、稀土管制与关税暂停两个月、保供新规 12-01、外汇存准率 11-15；英伟达辞职后 11-17 财报安排待观察。</div>
+  <div class="item"><span class="pill p-tbc">待证实</span><b>天气、航运与数据时滞</b>：霍尔木兹未复航、美国东北寒潮 11-20 后或回归常态、南美播种与东南亚割胶；COT 待更新、LME 为前一日库存、IEA 11 月 OMR 未发布、Mysteel／SMM 周度口径存在发布时滞。</div>
+</div>
+
+<div class="foot">
+  <p><b>数据来源：</b>EIA / CFTC / USDA / World Bank / LME / 新浪期货 / 东方财富 / SMM / Mysteel / 金十 / 财联社 / 新华财经 / 第一财经 / 北方有色网 / 国家发改委 / 国家统计局 / Dow Jones Market Data / 路透 / 彭博，详见正文逐条来源标注。</p>
+  <p><b>数据说明：</b>外盘为上一交易日（美东／伦敦 11-12）收盘结算口径；国内期货为 11-12 夜盘收盘，按 23:00（多数商品）／01:00（有色）／02:30（贵金属与原油）三档分列，11-12 日盘为独立场次；LME 库存为伦敦 11-12 09:00 发布的 <b>11-11 前一日库存</b>，非当日；EIA 周报覆盖截至 11-06 当周；CFTC COT 每周五发布、数据截至周二，本期标「待更新」；空值统一写「暂无／暂未取到」，传闻与两源分歧 >1pct 者仅进灰底「待证实」块，不写入驱动逻辑。</p>
+  <p><b>口径剔除说明（本期 6 类）：</b>① 网易／金融界 11-12 08:26《期货夜盘收盘：燃油涨 2.09%、棕榈油涨 2.06%》为 <b>11-11 夜盘</b>（上期数据）；② 中国基金报「三大股指全线收涨、费半 +5.66%、英伟达盘后跌超 8%」为 <b>11-11 收盘</b>；③ Serrari Group《12 November Brief》内容为 11-11 收盘（金 4005–4044、COMEX 铜 6.28–6.30、TTF 85.95–87）；④ 光大期货／长安期货 11-12 日报所列 LME 铜 +3,050 至 319,675 为上期库存，本期应为 +8,925 至 328,600；⑤ 新浪外盘 NG 日 K 3.748 与官方结算 3.3400 差约 12%，判为合约口径不符已剔除；⑥ squidapplication 的 IEA 稿件（Brent 63 美元、2025 供应 +3.1 百万桶/日）为 2025 年旧稿，整条剔除。</p>
+  <p class="disc"><b>免责声明：</b>本纪要仅作市场信息整理与展示，不构成任何投资建议或证券咨询服务。投资有风险，决策需谨慎。</p>
+  <p class="disc"><b>再次提示：</b>库存与持仓数据存在发布时滞，价格临近开盘可能变动；本纪要数据截至 2026-11-13 06:30，今日日盘 09:00、夜盘 21:00 正常开盘。执行记忆 memory.md 已正常读取（最近 9 期，10-23 至 11-12），无需在页脚标注缺失。</p>
+</div>
+
+</div>
+</body>
+</html>

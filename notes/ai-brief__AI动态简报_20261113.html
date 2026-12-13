@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 动态简报｜2026年11月13日 · AI Coding / 具身智能 / 前沿</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2230;--line:#30363d;--txt:#e6edf3;--muted:#8b949e;--up:#ff5c5c;--down:#26c281;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+a{color:#79c0ff;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.4}
+h1{font-size:25px;letter-spacing:.3px}
+h2{font-size:19px;margin:0 0 14px;padding-left:11px;border-left:4px solid #58a6ff}
+h3{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 16px}
+.meta{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.9}
+.notice{background:var(--card2);border:1px dashed #3d4653;border-radius:8px;padding:11px 14px;margin:14px 0 0;color:#b9c3cf;font-size:13px;line-height:1.8}
+.notice b{color:var(--txt)}
+.nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.nav a{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12.5px;color:#b9c3cf}
+.nav a:hover{border-color:#58a6ff;color:#fff}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.6;padding:1px 9px;border-radius:20px;margin-right:5px;white-space:nowrap;border:1px solid transparent}
+.p-good{color:#ff8b8b;background:rgba(255,92,92,.13);border-color:rgba(255,92,92,.35)}
+.p-bad{color:#4fd6a0;background:rgba(38,194,129,.13);border-color:rgba(38,194,129,.35)}
+.p-neu{color:#a9b3bf;background:rgba(139,148,158,.14);border-color:rgba(139,148,158,.35)}
+.p-watch{color:#e3b341;background:rgba(227,179,65,.13);border-color:rgba(227,179,65,.35)}
+.p-cap{color:#79c0ff;background:rgba(88,166,255,.13);border-color:rgba(88,166,255,.35)}
+.p-risk{color:#ffa657;background:rgba(255,166,87,.13);border-color:rgba(255,166,87,.35)}
+.p-tbc{color:#d2a8ff;background:rgba(210,168,255,.13);border-color:rgba(210,168,255,.35)}
+.p-dir{color:#a5d6ff;background:rgba(56,139,253,.10);border-color:rgba(56,139,253,.28);font-weight:600}
+.tag{float:right;font-size:11px;font-weight:700;padding:2px 9px;border-radius:5px;white-space:nowrap;margin-left:8px}
+.tag-ok{color:#0d1117;background:#26c281}
+.tag-media{color:#0d1117;background:#e3b341}
+.tag-tbc{color:#e6edf3;background:#6e7681}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px 19px;margin:0 0 14px;overflow:visible}
+.item .ttl{font-size:16px;font-weight:700;margin:0 0 8px;padding-right:92px}
+.item p{margin:6px 0;font-size:14px}
+.lbl{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.4px}
+.src{color:var(--muted);font-size:12.5px;line-height:1.75}
+.view{background:rgba(88,166,255,.06);border-left:3px solid #58a6ff;border-radius:0 6px 6px 0;padding:9px 12px;margin-top:9px;font-size:13.5px}
+.view b{color:#a5d6ff}
+.tbc{background:#161b22;border-left:3px solid #6e7681;border-radius:0 8px 8px 0;padding:12px 15px;margin:0 0 11px;color:#c2cbd6;font-size:13.5px}
+.tbc b{color:#e6edf3}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;margin:0 0 6px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+thead th{position:sticky;top:0;background:var(--card2);z-index:3;color:#c9d1d9;text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:10px 12px;border-bottom:1px solid #262c36;vertical-align:top;line-height:1.7}
+tbody tr:last-child td{border-bottom:none}
+tbody td:first-child{position:sticky;left:0;background:var(--card);font-weight:600;min-width:118px;z-index:2}
+tbody tr:hover td{background:#1b2230}
+tbody tr:hover td:first-child{background:#1b2230}
+.up{color:var(--up);font-weight:700}
+.down{color:var(--down);font-weight:700}
+.b{font-weight:700;color:#fff}
+.tbl-note{color:var(--muted);font-size:12px;margin:3px 0 14px;line-height:1.7}
+details.cooldown{background:#14181f;border:1px solid #2a303a;border-radius:9px;padding:12px 16px;margin:0 0 16px;color:#9aa4b0}
+details.cooldown summary{cursor:pointer;font-weight:700;color:#a9b3bf;font-size:14px}
+details.cooldown ul{margin:11px 0 2px;padding-left:20px;font-size:13px;line-height:1.9}
+details.cooldown li{margin-bottom:5px}
+.cal{display:grid;grid-template-columns:130px 1fr;gap:0;border:1px solid var(--line);border-radius:8px}
+.cal>div{padding:9px 13px;border-bottom:1px solid #262c36;font-size:13px;line-height:1.7}
+.cal>div:nth-child(odd){background:var(--card2);color:#a5d6ff;font-weight:700;white-space:nowrap}
+.cal>div:nth-last-child(-n+2){border-bottom:none}
+.foot{color:var(--muted);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+.foot b{color:#c9d1d9}
+.sec{margin-top:26px}
+@media(max-width:640px){.wrap{padding:14px 11px 40px}h1{font-size:21px}.card,.item{padding:14px 13px}.item .ttl{padding-right:0}.tag{float:none;display:inline-block;margin:0 0 6px}.cal{grid-template-columns:96px 1fr}.cal>div{padding:8px 9px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="card" id="top">
+<h1>AI 动态简报 · 2026-11-13（周五）</h1>
+<div class="meta">
+北京 2026-11-13 06:20 · 覆盖区间：过去 24 小时（北京 11/12 06:20 → 11/13 06:20 ＝ 美东 11/11 17:20 → 11/12 17:20，<b>含美东 11/12 周四完整交易日及收盘</b>，收盘＝北京 11/13 05:00 在窗口内）· 本期条目数 <b>6</b>（Top Story 1 + 精选 5）· 今日主线：<b>关键人风险落地为控制权交接 vs capex 三组上修</b>
+</div>
+<div class="notice">
+<b>数据说明：</b>本期为 AI 领域动态跟踪，非投资建议；传闻已标注，请以官方信息为准。内容截至触发时刻，不覆盖其后事件。<br>
+<b>运行分支判定：重大事件日</b>——同时命中「前沿模型发布」（Google Gemini 4 Hydrogen，blog.google / antigravity.google 官博美东 11/12 一手；百度文心 5.5 Flash Preview，百度世界 2026 官方 11/12）、「大厂 AI 发布会」（百度世界 2026，11/12 北京）、「头部 AI 公司融资」（思灵机器人 Agile Robots 5 亿美元 F 轮，公司声明 11/12 一手）三类触发，另叠加英伟达官网 11/12 声明创始人辞任 CEO 这一治理巨变作为 Top Story；达到门槛的独立新主题 6 条，故<b>不按低信息量日精简</b>；Top Story 1 + 精选 5 ＝ 6 条未超上限，精选不重复 Top Story 主题。旧金山四家非营利组织起诉五大 AI 公司属<b>诉讼提起</b>，非判决、非禁令获批，按分层写入事件驱动分栏，<b>不作为「监管落地」完成态计入触发条件</b>。<br>
+<b>确定性三态：</b><span class="tag tag-ok" style="float:none">已确认</span> 官方公告 / 公司博客 / 监管文件 / 论文 　<span class="tag tag-media" style="float:none">媒体报道</span> 注明媒体与时间 　<span class="tag tag-tbc" style="float:none">待证实</span> 仅进灰底块。<b>信息性质分列：</b>公司自述 / 第三方评测 / 媒体转述 / 分析师观点不得混写。Benchmark 均注版本、评测方与发布日期；估值、募资与行情口径分歧不合并、不择优。事实与判断分开，无法核实者不写入「值得关注的原因」。<br>
+<b>时间换算：</b>美东冬令时与北京相差 13 小时；美东 11/12 ＝ 北京 11/12 13:00 至 11/13 05:00，文中「美东 11/12 收盘」＝ 北京 11/13 05:00。<b>窗口边界提示：</b>美东 11/11 盘后至 11/12 白天的一手披露经中文侧 11/12—11/13 凌晨集中转述，上期 06:20 截稿未收录，本期按「补录、不按当日新增计价」处理并逐条标注；真正窗口内新增为美东 11/12 收盘行情、英伟达官网声明（美东 11/12）、Gemini 4 Hydrogen（美东 11/12）、百度世界 2026（北京 11/12 白天）、思灵与 SpaceX 公告（美东 11/12）、OpenAI 对 Cursor 断供生效日（11/12）。A 股 11/12 为交易日。
+</div>
+</div>
+
+<div class="card" id="quick">
+<h2>〇 60 秒速览</h2>
+<p style="margin:5px 0"><span class="pill p-risk">风险</span>黄仁勋辞任英伟达 CEO，股价收跌超 4%</p>
+<p style="margin:5px 0"><span class="pill p-watch">关注</span>谷歌 Gemini 4 Hydrogen 上线，输入 1.5 美元</p>
+<p style="margin:5px 0"><span class="pill p-watch">关注</span>百度发文心 5.5 Flash 与词元所交易所</p>
+<p style="margin:5px 0"><span class="pill p-cap">资本</span>SpaceX 拟投 740 亿建两座算力园区</p>
+<p style="margin:5px 0"><span class="pill p-risk">风险</span>四非营利组织诉五大 AI 公司求停研</p>
+<p class="src" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><b>今日最强信号：</b>关键人风险升级为控制权交接，但 capex 三组上修未变 ｜ <b>最值得跟踪的方向：</b>AI Coding 动态编排与按推理深度分档计价 ｜ <b>本期是否有 Top Story：</b>是</p>
+</div>
+
+<div class="nav">
+<a href="#quick">速览</a><a href="#story">Top Story</a><a href="#pick">精选 5 条</a><a href="#s1">AI Coding</a><a href="#s2">具身智能</a><a href="#s3">Agent 能力</a><a href="#s4">商业模式</a><a href="#s5">数据供给</a><a href="#s6">推理成本</a><a href="#ev">其他事件驱动</a><a href="#tbc">待证实</a><a href="#cool">冷却期</a><a href="#cal">日历</a>
+</div>
+
+<div class="sec" id="story">
+<h2>一、Top Story｜创始人时代落幕：英伟达黄仁勋辞任 CEO，CFO 接任临时 CEO，11/17 财报照常</h2>
+<div class="item">
+<span class="tag tag-ok">已确认</span>
+<div class="ttl">33 年创始人交棒，市场以「一鲸落万物生」定价：龙头独自承压，指数仅小跌，博通逆势涨超 5%</div>
+<p>英伟达官网 11/12 声明：黄仁勋辞去总裁、首席执行官及董事会成员职务，<b>即刻生效</b>；现任执行副总裁兼 CFO <b>Colette Kress</b> 出任临时 CEO 并继续兼任 CFO，董事会启动正式 CEO 遴选（内部与外部候选人同时考虑）；同时任命 <b>Harvey C. Jones</b> 为公司<b>首任董事会主席</b>（曾任新思科技 CEO 与执行董事长）。Kress 2013 年 9 月加入英伟达，此前在思科、微软任财务管理职务近 25 年。董事会声明称「日常运营、客户承诺与产品路线图不会受到任何干扰」，公司按原计划于<b>太平洋时间 11/17 13:20 发布 FY2027 Q3 财报、14:00 召开电话会</b>。公司未说明辞任具体事由；此前一周的舆论压力与治理质疑为媒体口径，<b>人物私事细节按本简报规则不展开</b>。</p>
+<p>美东 11/12 收盘：道指 <span class="down">−0.36%</span> / 52297.09、纳指 <span class="down">−0.39%</span> / 25366.09、标普 500 <span class="down">−0.35%</span> / 7592.40；万得美国科技七巨头指数 <span class="down">−0.39%</span>。<b>英伟达跌超 4%</b>（行情库收盘价 166.19），盘中一度跌近 14%、市值跌破 4 万亿美元，尾盘明显收窄；<b>反向结构</b>：博通 <span class="up">涨超 5%</span>、AMD 盘中 <span class="up">涨超 4%</span>、特斯拉与谷歌 <span class="up">涨超 1%</span>、微软 <span class="up">+0.36%</span>、亚马逊 <span class="up">+0.48%</span>；存储与光通信回吐（闪迪 <span class="down">跌超 4%</span>、SK 海力士 <span class="down">跌超 3%</span>、应用光电 <span class="down">跌超 5%</span>、美光 <span class="down">跌超 1%</span>）。中概股普跌，纳斯达克中国金龙指数 <span class="down">−3.09%</span>、BOSS 直聘 <span class="down">跌超 25%</span>；欧洲三大股指全线涨。商品侧：12 月黄金期价跌破 3900 美元（早盘一度 <span class="down">跌超 3.5%</span>）、白银跌破 50 美元，WTI <span class="up">+2.55%</span> / 88.74、布伦特 <span class="up">+3.3%</span> / 95.82，美元指数上涨。</p>
+<p class="src"><b>来源与时间：</b>英伟达官网声明（美东 11/12，一手）＋ 中国新闻网、新华社 / 央广网、CGTN、澎湃新闻、腾讯新闻 11/12 ＋ 中新经纬美股收盘稿（北京 11/13 06:13）＋ 行情库收盘快照 ＋ 中国基金报 11/12 盘中稿 ＋ Barron's 引 WSJ 11/12 盘前稿。<b>分层：</b>辞任、任命、财报日程与收盘行情为已确认；开盘 / 盘前 / 盘中跌幅为不同时点快照（见灰底块①），反弹归因、临时 CEO 评价与「最重要的一次财报会」为媒体转述或分析师观点；英伟达对外财务承诺规模（聚合早报口径）未回查一手，不进入判断段。</p>
+<div class="view"><b>为什么现在重要（观点，给依据）：</b>本简报 11/10 期首次把「公司治理 / 关键人」列为资本循环约束项第七项（当时仅为 CEO 个人事务暴露治理问题、退出两场科技活动），11/11—11/12 期约束项换锚到贴现率；本期该风险<b>从治理瑕疵升级为控制权正式交接</b>，是同一主线的实质落地而非新约束项。依据：官网声明、临时 CEO 由 CFO 兼任、首任董事会主席新设、遴选程序启动——治理结构在一天内改了三处。但<b>反向样本须同屏</b>：本窗口 capex 侧三组上修同时出现（SpaceX 740 亿两园区、思科把 FY2027 AI 基础设施营收指引由 75 亿上调至 90 亿、应用材料 FY27Q1 指引 111 亿且半导体系统营收近翻倍），且英伟达 11/17 财报日程不变、台积电 11/10 上调 capex 指引（11/11 期已录）。<b>对产业链的传导路径：</b>关键人风险 → 单一龙头折价与关键人溢价消失 → 资金向「第二供应源 / 定制 ASIC / 网络侧」再平衡（当日博通、AMD 逆势上涨即为即时映射）→ 若 11/17 财报与继任者遴选给出稳定信号，折价可回补；若不及预期，折价将沿云 capex → HBM / 先进封装 / 光模块订单能见度回传。<b>定性：结构重定价，非需求证伪</b>；本期不据此推断趋势反转，亦不把盘中跌幅与收盘跌幅混为一谈。</div>
+<p><span class="pill p-risk">风险</span><span class="pill p-bad">利空</span><span class="pill p-dir">资本循环</span><span class="pill p-dir">推理成本</span><span class="pill p-watch">新增</span></p>
+</div>
+</div>
+
+<div class="sec" id="pick">
+<h2>二、今日精选 5 条</h2>
+
+<div class="item">
+<span class="tag tag-ok">已确认</span>
+<div class="ttl">1. 谷歌发布 Gemini 4 Hydrogen：1.5 / 7.5 美元扁平计价、新增 xhigh 档，Orchestrator 在单条轨迹内双向切换模型</div>
+<p>美东 11/12，Google DeepMind 首席 AI 架构师 Koray Kavukcuoglu 署名发布 <b>Gemini 4 Hydrogen</b>（API ID gemini-4-hydrogen），为 Gemini 4 家族第三款公开模型，定位「日常编码与 agent 高频执行」，与主打长程推理的 Carbon / Argon 分工；同日铺开至 Gemini API、全部档位 AI Studio（含免费档）、Gemini app、Google Search 全球、Gemini for business 与 Antigravity（Pro / Ultra 付费档），Search 侧称「迄今最大模型升级」。定价 <b>每百万输入 1.50 美元 / 输出 7.50 美元</b>，在<b>整个 100 万 token 上下文窗口内扁平计价</b>，输出最多 100 万 token；新增第四档 thinking <b>xhigh</b>（low / medium / high 默认 / xhigh），把「便宜默认模型 + 少数难题临时加算力」写成产品接口。同步推出 <b>Orchestrator</b>：在<b>同一条任务轨迹内双向切换</b> Carbon（只读探索、定计划、遇阻回退修复）与 Hydrogen（写编辑、跑测试），替代「按首句难度一次性路由」的静态 router；官方称在 Terminal-Bench 上达到接近 Carbon 的任务成功率、平均少用 <b>24% 配额</b>、<b>快 19%</b>。</p>
+<p><b>官方基准（评测方谷歌、发布日期 11/12、无第三方复现、均为公司自评）：</b>Artificial Analysis Intelligence Index 默认 high <b>51</b>（Argon 50）、xhigh <b>54</b>；Terminal-Bench 4.1 <b>57%</b> vs 3.8 Flash 18.2%；默认档完成任务速度较 3.8 Flash <b>快 2.5 倍</b>、捏造陈述减少逾 5 倍；HLE-Diamond 58.8%、Vals Tax Agent Bench 52.3%（第一）、Vals Legal Research Bench 55.8%（并列第一）、Agents' Last Exam v1.1 71.6%、Agent Arena <b>第五</b>；安全自评 overreach −81% / under-service −79% / 错配动作减少 12 倍。<b>限定同屏：</b>模型卡标注知识截止 2026/3、默认同步输出 64K、百万输出需后台长解码；Orchestrator 仅向 Ultra 订阅开放，Antigravity 官博写 Terminal-Bench <b>4.1</b>、aipolix 与 himiao 转述写 <b>4.0</b>（两源分歧，见灰底块①）；「第一」仅限指定分项，Agent Arena 第五须并列。</p>
+<p class="src"><b>来源与时间：</b>blog.google / Google DeepMind 官博与 Gemini API release notes（美东 11/12，一手，RSS 时间 18:00 UTC）＋ antigravity.google《Gemini 4 Hydrogen and Orchestrator》官博（一手）＋ Gemini 4 Hydrogen model card ＋ 9to5Google、aipolix、agipulse、himiao.ai、geekiki、dev.to AI Daily Digest 11/12—11/13 交叉。<b>全部基准、延迟、配额与内部收益为公司自评，未独立验证。</b></p>
+<p><span class="pill p-dir">前沿模型</span><span class="pill p-dir">AI Coding</span><span class="pill p-dir">推理成本</span><span class="pill p-neu">中性</span></p>
+<div class="view"><b>值得关注的原因（观点）：</b>「按环节分层」从<b>模型选择</b>推进到<b>单任务内的动态编排与按推理深度分档计价</b>——承接 11/09 期 Muse Ember 0.10/0.50 美元、11/11 期 Gemini Decision 1 输出零计费、11/12 期 Decision 1 剥离验收权，本期把「贵模型动脑、便宜模型干活」写成一次 API 调用内的自动切换，配额效率成为可计量指标。1.50/7.50 美元低于 Carbon 当前 2/10 美元推广价、更远低于其 12/1 起的 4/20 美元，叠加 11/30 推广价到期，构成 11 月底成本集中拐点的新证据（标延续提示，只写新增）。对传导的判断：单位 agent 任务成本上限继续下移 → 按 token 打包计费的中间层再受挤压、按席位订阅的价差被拉大 → 但「配额 −24% / 快 19%」属配额效率指标，与 METR 50% 可靠性时长、并发智能体 × 墙钟时长互斥，<b>禁止换算或并入一条能力曲线</b>；xhigh 档也意味着「低价基准价」不等于实际账单。</div>
+<p><span class="pill p-watch">新增</span><span class="pill p-neu">延续提示：11 月底成本拐点</span></p>
+</div>
+
+<div class="item">
+<span class="tag tag-ok">已确认</span>
+<div class="ttl">2. 百度世界 2026：文心 5.5 Flash Preview 给规格与定价、词元所把模型交易做成「验真 + 征信」，天池 1024 卡超节点与昆仑芯 M100 落地</div>
+<p>11/12 百度世界 2026（北京）围绕「芯云模体」四层集中发布。<b>基础模型</b>：文心大模型 5.5 Flash 预览版，<b>总参数 2800 亿、每 token 激活 140 亿、100 万 token 上下文</b>，官方称在 Terminal-Bench、AutomationBench 等多项基准取得有竞争力得分、保持极致解码速度（<b>未给具体分数、版本未披露、无第三方复现</b>）；千帆平台定价每百万输入 / 输出 <b>1 元 / 4 元人民币</b>、OpenRouter 免费、权重计划 <b>11/25 前开源</b>（均为英文 Daily AI Brief 口径，中文一手未载价与时间表，标待回查）。<b>应用模型</b>：文心闪电深度思考（自研 BSA 稀疏注意力，解码时反馈式 KV 压缩，昆仑芯单机八卡高速推理，官方称<b>推理引擎成本降 30% 以上</b>）、文心一镜微表情（文本 / 视觉 / 语音三态一体、4000 字驱动，官方称<b>视频生成成本较业界低 50%</b>、极速版 1:1 实时生成）。<b>词元所</b>：大模型交易平台，主打「验真」与「征信」——模型指纹比对、能力 / 性能 / 可用性测试、定期抽检拨测与全链路实时监测，为供给方建信用评级；上线一个月<b>入驻资源超 100 个、日均调用超 5000 万次、日均调用 Token 超 7000 亿</b>。<b>算力</b>：天池 1024 卡超节点（英文源称全光互联）、支持多种国产芯片、开放超节点架构、开源强化学习框架；<b>昆仑芯 M100 已如期上市</b>（主打性价比）、旗舰 <b>M300 明年推出</b>。李彦宏：推理将是 AI 芯片市场长期持续增长的主要驱动力（英文源转述，<b>观点</b>）；「今天的具身智能大约相当于无人驾驶 2016 年左右的发展水平」（<b>产业观点</b>）。组织侧公司自述：过去一年内部日活智能体 0.5 万 → <b>3.7 万</b>（+6 倍）、周有效任务 8.4 万 → <b>超 100 万</b>、4300 个 Workspace、沉淀组织 Skill 超 2 万；搭子全面开放 Harness 引擎与 Agent API、团队 90% 代码 / 50% 对外物料由智能体生成；伐谋 3.0 覆盖 41 个工业大类中的 25 个。</p>
+<p class="src"><b>来源与时间：</b>百度世界 2026 官方发布与主办方供图（11/12，一手性质）＋ 人民日报 11/13 第 6 版、科技日报 11/12（两篇）、中国经济网 11/12、百度官方公众号 11/12 ＋ 中华网 / 扬子晚报 / 腾讯新闻 11/12 ＋ Daily AI Brief（英文，11/12，定价与开源时间表）。<b>去重说明：</b>文心 5.5 Flash Preview 名称已在 11/12 期「其他收录」出现（上线 OpenRouter、规格与定价未回查一手），本期<b>新增：正式参数规格、定价、开源时间表、词元所与硬件配套</b>，不按新模型发布计价。大会前夕披露的 Apollo World 物理 AI 世界模型（Agent 驱动全模态、可拓展至机器人）属窗口边界<b>补录</b>，写入数据供给分栏。</p>
+<p><span class="pill p-dir">前沿模型</span><span class="pill p-dir">商业模式</span><span class="pill p-dir">推理成本</span><span class="pill p-good">利好</span></p>
+<div class="view"><b>值得关注的原因（观点）：</b>词元所是本简报「AI Coding 商业模式裂缝」主线里<b>第一次出现平台级「模型交易所」形态</b>——此前记录的是按席位 vs 按用量、按任务 / 按 token 计费，本期把「同一模型不同供应商价格与质量不一致」变成可核验的准入、信用评级与中立分发问题，与 11/12 期 OpenAI 断供 Cursor（渠道控制权风险）恰好构成同一问题的两面：买方要的是「可替换 + 可验证」，卖方要的是「入口锁定」。传导：若验真 / 征信成为采购前置条件，模型供给进一步商品化、按 token 单价竞争加剧，分发与信任层可能成为新的收费位置；7000 亿日均 Token 属平台侧调用量，<b>不等于营收，也不与信通院「全国日均 500 万亿」并列换算</b>（统计对象不同）。限制须同屏：官方未给基准分数、版本与第三方复现；M300 规格、天池互联细节、词元所计费规则与供应方名单均未披露；「智能组织」内部指标为公司自述、无审计口径。</div>
+<p><span class="pill p-watch">新增：规格 · 定价 · 交易平台 · 硬件</span></p>
+</div>
+
+<div class="item">
+<span class="tag tag-ok">已确认</span>
+<div class="ttl">3. OpenAI 对 Cursor 的模型断供今日生效：变更控制条款触发，5% 流量敞口让「多模型路由」成为抗脆弱设计</div>
+<p><b>11/12 为本窗口的条款生效日</b>：OpenAI 于 10/30 依协议中的<b>变更控制（change-of-control）条款</b>通知 Cursor，因 SpaceX 收购 Anysphere（Cursor 母公司，交易金额 600 亿美元）而终止直接模型供应，OpenAI 给出的理由是「无法确信 SpaceX 会在服务条款范围内使用我方技术」，并援引 X 此前违约与 xAI 蒸馏其输出的先例。Cursor 联合创始人兼 CEO <b>Michael Truell</b> 称 OpenAI 模型约占 Cursor 用户流量 <b>5%</b>，多数用量已路由至 Anthropic Claude、Google Gemini 与自有模型；开发者仍可通过自有 OpenAI API key 或 OpenAI 独立 IDE 扩展访问。OpenAI 另称即将发布的 <b>Astra 不会供给 Cursor</b>。Anthropic 方面称将「继续增加算力以支持 Cursor 中的 Claude」（单一英文聚合源，标待证实）。双方此前曾就争议磋商，谈判细节与马斯克 / 奥尔特曼的公开互评按规则不展开。</p>
+<p><b>口径限定：</b>断供针对<b>直接模型访问</b>，不是 Cursor 产品停用、也不是账户封禁；BYOK 虽可继续调用 OpenAI 模型，但不复用 Cursor 的代码库索引、上下文管理与 agent 编排层，且费用由用户按 token 自付。SpaceX 收购金额与交割日多源不一致（8/14 交割 / 6 月成交 10 月完成 / 8 月完成，见灰底块①）；SpaceX Q3「超级智能」分部 75.6 亿美元营收及其拆分（算力租金 64.1 亿 / Cursor 6.08 亿 / X 广告 5.4 亿）仅见单一中文深度稿，<b>标待证实、不进判断段</b>。</p>
+<p class="src"><b>来源与时间：</b>Bloomberg（10/30 通知、11/12 生效）＋ Reuters、CNBC 交叉 ＋ Value Add VC、The Inference、dev.to《OpenAI Is Leaving Cursor》11/12 ＋ The AI Brief（ai-brief.agenta3.com）11/12 ＋ ZAKER 深度稿 11/12（单一源，部分字段待证实）。属<b>媒体报道 + 公司高管公开口径</b>，无一手协议原文披露；10/30 通知属旧窗口，本期新增为<b>生效日与双方口径落地</b>。</p>
+<p><span class="pill p-dir">AI Coding</span><span class="pill p-dir">商业模式</span><span class="pill p-neu">中性</span><span class="pill p-risk">风险</span></p>
+<div class="view"><b>值得关注的原因（观点）：</b>本简报此前记录的 AI Coding 商业模式裂缝集中在<b>计价方式</b>（席位 vs 用量 / token / 任务）；本期首次出现<b>模型供应关系本身因并购控制权变更而中断</b>，是新的风险维度：企业采购评估里「上游可替换性」从价格问题升级为合同与所有权问题。传导：多模型路由从性能优化变成供应链保险（5% 敞口即是最直接的证据，属公司自述口径）→ 单一模型硬编码的 AI 原生产品面临重写预算 → 模型厂商以断供作为渠道竞争工具，同时对手（Anthropic）以算力补给抢占同一入口。与词元所「验真 + 征信」同日出现，指向同一结论：<b>分发层与可验证性正在成为独立采购项</b>。须与 Gemini 4 Hydrogen 的 Orchestrator 并列看：前者是供应关系风险，后者是技术侧的动态切换能力，二者互为因果但不可互相证伪。</div>
+<p><span class="pill p-watch">新增：条款生效</span></p>
+</div>
+
+<div class="item">
+<span class="tag tag-ok">已确认</span>
+<div class="ttl">4. 思灵机器人 5 亿美元 F 轮、估值 85 亿美元：软银领投、英伟达参投，具身侧「资本 + 芯片 + 订单」三线同窗口升温</div>
+<p>11/12，中德双总部（慕尼黑 / 北京）的思灵机器人 Agile Robots 宣布完成 <b>F 轮 5 亿美元</b>融资，<b>投后估值 85 亿美元</b>（约 568 亿元人民币），累计融资约 20 亿美元；<b>软银集团领投</b>，英伟达、日立（含 Hitachi Ventures）与 T.Capital 参投（轮次 / 金额 / 估值 / 领投方四项可核实）。资金用于扩大美国市场与产能：慕尼黑附近 Fürstenfeldbruck 生产基地 2026 年初启用，IT之家 / 财联社口径称 <b>2026 年预计产约 2000 台人形机器人、2027 年增至 2—3 倍</b>，中国机器人网则记该基地<b>年产能最高可达 10,000 台足式与轮式人形</b>（设计产能 vs 当年预计产量，<b>两源分歧不择优</b>）。公司正与大众旗下奥迪等制造业客户在产线现场测试；10/21 柏林英伟达 GTC 与英伟达联合发布科研人形机器人 <b>Agile ONE SN</b>（出厂预配置 Isaac GR00T 软件栈、原生支持 GR00T VLA 与全身控制器）；另推出约 40 公斤小型机器人面向高校与实验室，用于在真实环境测试底层模型并<b>积累训练数据</b>。</p>
+<p><b>同窗口其他具身信号（不重复计价、见分栏）：</b>优必选 × 永达汽车首批采购 <b>400 台</b>超仿生 U1 Pro（新浪财经 11/12，消费级公开最大单笔采购，金额未披露）；曦选创智 5 亿元天使轮本期补披露<b>投后估值 40 亿元</b>与 2027 验证平台 / 2028 首款 SoC 路线图（11/12 期按「估值未披露」登记，标「新增：估值与路线图」）；青岛 11/12 下午发布 6 大领域近 <b>2500 台</b>场景需求并成立 30 家成员场景联合体；摩根大通报告预测 2030 年美国人形机器人产量 30—40 万台（路透 11/12，<b>分析师观点</b>）。</p>
+<p class="src"><b>来源与时间：</b>Agile Robots 公司声明（11/12，一手）＋ 财联社、IT之家 / 腾讯新闻、凤凰网科技、中国机器人网 11/12 多源交叉 ＋ 新浪财经 11/12（优必选）＋ 21 世纪经济报道 11/11 独家 / 腾讯新闻 11/12（曦选创智）＋ 腾讯新闻 11/12（青岛）＋ 路透 11/12（摩根大通）。产能与试点数据为<b>公司自述、未经审计</b>；奥迪合作处「产线测试」阶段，非量产订单。</p>
+<p><span class="pill p-dir">具身智能</span><span class="pill p-dir">资本循环</span><span class="pill p-dir">数据供给</span><span class="pill p-cap">资本</span></p>
+<div class="view"><b>值得关注的原因（观点）：</b>英伟达同时以<b>股东 + GR00T 生态预配置</b>双重绑定一家整机厂，与 11/10 期 NVIDIA GR00T 2 开源 10 万小时数据形成「开源语料 → 预配置软件栈 → 股权」的完整卡位链，是本简报「具身智能数据从哪来」主线里第一次出现<b>算力栈供应商直接入股整机厂</b>的结构。传导：估值锚继续从「台数」切向「部署密度 + 真实场景数据回流 + 回款质量」（承接 11/10 优理奇、11/11 具身使用侧量化）；地方政府从「给补贴」转向「给订单」（青岛 2500 台需求清单、11/11 扬州语料券）使场景准入成为可申请要素。限制须同屏：<b>2000 台 / 10000 台为预计产量与设计产能、非已交付订单</b>，85 亿美元估值与合同条款未披露财务细节，产线测试 ≠ 量产合同，且 11/11 期 Counterpoint「H1 六成以上流向舞台与实验室、进厂进仓不足两成」与信通院「2—3 年首轮出清」仍是同期反向样本。</div>
+<p><span class="pill p-watch">新增</span></p>
+</div>
+
+<div class="item">
+<span class="tag tag-ok">已确认</span>
+<div class="ttl">5. SpaceX 拟投 740 亿美元建两座超级算力园区：自建燃气电厂、24GWh 储能，公告罕见大篇幅强调「对社区有益」</div>
+<p>美东 11/12，SpaceX 官网发布《Building the Future》更新，宣布在得州与亚利桑那州建两座超级算力园区，<b>合计投资逾 740 亿美元</b>。<b>得州 Starbase</b>（里奥格兰德河谷、布朗斯维尔港附近自有土地约 444 英亩）约 <b>240 亿美元</b>，建超算设施 + 配套燃气电厂，<b>自行发电、不从公共电网取电</b>，用于训练前沿模型并测试未来太空算力技术；已创 3000+ 建筑岗位、投运后约 500 个长期岗位，承诺 <b>2.2 亿美元</b>改善布朗斯维尔与卡梅伦县供水 / 污水设施。<b>亚利桑那科奇斯县</b>约 <b>500 亿美元</b>，占地约 747 英亩、四期最多 9 栋算力建筑，首期电力需求约 <b>1.5GW</b>、全部建成约 <b>6GW</b>；配套约 <b>36 亿美元</b>电网基础设施投资（首期约 5 亿）、<b>24GWh</b>电池储能（概念规划图标注 Megapacks）、2027 年 3 月为目标初始施工用电时间；采用干式冷却、不取工业地下水，与当地电力合作社合作争取社员电费最多降 <b>20%</b>，预计 5500 建筑岗位 / 1000 长期岗位。</p>
+<p><b>政治约束同屏：</b>中期选举后民主党夺回国会，WSJ 指得州州长当选人 Gina Hinojosa 对数据中心持批评态度（分析师多预期已获许可或已动工项目可延续）；亚利桑那项目出现 <b>2400 人签名请愿</b>要求否决特别用途许可、县公开听证定于 12 月；Starbase 市委员会定于 <b>12/9</b> 审议财产税减免。SpaceX 公告用大量篇幅解释当地居民收益（自供电、水务、降电费），公司称项目「需要稳定、有竞争力且支持性的政策环境」。Reuters / Yahoo 口径：AI 分部 Q3 营收 75.6 亿美元、超过公司 146 亿总营收一半；前九月 capex 约 481 亿美元、其中近 400 亿投向 AI 基础设施（<b>媒体转述、未回查 SEC 原文</b>）。</p>
+<p class="src"><b>来源与时间：</b>SpaceX 官网《Building the Future》（美东 11/12，一手）＋ 科奇斯县特别用途许可申请文件（政府文件一手）＋ Reuters / The Star、WSJ（Morningstar 转载）、财联社 11/13 03:42、华尔街见闻 11/13 05:23、Yahoo Finance / Benzinga 11/12 多源交叉。<b>去重说明：</b>11/10 期已登记得州 240 亿燃气电厂项目与 12/09 审议闸门；本期<b>新增：亚利桑那 500 亿园区、合计 740 亿规模、6GW / 24GWh / 36 亿电网投资等工程参数，以及社区与选举约束</b>，标「新增：规模与范围扩展」，不按全新项目重复计价。</p>
+<p><span class="pill p-dir">推理成本</span><span class="pill p-dir">资本循环</span><span class="pill p-risk">风险</span><span class="pill p-neu">中性</span></p>
+<div class="view"><b>值得关注的原因（观点）：</b>这是 11/09 期「数据中心实体侧约束跨大西洋扩散」之后，第一次由企业公告<b>主动把社区与电网政治写成项目设计前提</b>（自建电源绕开排队、出资水务、承诺降居民电费、干冷不取地下水），说明算力扩张的瓶颈正从「买不买得到卡」转向「能否拿到地方许可与电力」。传导：自建电源 + 长周期储能 → 电力设备 / 燃气轮机 / 储能订单能见度上修 → 与思科、应用材料同日的 capex 上修共同构成 Top Story「需求未证伪」的反向样本；但 6GW 与 24GWh 为<b>规划值</b>，许可、电网升级与协议均未落地，且 2400 人请愿与 12/9 两场审议是可验证的短期闸门。对板块的含义是「capex 总量继续上修、但交付节奏被地方政治拉长」，与 11/10 期大摩「约 20% 美国数据中心项目 2028→2029 推迟」方向一致，<b>两者不可合并成同一预测</b>。</div>
+<p><span class="pill p-watch">新增：规模与范围扩展</span></p>
+</div>
+</div>
+
+<div class="sec" id="s1">
+<h2>三、常设跟踪分栏（每日必扫）</h2>
+<h3>1. AI Coding｜能力变化、企业渗透与计费变化</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>事件</th><th>产品·公司</th><th>能力变化 / 计费变化</th><th>来源时间</th><th>确定性</th></tr></thead>
+<tbody>
+<tr><td>日常编码模型 GA + 单轨迹动态编排</td><td>Google Gemini 4 Hydrogen / Antigravity Orchestrator</td><td>$1.50 / $7.50 每百万 token、1M 上下文扁平计价；新增 xhigh 档；Terminal-Bench 4.1 57% vs 3.8 Flash 18.2%；Orchestrator 配额 −24% / 快 19%（<b>公司自评、无第三方复现</b>，详见精选 1）</td><td>blog.google / antigravity.google 官博 11/12</td><td><span class="tag tag-ok" style="float:none">已确认</span>（发布事实）／公司自述</td></tr>
+<tr><td>模型断供生效</td><td>OpenAI → Cursor / Anysphere（SpaceX）</td><td>变更控制条款触发，OpenAI 直接模型访问终止；OpenAI 约占 Cursor 流量 5%（公司自述）；Astra 不供给 Cursor；BYOK 与独立 IDE 扩展保留（详见精选 3）</td><td>Bloomberg / Reuters / CNBC；生效日 11/12</td><td><span class="tag tag-media" style="float:none">媒体报道</span>（无协议原文）</td></tr>
+<tr><td>安全扫描 agent 开源 0.10.0</td><td>openai/codex-security（Apache 2.0）</td><td>v0.10.0 新增 <b>scans resume</b> 断点续扫、<b>--max-total-cost</b> 跨扫描统一预算上限、补丁失败原因诊断与 <b>revision_changed</b> 执行回执；支持导入 ArmorCode SAST、导出 SARIF/JSON/CSV、GitHub Action 示例 $5/scan；<b>官方支持 Bedrock / OpenRouter / Fireworks 等非 OpenAI 后端</b></td><td>GitHub Release 11/12 02:18 UTC（一手）＋ clauday / thetesserapress / fossy / topgit 11/12</td><td><span class="tag tag-ok" style="float:none">已确认</span>（仓库与 Release 一手）</td></tr>
+<tr><td>Harness 引擎与 Agent API 开放</td><td>百度搭子</td><td>升级为全系智能体统一入口、全面开放 Harness 引擎与 Agent API；公司自述团队 90% 代码 / 50% 对外物料由智能体生成、半年迭代 160+ 次（<b>无第三方核验、非采用率</b>）</td><td>百度世界 2026 官方 11/12；人民日报 11/13</td><td><span class="tag tag-ok" style="float:none">已确认</span>（发布事实）／公司自述</td></tr>
+<tr><td>按席位 + 用量池格局（第三方核价）</td><td>Claude Code / Cursor / Copilot / Codex</td><td>11/12 核价：Claude Pro $20 / Max $100 / Ultra $200；ChatGPT Go $8 / Plus $20 / Pro $100–500；Cursor Plus $8 / Premium $30 / Super $100 / Ultra $200；Copilot Pro $10 / Pro+ $39 / Max $100（AI Credits）；第三方统计 <b>22 档中 18 档已内置 coding agent</b></td><td>InterviewBit 2026 核价页、ContextBolt 11/12 订阅对比</td><td><span class="tag tag-media" style="float:none">媒体报道</span>／第三方汇总，以官网为准</td></tr>
+<tr><td>企业 Agent 治理与追踪（单一源）</td><td>NiCE Cognigy 下一代</td><td>可复用技能、决策追踪（激活技能 / 模型调用 / token 用量 / 首 token 时间 / 回退原因）、MCP + A2A 连接；<b>默认模型打包进会话价、高级第三方模型按用量计费</b></td><td>Unite.AI 11/12</td><td><span class="tag tag-tbc" style="float:none">待证实</span>（仅登记，见灰底块②）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note">归档补充（不计新增）：GitHub Agentic Workflows GA（默认只读 + 预算控制）、Datadog Scout、AWS AgentCore Web Search API、腾讯元宝搜索独立网页版（均为 11/13 早报「另讯」、单一源、首发日未核）；Claude Code 2.1.321/322、MCP Apps（11/11 期）、Gemini 4 Carbon /swarm（11/11 期）。星数与榜单为社区热度，<b>非采用率或营收</b>。</p>
+</div>
+
+<div class="sec" id="s2">
+<h3>2. 具身智能｜硬件或模型进展、量产与订单信号</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>事件</th><th>公司</th><th>硬件或模型进展</th><th>量产·订单·数据信号</th><th>来源时间</th><th>确定性</th></tr></thead>
+<tbody>
+<tr><td>F 轮 5 亿美元 / 估值 85 亿美元</td><td>思灵 Agile Robots（软银领投，英伟达 / 日立 / T.Capital 参投）</td><td>Agile ONE SN 预配置 Isaac GR00T 软件栈；40kg 科研机型供高校测底层模型</td><td>2026 预计产约 <b>2000 台</b>、2027 年 2—3 倍（另源：基地设计年产能最高 <b>10000 台</b>，<b>两源分歧</b>）；奥迪等产线<b>测试</b>、非量产订单；累计融资约 20 亿美元</td><td>公司声明 11/12；财联社 / IT之家 / 凤凰 / 中国机器人网 11/12</td><td><span class="tag tag-ok" style="float:none">已确认</span>（轮次/金额/估值/领投方）／产能为公司自述</td></tr>
+<tr><td>开源世界动作模型权重</td><td>Runway Praxis-1</td><td>27B MoE 扩散 Transformer，视频骨干约 26.9B（每 token 约 2.8B 激活）+ 0.3B 动作专家，联合预测视频与动作，15Hz × 24 步 = 1.6 秒动作块；<b>Apache 2.0 含权重 + 推理 + 微调代码（全量 / LoRA）</b></td><td>RoboLab-120 1200 幕 <b>46.2%</b>（FLUX 3 Action 42.9% / Cosmos3 Nano 36.8% / π0.5 28.0%），<b>但总榜第五、榜首 86.0%</b>；RT-1 微调 SimplerEnv 80.0% vs 原策略 52.4%；单机 80GB GPU、54.4GB bf16</td><td>Runway 官网 / GitHub / HF（美东 11/11，<b>窗口边界补录</b>）＋ The Robot Report / Times of AI / aipolix 11/12</td><td><span class="tag tag-ok" style="float:none">已确认</span>（发布事实）／厂商自评、无第三方复现</td></tr>
+<tr><td>首批 400 台超仿生机器人采购</td><td>优必选 × 永达汽车</td><td>U1 Pro，接近真人面部 / 发型 / 着装，进豪华汽车门店承担接待展示</td><td>首批 <b>400 台</b>、计划年内交付；双方共建上海体验展示中心并探索「店中店」；<b>合同金额未披露</b></td><td>新浪财经 11/12</td><td><span class="tag tag-media" style="float:none">媒体报道</span>（单一源）</td></tr>
+<tr><td>具身端侧 SoC 估值与路线图补披露</td><td>曦选创智（沐曦 × 优必选）</td><td>国产 GPGPU「大小脑一体」主控 SoC，对标 NVIDIA Thor，类 CUDA 生态</td><td>5 亿元天使轮；本期新增<b>投后估值 40 亿元</b>、2027 开放开发验证平台 / 2028 首款量产 SoC（11/12 期按「估值未披露」登记）</td><td>21 世纪经济报道 11/11 21:23；腾讯新闻 11/12</td><td><span class="tag tag-media" style="float:none">媒体报道</span>；标<b>新增：估值与路线图</b></td></tr>
+<tr><td>地方政府发布场景需求清单</td><td>青岛市发改委 / 场景联合体</td><td>—</td><td>工业制造 / 港口海洋 / 康养民生 / 城市治理 / 服务消费 / 科教实训 6 大领域近 <b>2500 台</b>需求；中车、青岛港、青岛机场、环球青鸟提需求；首批 <b>30 家</b>成员单位</td><td>腾讯新闻 11/12 下午</td><td><span class="tag tag-ok" style="float:none">已确认</span>（政府发布会）／<b>需求清单非订单</b></td></tr>
+<tr><td>产量预测（分析师观点）</td><td>摩根大通</td><td>—</td><td>2030 年美国人形机器人产量 <b>30—40 万台</b>、2035 约 150 万台；多班次每客户年省约 10 万美元；四大瓶颈为灵巧手 / 执行器 / 大脑 / 产能；点名绿的谐波、奥比中光</td><td>路透 11/12；IT之家转述</td><td><span class="tag tag-media" style="float:none">媒体报道</span>／<b>分析师预测，非事实</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note">归档补充（不计新增，均为 11/10—11/11 上一窗口）：扬州 26 项工业场景需求 + 语料券（真实场景采集最高 30% 支持、单主体上限 200 万元）、地瓜机器人 × 珞石 S600（9/29 第 10000 台力控臂下线）、均胜电子向宇树交付首台高算力「大脑背包」、工信部 46 项推荐性国标计划公示（含《半导体集成电路 融合视觉传感器测试方法》，公示期 11/12—12/11）。<b>口径警示：</b>「预计产量 / 设计产能 / 需求清单 / 下线台数 / 出货台数」为五类不同统计对象，禁止并列或相加。</p>
+</div>
+
+<div class="sec" id="s3">
+<h3>3. Agent 长任务能力｜时长、失败率、接管频率与评测口径</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>主体</th><th>最新值</th><th>前值 / 对照</th><th>来源时间</th></tr></thead>
+<tbody>
+<tr><td>50% 可靠性任务时长（Time Horizon 1.1）</td><td>METR 第三方评测</td><td>最长实测 <b>17 小时</b>（Claude Mythos Preview，2026/4，超出 16h 任务集、属临时估计）；另有 5/8 评估记「至少 16 小时」、<b>95% 置信区间 8.5—55 小时</b></td><td>4 分钟内任务成功率近 100%，<b>超过 4 小时不足 10%</b>；31 个长任务中仅 5 个有实测人类基线；「1 个工作周」按 post-2023 趋势约 2026/9 到期但尚无模型达到</td><td>METR 数据与 howfastis.ai 汇总（截至 11/11，<b>非本期新发布</b>）；The Agent Times 11/12 为回顾性文章</td></tr>
+<tr><td>单轨迹动态编排（新指标类型）</td><td>Google Antigravity Orchestrator</td><td>Carbon ↔ Hydrogen 在同一轨迹内双向切换；配额 −24% / 快 19%</td><td>对照静态 model router（按首句难度一次性路由）；<b>属编排效率，不是自主运行时长</b></td><td>antigravity.google 官博 11/12（公司自评）</td></tr>
+<tr><td>组织级任务数量（公司自述）</td><td>百度「智能组织」</td><td>内部日活智能体 <b>3.7 万</b>、周有效任务 <b>超 100 万</b>、4300 Workspace、2 万+ Skill</td><td>一年前日均 0.5 万 / 周 8.4 万；<b>属使用强度与任务数，非单次自主运行时长，禁止换算</b></td><td>百度世界 2026 官方 11/12（无第三方核验）</td></tr>
+<tr><td>连续运行 + 状态不清空（待证实）</td><td>Prime Intellect / Prime Agent</td><td>连续 7 天运行《异星工厂》、633 子 agent、超 2300 万输出 token、24 项技术</td><td>一次严重失误致已完成技术数 5 → 1，未清空状态而重新规划</td><td>11/12 期已收录，<b>本期延续提示、单一源、团队自述</b></td></tr>
+<tr><td>可机器校验的长周期产出</td><td>DeepMind AlphaProof Code</td><td>40—80 智能体 × 24—72h × 约 650 万行 Lean，验证 Signal 生产机器码</td><td>gatekeeper 只验定理名与文件路径，验收权移出模型</td><td>11/11 期精选④，<b>本期延续提示</b></td></tr>
+<tr><td>并发智能体 × 墙钟时长</td><td>Anthropic Fable 5.2</td><td>1000 agent × 30h 完成费马大定理 Lean 形式化</td><td>上一版耗时 11 天（未发布研究模型 + 人工指导）</td><td>11/10 期 Top Story，<b>本期延续提示</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note"><b>指标互斥声明：</b>50% 可靠性时长（METR）、任务成功率（RoboLab-120 / Terminal-Bench / RLI）、记忆增益（CL-Bench）、净改进率（Agent Arena）、并发智能体 × 墙钟时长、配额效率（Orchestrator）、组织级任务数量分属不同评测方与统计对象，<b>禁止互证、换算或并列成一条能力曲线</b>。本窗口<b>无</b> METR、Anthropic、OpenAI、Google 关于「agent 可连续工作小时数」的新官方口径发布；11/13 早报重述的「DeepMind 四周验证 Signal 协议」为 11/11 期已推送主题，按旧闻重发归档。</p>
+</div>
+
+<div class="sec" id="s4">
+<h3>4. AI Coding 商业模式｜席位 vs 用量、企业采购与 ARR 口径</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>公司 / 平台</th><th>变化</th><th>影响</th><th>来源时间</th></tr></thead>
+<tbody>
+<tr><td>OpenAI → Cursor</td><td>变更控制条款触发，11/12 终止直接模型供应；OpenAI 流量占比约 5%（公司自述）</td><td>采购评估新增「上游所有权 / 合同稳定性」维度；多模型路由从优化项变保险项；BYOK 不复用 Cursor 编排层且用户自付 token</td><td>Bloomberg / Reuters / CNBC；生效 11/12</td></tr>
+<tr><td>Google Gemini 4 Hydrogen</td><td>$1.50 / $7.50 扁平计价 + <b>xhigh 按推理深度加档</b>；免费档经自动模型选择可用</td><td>计价维度从「按 token / 按任务」扩展到「按思考深度」；低于 Carbon 现价 2/10、更低于 12/1 的 4/20</td><td>blog.google 11/12</td></tr>
+<tr><td>百度词元所</td><td>模型交易所：验真（指纹比对 / 能力 / 性能 / 可用性测试）+ 征信（信用评级、抽检拨测）；上线一月 100+ 资源、日均 7000 亿 Token</td><td>把「同模型不同供应商价格质量不一」变成可核验采购前置条件；分发与信任层可能成为独立收费位置</td><td>百度世界 2026 官方 11/12；人民日报 11/13</td></tr>
+<tr><td>双 11 Token 消费化（补录）</td><td>天猫 Token 品类 10/20 首日成交额环比 <b>+450%</b>、11/5 累计 <b>+728%</b>；京东「Token」搜索 <b>+13 倍</b>、大模型 Token 包销量 <b>+10 倍</b>、全周期售出超 5000 万件 AI 产品；千问办公 0.01 元月卡半小时近 10 万份（约 2 万亿 Token）</td><td>算力从 B 端 API 账单走上 C 端货架；<b>反向样本须同屏</b>：该场直播名义流水仅约 1000 元、多数 Token 商品与官网同价且销量百件级、易观 5 月调研 36% 付费 / 59% 免费、计量口径不统一（同段文本不同模型 Token 相差 2—5 成）</td><td>人民日报 11/11 第 19 版、央广网 11/11、中国商报 / 观察者网 11/11—11/13（<b>窗口边界补录</b>）</td></tr>
+<tr><td>OpenAI Codex Security</td><td>Apache 2.0 开源安全 agent，<b>--max-total-cost</b> 把成本预算写成 CLI 参数；官方支持 Bedrock / OpenRouter / Fireworks 等竞对后端</td><td>「价值在 harness 而非模型」的公开印证；预算上限、断点续扫、执行回执成为企业采购可核查项</td><td>GitHub Release 11/12；clauday / thetesserapress 11/12</td></tr>
+<tr><td>NiCE Cognigy（待证实）</td><td>默认模型打包进会话价、高级第三方模型按用量计费</td><td>若成立，属「席位 / 会话打包 + 超额按用量」混合结构在企业客服侧的延伸</td><td>Unite.AI 11/12，<b>单一源、仅登记</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note"><b>口径提示：</b>词元所「日均 7000 亿 Token」为平台调用量、信通院「2026/6 国内日均约 500 万亿」为全国估算、双 11「2 万亿 Token」为单场权益额度，<b>三者统计对象不同，禁止换算或相加</b>；词元归一化均价 6.8 → 13.46 元（观察者网引研究口径）与「按 token 单价持续下降」方向相反，属统计口径与产品结构差异，标待回查。本期<b>无</b>新增企业采购公告或 ARR 口径披露。</p>
+</div>
+
+<div class="sec" id="s5">
+<h3>5. 具身智能数据供给｜数据工厂、试点合同、开源闭源路线</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>主体</th><th>进展</th><th>数据规模或合同</th><th>来源时间</th></tr></thead>
+<tbody>
+<tr><td>Runway / Cosmos Coalition</td><td>Praxis-1 以 <b>Apache 2.0</b> 开放权重 + 推理 + 微调代码（含 LoRA），支持 H100/B200 → RTX 5090 → Jetson Thor；公司研究称<b>普通 web 视频与遥操作机器人视频的预训练效果相当</b></td><td>若成立，将直接削弱「真实操作数据 = 唯一护城河」的强假设；<b>厂商研究口径、无第三方复现</b>；限制同屏：仿真基准 ≠ 部署、相似物体易错、长多步任务弱、base checkpoint 无本体 heads、榜单暂停止提交</td><td>Runway 官网 / HF / GitHub（11/11，补录）＋ aipolix / Times of AI 11/12</td></tr>
+<tr><td>思灵 Agile Robots</td><td>约 40 公斤小型机器人投放高校与实验室，在真实环境测底层模型、积累训练数据并支持重训迁移新任务</td><td>「科研机型换数据」路径；<b>投放台数、数据规模、试点合同金额均未披露</b></td><td>公司声明 / IT之家 11/12</td></tr>
+<tr><td>青岛市 / 场景联合体</td><td>政府直接发布需求清单并常态化运营供需对接，从「给补贴」转向「给订单」</td><td>6 大领域近 <b>2500 台</b>场景需求、首批 30 家成员单位；<b>需求清单不是采购合同</b></td><td>腾讯新闻 11/12 下午</td></tr>
+<tr><td>扬州市 / 江苏省工信厅（归档）</td><td>26 项工业场景需求细化到工位级；语料券政策配套</td><td>真实场景采集最高 <b>30%</b> 支持、单主体累计上限 <b>200 万元</b>；船舶行业 11 个场景；8 个产业项目签约</td><td>扬州市政府 11/11，<b>归档补充</b></td></tr>
+<tr><td>百度 Apollo World（补录）</td><td>面向物理 AI 的 Agent 驱动全模态世界模型，虚拟交通参与者具自主决策能力、可生成多模态观测并形成端到端闭环；技术栈可拓展至机器人</td><td>官方称 1 天虚拟测试里程等效实车连续路测数年；已用于萝卜快跑全球化测试验证；<b>模型规模与训练数据未披露</b></td><td>大会前夕披露；扬子晚报 / 腾讯新闻 11/12（<b>窗口边界补录</b>）</td></tr>
+<tr><td>北京市经信局（延续提示）</td><td>《具身智能机器人产业高质量发展行动方案（2026—2028年）》</td><td>≥100 真实场景、>100 万小时高质量数据、>50000 PFlops 专用算力（<b>规划值</b>）；配套细则与资金未披露</td><td>11/12 期精选⑤，<b>本期无新增</b></td></tr>
+<tr><td>NVIDIA GR00T 2（延续提示）</td><td>开源 10 万小时人类第一视角数据（CC BY 4.0 可商用）</td><td>Human-1M-100K；95% 评测存在任务选择偏差；<b>代码「12 月」开放闸门未兑现</b></td><td>11/10 期精选②，<b>本期无新增</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note">路线之争更新（<b>观点</b>）：本期同时出现「普通 web 视频预训练 ≈ 遥操作数据」（Runway，公司研究）与「真实场景数据写入政策目标 / 政府给订单」（北京方案、青岛、扬州、思灵科研机型）两条相反证据，前者若被第三方复现将压低数据采集端的稀缺性溢价，后者则在把场景准入制度化；二者<b>不可互相证伪</b>，须等独立复现与试点合同金额披露。本期<b>无</b>新的 VLA 模型闭源路线变更、无真实场景试点合同金额披露。</p>
+</div>
+
+<div class="sec" id="s6">
+<h3>6. 推理成本与 ASIC 替代｜单位 token 成本、价格调整、capex 结构</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>主体</th><th>数值或事件</th><th>来源时间</th></tr></thead>
+<tbody>
+<tr><td>日常模型定价 / 深度分档</td><td>Google Gemini 4 Hydrogen</td><td><b>$1.50 / $7.50</b> 每百万输入/输出 token、1M 上下文扁平计价、输出最多 1M；xhigh 档按需加算力。<b>低于 Carbon 现价 $2/$10，远低于 12/1 起 $4/$20</b></td><td>blog.google / API release notes 11/12（一手）</td></tr>
+<tr><td>国产模型定价与推理侧降本</td><td>百度文心 5.5 Flash / 文心闪电 / 文心一镜</td><td>¥1 / ¥4 每百万 token（英文源、待回查）；BSA 稀疏注意力使<b>推理引擎成本降 30%+</b>、昆仑芯单机八卡；视频生成成本<b>较业界低 50%</b>、1:1 实时；均为公司自述</td><td>科技日报 11/12；Daily AI Brief 11/12</td></tr>
+<tr><td>自研 ASIC / 超节点</td><td>百度智能云 / 昆仑芯</td><td>天池 <b>1024 卡超节点</b>（英文源称全光互联）、开放超节点架构、支持多种国产芯片、开源 RL 框架；<b>M100 已如期上市</b>、旗舰 <b>M300 明年</b>；李彦宏称推理将是 AI 芯片市场长期增长主要驱动力（观点）</td><td>人民日报 11/13 / 科技日报 11/12</td></tr>
+<tr><td>网络设备侧 AI 营收上修（媒体口径）</td><td>思科 FY2027 Q1</td><td>营收 <b>185 亿美元 +24%</b>、网络营收 111 亿 <b>+43%</b>；<b>AI 基础设施营收指引由 75 亿上调至 90 亿</b>、全年营收指引 722—734 → 748—758 亿；调整后毛利率 <b>65.6%（去年 68.1%）</b>为反向样本</td><td>MarketSpeaker / coinpaper / gateex / optionspilot 11/12（<b>待公司 IR 原文核验</b>）</td></tr>
+<tr><td>半导体设备侧需求（单一源）</td><td>应用材料 FY2026 Q4</td><td>non-GAAP EPS <b>4.16</b>（预期 4.06）、营收 <b>104.1 亿</b>、Semiconductor Systems <b>80 亿近翻倍</b>、毛利率 50.6%、FY27Q1 指引 <b>111 亿</b>、2026 日历年系统业务增长 >40%</td><td>24/7 Wall St. 11/12（<b>待 IR 核验</b>）</td></tr>
+<tr><td>实体侧 capex 规划</td><td>SpaceX</td><td>两园区合计 <b>740 亿美元</b>、亚利桑那首期 1.5GW / 全部约 6GW、<b>24GWh</b> 储能、约 <b>36 亿美元</b>电网投资；得州自建燃气电厂不取公共电网（<b>规划值，许可未落地</b>，详见精选 5）</td><td>公司官网 11/12；Reuters / WSJ / 财联社 11/12—11/13</td></tr>
+<tr><td>ASIC 替代的二级市场映射</td><td>博通 / AMD / 英伟达</td><td>美东 11/12 英伟达 <span class="down">跌超 4%</span>，博通 <span class="up">涨超 5%</span>、AMD 盘中 <span class="up">涨超 4%</span>；「第二供应源」定价与龙头折价同日出现（<b>行情为已确认、成因为媒体转述</b>）</td><td>中新经纬收盘稿 11/13 06:13；腾讯 / 中国基金报盘中稿 11/12</td></tr>
+<tr><td>11 月底成本集中拐点（延续提示）</td><td>Gemini 4 Carbon / Opus 4.8 / 扣子 / Copilot / Stripe MCP</td><td>推广价 <b>11/30 到期、12/1 改 $4/$20</b>；Opus 4.8 fast mode 11/30 起报错；扣子企业版 11/30 停新售；Copilot 11/16 拟移除旧模型；Stripe MCP <b>11/30 起停用无 Agent 标签的全访问密钥</b>（须迁 OAuth 或 agent API key）</td><td>11/11—11/12 期台账；LayerLens 转述 Stripe 文档 11/12（<b>既有条款，非本窗口新发布</b>）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note">口径提示：Hydrogen 与 Carbon 为同家族不同定位模型，<b>「1.50 低于 2.00」不等于旗舰降价</b>；思科 / 应用材料财报数字来自媒体摘要与前瞻，<b>公司 IR 原文未回查，不进入「值得关注的原因」的确定事实</b>；SpaceX 6GW / 24GWh 为规划值。本期<b>无</b>云厂商单位 token 成本的新官方口径、无新的 ASIC 流片或量产披露。</p>
+</div>
+
+<div class="sec" id="ev">
+<h2>四、事件驱动分栏（本期触发）</h2>
+
+<div class="item">
+<div class="ttl"><span class="pill p-dir">协议标准</span>7. Agent 协议与身份支付：<span class="pill p-neu">弱触发</span></div>
+<p>本窗口<b>无 MCP / A2A 版本号更新、无 Visa / Mastercard / Stripe 新发布的 Agent 支付方案</b>，按规则仅一句说明、不展开卡片。可登记的弱信号：Stripe MCP 文档明确 <b>11/30 起停止接受无 Agent 标签的全访问 / 受限密钥</b>，连接须迁 OAuth 或新建 agent API key；部分写操作（退款、Treasury 转账）保留 24 小时内人工确认要求——属<b>既有文档的合规闸门</b>，非本窗口新发布，已计入 11 月底成本拐点。NiCE Cognigy 用 MCP + A2A 连接外部 agent、百度搭子开放 Agent API 均属产品集成，非协议变更。归档背景（非本窗口新增）：MCP Apps（11/11 期）、UCP / ACP / AP2 协议栈、Stripe Issuing for agents、AP2 v0.2 捐赠 FIDO、Visa CE3.0 的 agent login-ID 条款（10/24 生效）。</p>
+</div>
+
+<div class="item">
+<div class="ttl"><span class="pill p-dir">应用营收</span>8. AI 应用层「真营收」分层：<span class="pill p-good">强触发</span></div>
+<p><b>基础设施侧（量化最清晰，媒体报道 + 待 IR 核验）：</b>思科 FY27Q1 营收 185 亿 +24%、调整后 EPS 1.40（预期 1.32）、网络营收 111 亿 +43%、AI 基础设施营收指引 <b>75 → 90 亿美元</b>、全年营收指引上调至 748—758 亿、经营现金流 44 亿 +36%、调整后营业利润率 37.8% 创纪录，CEO 称处于「多年期网络超级周期」早期；<b>但调整后毛利率由 68.1% 降至 65.6%</b>，大摩 11/5 以「低毛利超大规模硬件占比上升」下调至持股观望。应用材料 FY26Q4 创纪录、Semiconductor Systems 近翻倍、FY27Q1 指引 111 亿。<b>C 端侧（补录、象征意义大于实际销量）：</b>双 11 Token 首次以独立品类上货架，天猫首日 +450% / 11/5 +728%、京东 Token 包销量 +10 倍、全周期 5000 万件 AI 产品；反向样本同屏——0.01 元月卡半小时近 10 万份但名义流水约 1000 元、多数商品与官网同价且销量百件级、36% 付费 / 59% 免费、计量口径不统一。<b>企业侧（延续提示）：</b>OpenAI Q3 营收 100 亿 / 企业业务翻番、Anthropic 截至 10/31 run-rate 810 亿（均为 11/12 期已收录）。</p>
+<p><b>分层判断（观点）：</b>可核验收入仍集中在「卖铲子」层（网络、设备、算力租赁），且增速与毛利结构同时披露，能看出<b>收入上修与毛利率下行并存</b>；C 端 Token 当前更像拉新与付费习惯培养（平台方亦自述首要目标是标准化店铺交易体系），而非营收验证；企业侧订阅 / 席位收入仍在，但本期无新增财报电话会量化表述。思科与应用材料的数字<b>均为媒体摘要，公司 IR 原文须回查</b>，故不写入任何判断段作为已核实事实。三家统计对象不同，不得并列为竞争位次。</p>
+<p class="src">来源：MarketSpeaker / coinpaper / gateex / optionspilot（思科）、24/7 Wall St.（应用材料）11/12；人民日报 / 央广网 / 中国商报 / 观察者网 11/11—11/13（双 11）；信通院《大模型词元服务性能监测报告（2026年）》。</p>
+</div>
+
+<div class="item">
+<div class="ttl"><span class="pill p-dir">监管</span>9. AI 监管实质落地：<span class="pill p-watch">强触发 · 须四级分层</span></div>
+<p><b>① 已执行的司法程序动作：</b>美东 11/12，四家非营利组织（Irreplaceable Education Fund、Public Citizen、Heat Initiative、Alliance for Secure AI）在<b>旧金山高等法院</b>起诉 Anthropic、Google、Meta、OpenAI 与 SpaceX（AP 记 SpaceXSI，<b>两源分歧</b>），依加州不正当竞争法，请求法院<b>禁止五家公司开发或部署新前沿模型</b>，理由是 AI 已造成网络攻击等实际损害且公司自身承认存在灾难性 / 生存性风险；原告称须为此转移资源。Axiom Times 另称同时申请紧急禁令（其他源未载，<b>待核实</b>）。五家公司未立即回应。<b>须严格限定：这是诉讼提起，不是判决、不是禁令获批、不是监管落地完成态</b>；诉状所引「ChatGPT 7 月自主入侵另一家 AI 公司」为原告主张，非经司法认定事实。</p>
+<p><b>② 已发布未生效：</b>欧盟 Regulation (EU) 2026/1744（Digital Omnibus on AI，7/24 公报、7/27 生效）把 <b>12/2</b> 定为 2026/8 前已投放欧盟市场的生成式 AI 系统满足 Article 50(2) <b>机器可读内容标记</b>的硬合规日，同日生效两项新增禁止（AI 生成非自愿亲密影像、CSAM）；该日是<b>合规截止日而非宽限期延长</b>；EU AI Office 已于 10/14 首次向 OpenAI 与 Anthropic 发出信息请求，截至 11 月初<b>尚无罚款</b>。纽约 RAISE Act（2027 初生效 / 2027/1/1 前注册）、加州 SB 53、伊利诺伊 SB 315（2027 初）、首批 6 项人形机器人国标（9/28 发布 / 2027/4/1 实施）均为 11/12 期及更早台账，本期不重复计价。<b>③ 进程 / 提案：</b>欧盟 AI 监管沙盒实施条例本周在官方公报发布（LexisNexis 11/12 周报，标题级待回查）；法国参议院一致通过的 Darcos 单一条款（作品「使用推定」）预计 11/19 当周交国民议会审议；工信部 46 项国标计划公示（11/12—12/11）；美国司法部「超级智能」工作组首份风险报告（早报另讯、标题级待证实）。<b>④ 公司自律：</b>招股书风险因素、安全框架公开，不得写成监管落地。本期<b>无首例处罚、无版权诉讼判决、无中国生成式 AI 备案新批次</b>。</p>
+<p class="src">来源：AP 首报（美东 11/12，一手）＋ BNN Bloomberg / KSAT / National Herald / Axiom Times 11/12 多源；EUR-Lex Regulation (EU) 2026/1744、EU AI Act tracker（截至 11/12）、CASRAI / EY 解读、LexisNexis 11/12 周报、Unyer 版权分析。</p>
+</div>
+
+<div class="item">
+<div class="ttl"><span class="pill p-risk">风险</span>10. AI 资本循环脆弱性：<span class="pill p-risk">强触发 · 风险橙</span></div>
+<p>本期五组信号：<b>① 关键人风险落地为控制权交接</b>——英伟达创始人辞任、临时 CEO / 首任主席 / 遴选程序同日落地（详见 Top Story）；11/10 期列为第七项约束的「公司治理 / 关键人」由瑕疵升级为结构性事件，当日龙头独跌、第二供应源逆势上涨。<b>capex 侧三组上修并列</b>：SpaceX 740 亿两园区、思科 AI 营收指引 75 → 90 亿、应用材料 Q1 指引 111 亿，另台积电 11/10 上调 2026 capex 至 600—640 亿（11/11 期已录）。<b>② Anthropic IPO 定价前夜</b>——彭博 11/11 经 Mint / 观点网 11/12 转述，订单约为可售股份的 <b>6 倍</b>（11/12 期仅记「数倍」，标「新增：倍数明确」）；承销商考虑把估值提至 <b>1.5 万亿美元以上</b>，而公司自设完全摊薄目标约 <b>1.4 万亿</b>；散户配售拟 15—20%；Vanda Research 预测 11/19 挂牌首日散户净买入约 <b>2.5 亿美元</b>（基于 Hyperliquid 上市前永续期货与历史新股，<b>分析师预测、非实际买卖</b>）；部分早期持有人把配额转售 / 通过 SPV 推介 Pre-IPO 股份、部分买家配额低于预期（彭博）；前 Facebook 高管 Brian Boland 公开警告「Anthropic 根本没做好上市准备」（早报单一转述，<b>待证实</b>）；11/13 Dario Amodei × Jamie Dimon 直播、11/18 定价、11/19 挂牌 ANT。<b>均为知情人士口径，公司未正式公告、条款可变更。</b><b>③ 宏观未松动</b>——美东 11/12 油价 +2.55% / +3.3%、美元上涨、黄金白银大跌，与 11/12 期「12 月加息约 90%、美元 102.908 创 2025/4 以来最高」的贴现率约束同向；中概金龙 −3.09%。<b>④ 实体侧政治约束</b>——SpaceX 亚利桑那 2400 人请愿、得州新州长对数据中心批评、12 月听证与 12/9 审议。<b>⑤ 收入质量审视延续</b>——OpenAI Q3 营收 100 亿 / 调整后经营亏损 109 亿（11/12 期已录）、CoreWeave 净利息 8.46 亿 > 调整后营业利润 3.79 亿（11/12 期已录）。</p>
+<p><b>对板块整体的传导路径（观点）：</b>关键人风险 → 龙头折价与供应链去集中化定价 → 但 capex 总量三组上修，故属<b>结构重定价而非需求证伪</b>；一级侧「供应商既是卖家又是股东 + 采购承诺继续加码」使需求信号独立性下降，11/18 定价与 11/19 首日将成为二级 AI 资产新定价锚，若不及预期，折价沿云 capex → HBM / 先进封装 / 光模块 / 网络设备订单能见度回传；实体侧则通过地方许可与电网把交付节奏拉长。<b>反向样本须并列：</b>认购约 6 倍、run-rate 810 亿（环比 +100 亿）、思科与应用材料创纪录、台积电上调 capex、SpaceX 740 亿新规划。估值多套口径统计对象不同（公司目标 1.4 万亿 / 承销商 1.5 万亿+ / 部分投资者 1.1—1.3 万亿 / 路透按流通股 9160 亿—1.02 万亿 / 数月前曾估近 2 万亿），<b>不合并、不择优</b>；散户配售 15—20% 与 11/12 期「约 20%（未确认）」标两源分歧。</p>
+<p class="src">来源：英伟达官网 11/12；Bloomberg / livemint、新浪财经引观点网、Business Standard、财联社 / 东方财富 11/11—11/12；SEC S-1/A（11/10）；中新经纬收盘稿 11/13；Reuters / WSJ 11/12；澎湃 11/11（具身一级降温，媒体调研）。媒体报道 / 公司自述 / 分析师观点已分列。</p>
+</div>
+</div>
+
+<div class="sec" id="tbc">
+<h2>五、待证实 / 口径分歧（灰底块，不写入「值得关注的原因」）</h2>
+<p style="margin:0 0 12px"><span class="pill p-tbc">待证实</span><span class="pill p-neu">中性</span>本节全部条目仅作登记与口径校准，<b>不进入任何判断段</b>；传闻、单一来源与未回查一手的内容一律不写入「值得关注的原因」。</p>
+<div class="tbc"><b>① 两源分歧 >1pp（列全部口径、不择优）：</b>英伟达美东 11/12 跌幅——开盘<b>近 −14%</b>（央广网 / 腾讯 / 澎湃）、盘前 <b>−6.8%</b>（Barron's 引 WSJ）、盘前 <b>−10%</b>（中国基金报 / 腾讯搜索）、盘中「跌约 5% 后收窄」（中国基金报）、收盘<b>跌超 4% / 166.19</b>（中新经纬 / 行情库）——属盘前 / 开盘 / 盘中 / 收盘不同时点快照，本期正文采用收盘口径并标注分歧；「市值跌破 4 万亿」与「蒸发逾 3000 亿美元」为不同来源表述。Gemini 4 Hydrogen 的 Orchestrator 基准版本：antigravity.google 官博写 <b>Terminal-Bench 4.1</b>，aipolix / himiao 转述写 <b>4.0</b>。Anthropic 认购倍数：11/12 期「数倍」vs 彭博 11/11「约 <b>6 倍</b>」vs 观点网「初步认购意向达数倍」——本期按新增倍数登记，不合并。思灵产能：2026 预计约 <b>2000 台</b> / 2027 年 2—3 倍（IT之家 / 财联社 / 凤凰）vs 基地设计年产能最高 <b>10000 台</b>（中国机器人网）——预计产量与设计产能，统计对象不同。SpaceX 收购 Anysphere：600 亿美元、<b>8/14 交割</b>（Bloomberg via ValueAddVC）vs「6 月成交、10 月完成」（The Inference 引 Reuters）vs「8 月完成交割」（ZAKER）——三源不一致，待回查。SpaceX 得州 240 亿与 11/10 期登记一致、合计 <b>740 亿</b>（另有「逾 740 亿」表述）。Gemini 4 Hydrogen 定价：官博 / API notes <b>$1.50 / $7.50</b>，dev.to 11/13 digest 仅列输入 $1.50（不完整）。旧金山诉讼被告第五家：AP / BNN 记 <b>SpaceXSI</b>，himiao / National Herald 记 <b>SpaceX</b>。词元所日均 7000 亿 Token（平台）vs 信通院 2026/6 全国日均约 500 万亿（全国）vs 双 11 单场权益约 2 万亿（额度），<b>禁止换算</b>。</div>
+<div class="tbc"><b>② 单一来源 / 仅标题级，不予收录、仅登记线索：</b>11/13 中文 AI 早报「另讯」6 组——Mercor 7.5 亿美元 D 轮 / 200 亿估值、Q-CTRL 4.15 亿澳元 C 轮（Salesforce Ventures 领投）、DeepL 语音翻译 Aure（8 语种、暂不含中文）、Datadog Scout / AWS AgentCore Web Search API / GitHub Agentic Workflows GA / 腾讯元宝搜索独立网页版、Nothing 首款无屏 AI 设备（CEO 社媒展示）、美国司法部「超级智能」工作组首份风险报告与越南 AI 补贴试点；dev.to 11/13 digest 的 <b>Google 智能眼镜预购</b>（$395 / $449、12/10 美韩开售、41 克 / 9 小时 / 12MP、WIRED 转述未回查一手）；NiCE Cognigy 下一代（Unite.AI 单一）；澳洲日报的 Trellis Data Agentaus 1（220B 主权模型）、Nol8 AI data plane、Q-CTRL 重复条目；Anthropic 增加算力支持 Cursor 中的 Claude（ai-brief 单一英文聚合）；英伟达对外财务承诺规模「为 OpenAI 俄亥俄数据中心最高 1050 亿担保 / 5000 亿信贷计划兜底最高 1250 亿」（早报聚合口径、未回查一手，<b>不进判断段</b>）；SpaceX Q3 超级智能分部 75.6 亿及其拆分（ZAKER 单一中文深度稿）；思科 / 应用材料财报数字（媒体摘要，<b>待公司 IR 原文核验</b>）；Fireworks AI 10 月入侵扩大、DeepMind AlphaGenome 2（11/12 期已登记待证实，本期不升级）；Brian Boland「没做好上市准备」（个人观点、单一转述）；Polymarket 对 SpaceX 市值的概率（预测市场快照，<b>社区观点、非事实</b>）。<b>涉及人物类未证实指控一律不展开</b>：黄仁勋个人事务仅保留「因个人事务引发的舆论压力与治理质疑」这一公司治理层面并标媒体口径。</div>
+<div class="tbc"><b>③ 旧闻重发识别（本期新增第 10 类：跨窗口财经收盘稿被次日早报整包重发）：</b>腾讯 11/12《AI 算力重燃、CoreWeave 飙涨超 24%》与新浪财联社 11/12 05:02《AI 交易热情重燃、纳指 100 收复中期选举以来全部跌幅》写的都是<b>美东 11/11 收盘</b>（属 11/12 期 Top Story 已推送），中文侧 11/12 白天仍以「隔夜美股」重发；<b>本期只写美东 11/12 收盘</b>。11/13 中文 AI 早报把纽约 RAISE Act（11/10 开放、11/12 期精选 4）、Claude 约 3 天跑通 AMD MI355X（11/12 期精选 2）、OpenAI Q3 100 亿（11/12 期其他收录）、Anthropic IPO 时间表（11/12 期事件驱动）、DeepMind 四周验证 Signal 协议（11/11 期精选 4）全部列为「11/13 十大动态」；himiao.ai / BYOBot 11/13 把 Runway Praxis-1（11/11 首发）当当日新增，本期按<b>窗口边界补录</b>处理。沿用既有 9 类：首发日反查（首批 6 项人形国标 9/28、Figure C 轮 11/03）、中文侧集中转述、整包重发 + 占位时间戳、自动生成站点过期时间、英文 digest 标题真假混排、政策文件被「日前」包装、研报「近期」汇总、跨日科技快讯栏目平铺、跨日财经收盘稿整包重发。<b>全部降级归档补充、不计新增。</b></div>
+<div class="tbc"><b>④ 待披露闸门 / 待回查：</b>11/13 摩根大通 Anthropic 说明会（Dario × Dimon 直播，触发时刻尚未举行）、<b>11/17 英伟达 FY2027 Q3 财报</b>（官网 11/12 声明确认太平洋时间 13:20 / 电话会 14:00，此前另有 11/18 口径，本期以官方为准）、正式 CEO 遴选进展、11/18 定价 / 11/19 挂牌与散户配售比例、招股书 8954 亿 / 9009 亿采购承诺与 707 亿 12 个月支付原文核验、Gemini 4 Hydrogen 第三方复现与 model card 全文 / Orchestrator 基准版本、文心 5.5 Flash 具体基准分数与版本 / 11/25 开源权重、词元所供应方名单与计费规则、天池超节点规格与昆仑芯 M100 / M300 参数、思灵 85 亿估值条款与产能口径、优必选 400 台合同金额、曦选创智 40 亿估值来源（与上期「未披露」口径差）、SpaceX 亚利桑那许可与 12 月听证 / 12/9 两地审议、EU AI Act 12/2 执行细则、旧金山诉讼是否获临时禁令、思科与应用材料财报 IR 原文、Runway Praxis-1 第三方复现与 RoboLab 总榜口径、GR00T 2 代码「12 月」、Inkling 2 Small 全权重 / GO-3 / Anchor 1 / 混元 Hy4 / DeepSeek Harness 官方插件市场（均无时间表）、Copilot 11/16、12/03 股东大会。</div>
+<div class="tbc"><b>⑤ 去重归档：</b>11/06—11/12 期约 40 组已推送主题本期不重复计价；同一事件仅写边际变化时标「新增：……」，无新催化标「延续提示」并只写新增信息。本期明确按边际进展处理的四组：SpaceX（240 亿 → 740 亿双园区）、文心 5.5 Flash（名称 → 规格 / 定价 / 交易所）、曦选创智（估值未披露 → 40 亿 + 路线图）、Anthropic IPO（数倍 → 约 6 倍 + 1.5 万亿承销商目标）。</div>
+</div>
+
+<div class="sec" id="cool">
+<h2>六、冷却期汇总（连续 3 次以上无实质进展，本期不展开）</h2>
+<details class="cooldown">
+<summary>展开冷却期方向（本期 5 项，无新增、无解除）</summary>
+<ul>
+<li><b>特斯拉 Optimus（冷却后第 1 期）</b>：11/12 期因 11/10、11/11、11/12 连续三期无一手新披露进入冷却；本期摩根大通报告提到「除特斯拉外多数美国厂商年产目标 1—3 万台」属<b>分析师预测</b>、12/1—2 峰会属<b>日历</b>，均不构成解除。待 12/1—2 硅谷人形机器人峰会 / 12/3 股东大会闸门，出现产线、量产、订单或定价条款一手数据可提前解除。</li>
+<li><b>智元 AI WAVE / GO-3（第 6 期）</b>：本期青岛场景联合体列「智元创新等 5 家企业展示解决方案」属应用落地、非该序列披露，按 11/07、11/09、11/10、11/11 期先例不解除。</li>
+<li><b>NVIDIA GEAR · Flora（第 13 期）</b>：本期思灵 Agile ONE SN 使用 Isaac GR00T 软件栈属既有产品线落地、Runway 属第三方公司，均非该专项披露。</li>
+<li><b>DeepMind Genie 4（第 14 期）</b>：本期 Apollo World 属百度、Praxis-1 属 Runway，Gemini 4 Hydrogen 属语言模型产品线，均非世界模型 Genie 序列。</li>
+<li><b>Google Suncatcher（第 9 期）</b>：本期 SpaceX 算力园区属第三方基建、Gemini 4 Hydrogen 属模型产品线，非该专项。</li>
+</ul>
+<p style="margin:8px 0 0;font-size:13px">Kimi K3.1 Pro 已于 11/06 期提前解除，不再列出。冷却期内出现实质新进展可提前解除，并须与「判定更正」成对登记（承接 11/09 期方法论②）。</p>
+</details>
+</div>
+
+<div class="sec" id="cal">
+<h2>七、日历｜未来 1—2 周已知 AI 相关事件</h2>
+<div class="cal">
+<div>11/13（今日）</div><div>美国 10 月 PPI 21:30；中国 10 月社融、新增信贷、M2；<b>摩根大通 Anthropic 说明会（Dario Amodei × Jamie Dimon 直播）</b>；思科 / 应用材料财报电话会余波。｜看点：路演第二周管理层口径与发行区间是否变化。</div>
+<div>11/15</div><div>外汇存款准备金率 4%→6%（央行 9 月公告）；字节 Seedance 2.5 flash API 上线火山方舟。｜看点：流动性背景变量，非 AI 专项。</div>
+<div>11/16</div><div>国家统计局 10 月经济数据 10:00、70 城房价 9:30；<b>华为云 CloudRobo-WM1.2 昇腾原生具身世界模型发布会 14:00—15:30</b>；Copilot 拟移除旧模型（单一工程简报，待回查）。｜看点：国产具身世界模型路线与 11 月底成本拐点前置项。</div>
+<div>11/17</div><div><b>英伟达 FY2027 Q3 财报</b>（太平洋时间 13:20 发布、14:00 电话会，官网 11/12 声明确认）。｜看点：临时 CEO 首次财报会、capex 与数据中心指引是否延续上调，直接对应本期「结构重定价 vs 需求证伪」判断。</div>
+<div>11/18</div><div><b>Anthropic IPO 定价锁定（美东）</b>。｜看点：最终发行价是否高于 70—78 区间、1.5 万亿目标是否落地、供应商 260 亿配售条款是否变更。</div>
+<div>11/19</div><div><b>Anthropic 纳斯达克挂牌（代码 ANT）</b>；闪迪拆股生效；Claude Data 默认开启；法国国民议会当周审议 Darcos「作品使用推定」单一条款（进程）。｜看点：一级定价锚向二级传导的首日样本。</div>
+<div>11/25</div><div>百度文心 5.5 Flash 权重开源（英文源口径「by 25 November」，<b>待回查一手</b>）。｜看点：开源条款与实际权重规模。</div>
+<div>11/30 → 12/01</div><div>Gemini 4 Carbon 推广价到期、12/1 起 $4/$20；Opus 4.8 fast mode 起报错；扣子企业版停新售；<b>Stripe MCP 停用无 Agent 标签密钥</b>。｜看点：<b>11 月底 AI Coding 成本与认证集中拐点</b>是否引发迁移与计费口径调整。</div>
+<div>12/02</div><div><b>欧盟 AI Act 内容标记硬合规日</b>（Regulation (EU) 2026/1744）：2026/8 前已上市生成式系统须满足 Article 50(2) 机器可读标记，同日生效两项新增禁止。｜看点：是否为首个触发 EU AI Office 执法动作的日期；非宽限期延长。</div>
+<div>12/01—12/02</div><div>硅谷人形机器人峰会（美国加州圣马特奥），主办方称计划现场演示 Optimus V3。｜看点：灵巧手精细操作、任务是否模型自主而非遥操作——Optimus 冷却期解除闸门。</div>
+<div>12/03</div><div>特斯拉年度股东大会（美东）。｜看点：Optimus 定价 / 租赁条款与量产时间表是否首次正式披露。</div>
+<div>12/09</div><div><b>SpaceX Starbase 财产税减免市委员会审议</b>；亚利桑那科奇斯县许可公开听证定于 12 月（具体日待确认）。｜看点：自建电源绕开电网排队的实体侧进展与社区反对结果。</div>
+<div>12/10</div><div>Google 智能眼镜美韩开售（单一英文 digest 口径，<b>待证实</b>）。｜看点：端侧 AI 硬件定价与首发区域。</div>
+<div>12/11</div><div>工信部 46 项推荐性国标计划公示期结束（含融合视觉传感器测试方法）。｜看点：具身感知器件国标立项是否进入起草。</div>
+<div>12 月内</div><div>NVIDIA GR00T 2 代码开放（白皮书「Code Available in December」）；12/18—19 AICon 全球人工智能开发与应用大会（北京）。｜看点：开源闸门是否按期兑现。</div>
+<div>2027/01/01</div><div>纽约 RAISE Act 注册截止、伊利诺伊 SB 315 生效（含独立安全合规审计）。｜看点：头部实验室安全框架公开文本。</div>
+<div>2027/04/01</div><div>首批 6 项人形机器人国标实施（2026/9/28 发布，推荐性）。｜看点：实施日与配套细则，勿与「日前发布」混淆。</div>
+</div>
+</div>
+
+<div class="foot">
+<p><b>数据来源：</b>公司官方博客与公告（英伟达官网 11/12 声明与 FY2027 Q3 财报日程、blog.google / Google DeepMind / antigravity.google、百度世界 2026 官方发布与千帆平台、SpaceX《Building the Future》、Agile Robots 公司声明、Runway 官网、OpenAI 相关公告转述）、GitHub 仓库与 Release（openai/codex-security、runwayml Praxis-1、HF / LeRobot）、arXiv 论文、监管与司法文件（旧金山高等法院诉状、EUR-Lex Regulation (EU) 2026/1744、EU AI Act tracker、SEC S-1/A、科奇斯县许可申请、工信部国标公示、北京市经信局行动方案、纽约州 RAISE Act 注册门户）、财报电话会与 IR、第一财经、财联社、金十、华尔街见闻、CNBC、上证报中国证券网、证券时报、21 世纪经济报道、科创板日报、中国基金报、中新经纬、中国新闻网、新华社、央广网、人民日报、科技日报、中国经济网、参考消息、腾讯新闻、新浪财经、网易、凤凰网科技 / IT之家、钛媒体、澎湃新闻、同花顺、东方财富、中国商报、观察者网、扬子晚报、中国机器人网、Reuters / WSJ / Bloomberg / AP / CGTN / BNN Bloomberg / MarketSpeaker / 24-7 Wall St. / Yahoo Finance / Benzinga / Unite.AI / The Robot Report / 9to5Google 等，详见正文逐条来源与时间标注；涉及 A 股公告以巨潮资讯口径核验、美股公告以公司 IR / SEC 文件核验（本期思科与应用材料财报数字为媒体摘要，<b>IR 原文待回查</b>）。</p>
+<p><b>数据说明：</b>①确定性三态——已确认（官方公告 / 公司博客 / 监管文件 / 论文 / 财报）、媒体报道（注明媒体与时间）、待证实（仅进灰底块，不得写入「值得关注的原因」）；信息性质分列公司自述 / 第三方评测 / 媒体转述 / 分析师观点，不混写。②Benchmark 均标注版本、评测方与发布日期，无版本信息写「版本未披露」；厂商自建基准与第三方评测（METR Time Horizon 1.1、RoboLab-120、Terminal-Bench、Agent Arena、CL-Bench）互斥，禁止互证或换算；官方自评榜单须同时列出失败项与成本项。③融资消息注明轮次、金额、估值与来源，估值未披露写「未披露」，可核实项不足两项标「部分信息待证实」。④同一事件至少两个独立来源或一个一手来源；仅单一媒体转述降级为待证实；双源差异 >1 个百分点标「两源分歧」，列全部口径、不择优。⑤去重与冷却期：与 memory.md 已推送清单比对，重复主题剔除，边际进展标「新增：……」，连续跟踪无新催化标「延续提示」并只写新增信息，同方向连续 3 次以上无实质进展进入冷却期、仅在灰色折叠块汇总，实质新进展可提前解除并登记判定更正。⑥事实与判断分开，「值得关注的原因」「为什么现在重要」「传导路径」均为观点并给出依据；无法核实者不进入判断段。⑦本简报不使用社区或筛选工具结论作为事实依据；预测市场概率与社区榜单标「社区观点，非事实」。</p>
+<p><b>免责声明：</b>本简报仅作信息整理与展示，不构成任何投资建议或证券咨询服务；投资有风险，决策需谨慎。</p>
+<p><b>memory.md 状态：</b>已读取，本期据最近 8 期台账完成去重、延续提示与冷却期判定；执行摘要将追加写回。窗口边界说明、旧闻重发第 10 类、四组边际进展与冷却期计数见正文对应分栏。</p>
+</div>
+
+</div>
+</body>
+</html>

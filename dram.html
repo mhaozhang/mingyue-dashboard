@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* 分享链接参数透传：仅当 URL 带 sharecode 时生效（独立域名下完全不执行）。
+   作用：站内相对链接、iframe、按需 fetch 自动补上 sharecode，避免翻页丢参数；
+   并对 js/css 加载失败自动补 sharecode 重试一次，防止网关偶发 403 导致白屏。 */
+(function () {
+  var m = /[?&]sharecode=([^&#]+)/.exec(location.search);
+  if (!m) return;
+  var kv = 'sharecode=' + m[1];
+  function abs(u) { return /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u || ''); }
+  window.__withSC = function (u) {
+    if (typeof u !== 'string' || !u || abs(u) || u.indexOf('sharecode=') > -1) return u;
+    return u + (u.indexOf('?') > -1 ? '&' : '?') + kv;
+  };
+  function fixLinks() {
+    var a = document.querySelectorAll('a[href]'), i, h;
+    for (i = 0; i < a.length; i++) {
+      h = a[i].getAttribute('href');
+      if (h && h.charAt(0) !== '#') a[i].setAttribute('href', window.__withSC(h));
+    }
+    var f = document.querySelectorAll('iframe[src]');
+    for (i = 0; i < f.length; i++) f[i].setAttribute('src', window.__withSC(f[i].getAttribute('src')));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixLinks); else fixLinks();
+  var tried = {};
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || !t.tagName) return;
+    var raw = t.tagName === 'SCRIPT' ? t.getAttribute('src')
+            : (t.tagName === 'LINK' && /stylesheet/i.test(t.rel || '') ? t.getAttribute('href') : null);
+    if (!raw || tried[raw]) return;
+    var n = window.__withSC(raw);
+    if (n === raw) return;
+    tried[raw] = 1;
+    if (t.tagName === 'SCRIPT') {
+      var s = document.createElement('script');
+      s.src = n;
+      document.head.appendChild(s);
+    } else {
+      t.setAttribute('href', n);
+    }
+  }, true);
+})();
+</script>
+<title>DRAM 持仓监控 · Roundhill Memory ETF</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23e8b64c%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23101620%27%3E%E6%98%8E%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Roundhill Memory ETF (DRAM) 每日持仓监控：全部股票持仓、前六大标的权重走势、净值与股价、调仓日志">
+<link rel="stylesheet" href="./styles.css?v=62fb215c">
+<link rel="stylesheet" href="./dram.css?v=9a459912">
+<script src="./vendor/echarts.min.js?v=334d8b37"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">D</div>
+      <div>
+        <h1>DRAM 持仓监控</h1>
+        <div class="sub">ROUNDHILL MEMORY ETF · 每日持仓追踪</div>
+      </div>
+    </div>
+    <div class="meta">
+      <a class="nav-link" href="./index.html">← 返回看板</a>
+      <a class="nav-link" href="./lyte.html">LYTE 持仓 →</a>
+      <a class="nav-link" href="./notes.html">每日纪要 →</a>
+    </div>
+  </header>
+
+  <div class="dbar" id="dbar"></div>
+
+  <section class="kpis k8" id="kpis"></section>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">净值与股价 · DRAM</div>
+      <div class="ph-right">
+        <div class="seg" id="navSeg">
+          <button data-k="px" class="on">股价</button>
+          <button data-k="nav">净值</button>
+          <button data-k="rel">相对强弱</button>
+          <button data-k="dd">回撤</button>
+          <button data-k="sh">份额</button>
+        </div>
+        <span class="pill" id="navPill">—</span>
+      </div>
+    </div>
+    <div id="navChart" class="chartbox tall"></div>
+    <div class="hint" id="navHint">「股价」为 DRAM 与 SOXX 双轴对比，左轴 DRAM、右轴 SOXX（两者量级差十倍，必须分轴）；「净值」为单位净值 NAV（＝净资产 ÷ 基金份额，官网 <code>RU_DailyNAV.csv</code> 口径），虚线是同交易日二级市场收盘价；「相对强弱」归一化到首日＝100；「回撤」为自区间高点的跌幅；「份额」反映申赎带来的规模变化。当前市价较 NAV <b id="pxPrem">—</b>。</div>
+  </section>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">前六大标的权重走势</div>
+      <div class="ph-right">
+        <div class="seg" id="wtScaleSeg">
+          <button data-k="linear" class="on">线性</button>
+          <button data-k="log">对数</button>
+        </div>
+        <span class="pill" id="wtPill">—</span>
+      </div>
+    </div>
+    <div id="wtChart" class="chartbox"></div>
+    <div class="hint" id="wtHint"></div>
+  </section>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">股票持仓 <span class="pill" id="holdPill">—</span></div>
+      <div class="seg" id="holdSeg">
+        <button data-k="all" class="on">全部持仓</button>
+        <button data-k="equity">股票</button>
+        <button data-k="cash">现金及国债</button>
+      </div>
+    </div>
+    <div class="tbl-wrap"><table id="holdTbl"></table></div>
+    <div class="hint" id="holdHint"></div>
+  </section>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">本期变动摘要</div>
+      <span class="pill" id="chgPill">—</span>
+    </div>
+    <div id="chgList" class="chglist"></div>
+  </section>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">历史变动日志</div>
+      <span class="pill" id="logPill">—</span>
+    </div>
+    <div id="logList" class="loglist"></div>
+  </section>
+
+  <footer>
+    <div><b>数据来源</b>：Roundhill Memory ETF (DRAM) 官方每日持仓文件 <code>RU_Holdings</code>（与官网 Top Holdings → View All 的 All Holdings 同一份），经公开镜像汇总；最新持仓日 <b id="fDate">—</b>，披露日 <b id="fFile">—</b>，抓取时间 <b id="fFetch">—</b>。</div>
+    <div><b>口径</b>：①「股票持仓」逐行照录官方 All Holdings，价格为本币（韩元/台币/日元/美元），市值统一为美元；「Cash &amp; Other」为负是买入国债与货币基金的应收应付轧差，它与 T-Bill、货币基金三者相加约等于 0。②「标的权重」把同一公司的直接持股与总收益互换合并计算，避免低估实际暴露（例如美光直接持股仅 3.3%，加两笔互换后约 28%）；现金、国债与货币基金不计入权重走势。③变动金额按「每股市值＝市值÷股数」折算；ETF 为买入持有型，日度股数变动多为整股取整误差，已按「金额＜300 万美元且相对基金份额偏离＜0.3pp」过滤。</div>
+    <div><b>提示</b>：本页为公开持仓数据整理与展示，<b>不构成投资建议</b>；ETF 持仓存在披露滞后，实际组合可能已变化。</div>
+  </footer>
+
+</div>
+
+<script src="./dram-data.js?v=4615d097"></script>
+<script src="./dram.js?v=fd5e73eb"></script>
+<script src="./analytics.js?v=e06329e1"></script>
+</body>
+</html>

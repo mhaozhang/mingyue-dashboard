@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前沿主题动态纪要｜2026-11-17 05:50（量子 + 核能/SMR + Crypto）</title>
+<style>
+:root {
+  --bg:#0d1117; --card:#161b22; --card2:#1c2230; --line:#30363d;
+  --txt:#e6edf3; --muted:#8b949e;
+  --up:#ff5c5c; --down:#26c281;
+  --pill-up:#ff5c5c; --pill-down:#26c281; --pill-neutral:#8b949e;
+  --pill-watch:#d2a106; --pill-policy:#58a6ff; --pill-data:#a371f7; --pill-tbc:#6e7681;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;font-size:14px}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:16px}
+header{margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;font-weight:600;margin-bottom:8px}
+.meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta .tag{background:var(--card2);padding:2px 8px;border-radius:4px;font-size:11px}
+.notice{background:rgba(210,161,6,0.15);border:1px solid var(--pill-watch);border-radius:6px;padding:10px 12px;margin:12px 0;font-size:12px;color:#d2a106}
+.notice strong{color:#ffdf5d}
+nav.sticky-nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;margin:0 -16px 16px;padding-left:16px;padding-right:16px;overflow-x:auto;white-space:nowrap}
+nav.sticky-nav a{display:inline-block;padding:6px 12px;margin-right:8px;background:var(--card);border:1px solid var(--line);border-radius:4px;font-size:12px;color:var(--txt)}
+nav.sticky-nav a:hover{background:var(--card2);border-color:#58a6ff}
+section{margin-bottom:28px}
+h2{font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+h2 .sec-tag{font-size:10px;padding:1px 6px;border-radius:3px;background:var(--card2);color:var(--muted)}
+h3{font-size:14px;font-weight:600;margin:16px 0 8px}
+.kpi-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.kpi-card{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi-card .name{font-size:11px;color:var(--muted);margin-bottom:4px}
+.kpi-card .price{font-size:18px;font-weight:600}
+.kpi-card .chg{font-size:12px;margin-top:4px}
+.kpi-card .chg.up{color:var(--up)}.kpi-card .chg.down{color:var(--down)}
+.kpi-card .label{font-size:10px;color:var(--muted);margin-top:4px}
+.tbl-wrap{overflow-x:auto;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:800px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);position:sticky;top:0;z-index:3;font-weight:600;color:var(--txt)}
+tbody td:first-child{position:sticky;left:0;background:var(--card);z-index:2}
+tr:hover td{background:rgba(88,166,255,0.05)}
+.pill{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600;white-space:nowrap}
+.pill-up{background:rgba(255,92,92,0.2);color:var(--up)}
+.pill-down{background:rgba(38,194,129,0.2);color:var(--down)}
+.pill-neutral{background:rgba(139,148,158,0.2);color:var(--muted)}
+.pill-watch{background:rgba(210,161,6,0.2);color:#d2a106}
+.pill-policy{background:rgba(88,166,255,0.2);color:#58a6ff}
+.pill-data{background:rgba(163,113,247,0.2);color:#a371f7}
+.pill-tbc{background:rgba(110,118,129,0.2);color:#6e7681}
+.pill-quantum{background:rgba(163,113,247,0.2);color:#a371f7}
+.pill-nuclear{background:rgba(38,194,129,0.2);color:#26c281}
+.pill-crypto{background:rgba(255,92,92,0.2);color:#ff5c5c}
+.pill-reg{background:rgba(88,166,255,0.2);color:#58a6ff}
+.pill-flow{background:rgba(210,161,6,0.2);color:#d2a106}
+.tbc{background:rgba(110,118,129,0.1);border-left:3px solid var(--pill-tbc);padding:10px 12px;margin:12px 0;border-radius:0 6px 6px 0;font-size:12px;color:var(--muted)}
+.tbc strong{color:var(--txt)}
+.footnote{font-size:11px;color:var(--muted);margin-top:8px}
+.badge-new{display:inline-block;background:var(--down);color:#0d1117;font-size:9px;padding:0 4px;border-radius:2px;margin-left:4px;vertical-align:middle}
+.badge-cont{display:inline-block;background:var(--muted);color:#0d1117;font-size:9px;padding:0 4px;border-radius:2px;margin-left:4px;vertical-align:middle}
+.summary-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.summary-item{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.summary-item .label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.summary-item .val{font-size:13px;font-weight:600}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+footer h3{font-size:12px;color:var(--txt);margin-bottom:8px}
+footer ul{margin-left:16px;margin-bottom:8px}
+footer li{margin:4px 0}
+.disclaimer{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:16px;font-size:11px;color:var(--muted)}
+@media (max-width:600px){
+  .kpi-card{min-width:100%}
+  nav.sticky-nav{padding-left:8px;padding-right:8px}
+  th,td{padding:6px 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>前沿主题动态纪要 · 2026-11-17（周一）</h1>
+<div class="meta">
+<span>北京 2026-11-17 05:50</span>
+<span class="tag">美股：收盘（上一交易日 11-16 周一）</span>
+<span class="tag">Crypto：7×24</span>
+<span class="tag">数据口径：公司IR/SEC / NRC ADAMS / DoC CHIPS / CoinGecko / DefiLlama / Farside / 财联社·金十</span>
+<span class="tag">美东冬令时（EST）：北京 05:50 = 美东 16:50，收盘后约 50 分钟</span>
+</div>
+<div class="notice">
+<strong>数据说明：</strong>美股标的为 11-16 收盘价与涨跌幅；盘后快照截至北京 05:50（美东 11-16 16:50）。Crypto 现货为北京 05:50 实时快照，<strong>非收盘价</strong>。量子/核能/ Crypto 三板块口径互不混用——NRC“预申请/建设许可受理/设计认证/PDC”严格区分；ETF 单日流量≠累计；Crypto 实时价≠收盘；量子比特数≠营收。涨红跌绿（A股习惯），非投资建议。
+</div>
+</header>
+
+<nav class="sticky-nav" role="navigation" aria-label="锚点导航">
+<a href="#speed">60秒速览</a>
+<a href="#quantum">一 量子计算</a>
+<a href="#nuclear">二 核能/SMR</a>
+<a href="#crypto">三 Crypto</a>
+<a href="#cross">四 跨板块资金与情绪</a>
+<a href="#ashare">五 A股映射</a>
+<a href="#risk">六 风险与日程</a>
+</nav>
+
+<section id="speed">
+<h2>60 秒速览 <span class="sec-tag">核心结论</span></h2>
+<div class="summary-row">
+<div class="summary-item"><div class="label">量子最强信号</div><div class="val"><span class="pill pill-data">数据</span> IonQ Q3 营收 1.738 亿美元（+336%），全年指引 5.05—5.15 亿；D-Wave 订单 +611% 至 3,740 万；Rigetti 营收不及预期、全年指引 2 千万靠单一 C-DAC 订单</div></div>
+<div class="summary-item"><div class="label">核能最强信号</div><div class="val"><span class="pill pill-policy">政策</span> Oklo Groves-1 通过 DOE 最终运营节点（11-11），NRC 数据复用新规 11-25 生效；NNE KRONOS 建设许可审查中、目标 2027-09 完成安全评价；SMR 仅靠设计批准支撑估值</div></div>
+<div class="summary-item"><div class="label">Crypto 最强信号</div><div class="val"><span class="pill pill-flow">资金流</span> BTC ETF 连续 8 个交易日净流出（11-2 至 11-11 合计 −18.78 亿），IBIT 单独贡献 −17.7 亿；ETH ETF 11 月亦持续流出；F&G 跌至 10（极度恐惧）</div></div>
+<div class="summary-item"><div class="label">今日最大变量</div><div class="val"><span class="pill pill-watch">关注</span> 美股三板块同向大跌（量子 −5%〜−10%、核能 −3%〜−8%、Crypto 概念股 −5%〜−10%），共同分母为宏观利率（10Y ~5.3%）+ 极度恐惧情绪 + 民主党赢中期选举后的监管不确定性</div></div>
+</div>
+<div class="meta" style="margin-top:8px">
+<strong>量子最强信号：</strong> IonQ 营收指引上调至 5 亿+、D-Wave 订单激增但营收基数极低、Rigetti 全年指引悬于单一 C-DAC 订单<br>
+<strong>核能最强信号：</strong> Oklo Groves-1 进入 DOE 无限制运营阶段、NRC 新规 11-25 生效允许引用 DOE 数据<br>
+<strong>Crypto 最强信号：</strong> BTC ETF 连续 8 日净流出 18.78 亿、IBIT 占比 94%、F&G 10 极度恐惧<br>
+<strong>今日最大变量：</strong> 11-16 美股收盘三板块共振下跌、10Y ~5.3%、中期选举后监管权力交接（Warren 预任银行委主席）、11-25 NRC 新规生效
+</div>
+</section>
+
+<section id="quantum">
+<h2>一、量子计算 <span class="sec-tag"><span class="pill pill-quantum">量子</span></span></h2>
+
+<h3>KPI 卡片（11-16 收盘 / 盘后快照截至北京 05:50）</h3>
+<div class="kpi-row">
+<div class="kpi-card"><div class="name">IONQ (IonQ·离子阱)</div><div class="price">$26.45</div><div class="chg down">−8.41%</div><div class="label">盘后 $26.72（+1.02%）｜52周 24.92—73.65</div></div>
+<div class="kpi-card"><div class="name">QBTS (D-Wave·退火)</div><div class="price">$8.67</div><div class="chg down">−9.31%</div><div class="label">盘后 $8.70（+0.35%）｜52周 8.48—32.39</div></div>
+<div class="kpi-card"><div class="name">RGTI (Rigetti·超导)</div><div class="price">$9.06</div><div class="chg down">−5.82%</div><div class="label">盘后 $9.10（+0.43%）｜52周 9.00—30.21</div></div>
+<div class="kpi-card"><div class="name">QUBT (QCi·光子/退火)</div><div class="price">$5.25</div><div class="chg down">−5.58%</div><div class="label">盘后 $5.29（+0.68%）｜52周 5.18—14.45</div></div>
+<div class="kpi-card"><div class="name">QNT (Quantinuum·离子阱)</div><div class="price">$31.75</div><div class="chg down">−10.31%</div><div class="label">盘后 $32.25（+1.57%）｜52周 28.31—86.79</div></div>
+</div>
+
+<h3>核心标的表</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>代码</th><th>公司</th><th>收盘涨跌幅</th><th>盘后</th><th>技术路线</th><th>核心逻辑</th><th>近期关键进展</th><th>标记</th><th>来源时点</th></tr></thead>
+<tbody>
+<tr><td>IONQ</td><td>IonQ</td><td class="chg down">−8.41%</td><td class="chg up">+1.02%</td><td>离子阱</td><td>政府订单+商业化兑现；SkyWater 并表贡献营收</td><td>Q3 营收 1.738 亿（+336%），前三季 3.185 亿；全年指引 5.05—5.15 亿；RPO 11.68 亿；AFRL 750 万二期追加（含在 2,110 万总额内）；日内瓦—首尔洲际 QKD 部署；CHIPS 最高 1 亿最终协议；Q3 11-05 已发</td><td><span class="badge-new">新增</span> Q3 营收/指引；<span class="badge-cont">延续</span> AFRL/CHIPS</td><td>公司 IR 11-05 / 新浪 11-16</td></tr>
+<tr><td>QBTS</td><td>D-Wave</td><td class="chg down">−9.31%</td><td class="chg up">+0.35%</td><td>量子退火</td><td>商业化订单验证；双路线（退火+门模型）</td><td>Q3 营收 450 万（+21%），前九月订单 3,740 万（+611%），RPO 3,830 万（+1221%）；与 DoC 签 CHIPS 最高 1 亿最终协议；LG CNS 签约；集体诉讼立案 26-cv-12155（首席原告截止 12-15）；Q3 11-10 盘前</td><td><span class="badge-new">新增</span> Q3 订单/最终协议/诉讼；<span class="badge-cont">延续</span> CHIPS</td><td>公司 IR 11-10 / 新浪 11-16</td></tr>
+<tr><td>RGTI</td><td>Rigetti</td><td class="chg down">−5.82%</td><td class="chg up">+0.43%</td><td>超导</td><td>政府资助+纠错路线；C-DAC 订单为全年指引关键</td><td>Q3 营收 140 万（不及预期 350 万），前九月 1,090 万（+110%）；全年指引 ~2,000 万（条件：C-DAC 108 比特 840 万订单 Q4 验收）；Cepheus-1-108Q 中位双比特门保真度 99.5%；现金 4.97 亿；CHIPS 最高 1 亿；Q3 11-10 盘后</td><td><span class="badge-new">新增</span> Q3 营收不及预期/指引悬于 C-DAC；<span class="badge-cont">延续</span> CHIPS/印度订单</td><td>公司 IR 11-10 / 新浪 11-16</td></tr>
+<tr><td>QUBT</td><td>Quantum Computing Inc.</td><td class="chg down">−5.58%</td><td class="chg up">+0.68%</td><td>光子/退火</td><td>营收基数极低、高增速低质量</td><td>无重大新增；前期营收从 6.5 万增至 560 万但基数极低；需关注营收质量与可持续性</td><td><span class="badge-cont">延续</span> 无新增催化</td><td>新浪 11-16</td></tr>
+<tr><td>QNT</td><td>Quantinuum</td><td class="chg down">−10.31%</td><td class="chg up">+1.57%</td><td>离子阱</td><td>IPO 募资 17 亿+Oracle 云集成+高保真度</td><td>Q3 营收 910 万（+233%）；Helios 逻辑保真度 99.9995%（注意与双比特门保真度 99.921% 口径不同）；BlackRock 13G 被动持股 152 万；Q3 11-05 已发</td><td><span class="badge-cont">延续</span> 保真度/BlackRock</td><td>公司 IR 11-05 / 新浪 11-16</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footnote">表格数据说明：收盘价为 11-16（周一）常规交易；盘后快照为新浪返回的盘后价与涨跌幅（时间戳 Nov 16 04:50PM EST），距收盘约 50 分钟。涨跌幅保留两位小数。标记：新增=本期出现边际变化；延续=无新催化仅重申；待证实=灰底块处理。</div>
+
+<h3>逐股“一句话状态”</h3>
+<ul style="margin-left:16px;margin-bottom:12px;font-size:13px;line-height:1.8">
+<li><strong>IONQ（离子阱）</strong>：Q3 营收 1.738 亿（+336%），全年指引上调至 5.05—5.15 亿（含 SkyWater 并表）；RPO 11.68 亿；AFRL 750 万二期追加属 2,110 万总额内；CHIPS 最高 1 亿最终协议；股价近期大幅回撤（−8.41%），市场在消化 SkyWater 摊薄与高估值。</li>
+<li><strong>QBTS（D-Wave，退火）</strong>：Q3 营收 450 万（+21%），订单 +611% 至 3,740 万，RPO +1221% 至 3,830 万——订单兑现信号最强；但营收基数极低、毛利率下滑至 52.9%；与 DoC 签 CHIPS 最终协议；集体诉讼立案（首席原告截止 12-15）为新增风险；年内跌幅约 59%。</li>
+<li><strong>RGTI（Rigetti，超导）</strong>：Q3 营收 140 万大幅不及预期（350 万），全年指引 ~2,000 万完全悬于印度 C-DAC 108 比特 840 万订单 Q4 验收；Cepheus-1-108Q 双比特门保真度 99.5%；现金 4.97 亿；CHIPS 最高 1 亿；年内跌幅约 47%。</li>
+<li><strong>QUBT（光子/退火）</strong>：无新增催化；营收基数极低（前期从 6.5 万增至 560 万），增速高但质量存疑；纯叙事标的。</li>
+<li><strong>QNT（Quantinuum，离子阱）</strong>：Q3 营收 910 万（+233%）；Helios 逻辑保真度 99.9995%（≠双比特门保真度 99.921%）；IPO 募资 17 亿+Oracle 云集成；BlackRock 被动持股；年内跌幅约 40%。</li>
+</ul>
+
+<h3>政策与行业驱动表</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>政策/事件</th><th>内容</th><th>涉及标的</th><th>来源与时点</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>CHIPS 法案量子资助</td><td>三家（IonQ/Rigetti/D-Wave）各最高 1 亿已签最终协议；资金按里程碑分期拨付，以政府少数无投票权股权为对价；GF 最高 3.75 亿、NY 3.6 亿叠加</td><td>IONQ/QBTS/RGTI</td><td>DoC 公告 2026-09/10；公司 IR 11-05/11-10</td><td class="pill pill-policy">推进中</td></tr>
+<tr><td>DARPA QBI C 阶段</td><td>IonQ/Atom Computing/Diraq/IBM 入选 C 阶段（上限 3 亿），目标 2033 年实用规模；Nord Quantique 获 Stage B 1,000 万</td><td>IONQ/QNT(间接)</td><td>DARPA 公告 10-19/10-29</td><td class="pill pill-policy">推进中</td></tr>
+<tr><td>NQI 再授权法案</td><td>量子产业联盟 QIC 致函国会推动（10-30）；参议院全票通过延至 2034</td><td>全板块</td><td>QIC 信函 10-30</td><td class="pill pill-policy">推进中</td></tr>
+<tr><td>IBM/Google/路线图</td><td>IBM Nighthawk r3 520 比特、System Two 芝加哥上线；PsiQuantum OCS 插损 1.2dB 切入 AI 互联；NVision 分子量子比特 Nature 论文</td><td>IBM/私营</td><td>IBM 会议 10-26/11-11；PsiQuantum 10-28</td><td class="pill pill-data">推进中</td></tr>
+<tr><td>BIS 出口管制</td><td>量子计算机/软件、<4.5K 低温 CMOS、稀释制冷纳入对华管制（10-23）；国产替代催化</td><td>供应链</td><td>BIS 公告 10-23</td><td class="pill pill-policy">已生效</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>板块判断 <span class="pill pill-data">观点</span></h3>
+<p>量子板块正在从“比特数叙事”转向“订单与政府资助兑现”，2026 年 Q3 财报季是分水岭：</p>
+<ul style="margin-left:16px;margin-bottom:12px;font-size:13px;line-height:1.8">
+<li><strong>有政府合同与营收指引的标的（IONQ、RGTI、QNT）与纯叙事标的（QUBT 基数极低）分化加大</strong>；IONQ 依靠 SkyWater 并表实现营收规模跃迁，但摊薄风险并存；RGTI 全年指引完全悬于单一 C-DAC 订单验收，二元结局明显；QBTS 订单激增（+611%）验证商业需求，但营收基数仅 450 万、毛利率下滑、集体诉讼新增风险；QNT 保真度领先但营收规模仍小（910 万）。</li>
+<li><strong>政策端持续加码（CHIPS 最终协议、DARPA QBI C 阶段、NQI 再授权、BIS 管制），但股价端连续两日不买账（11-15/11-16 普跌 5%—10%）</strong>，说明市场在为“兑现时间表”定价而非“政策承诺”。</li>
+<li><strong>估值裂口依然巨大</strong>：2025 全球量子实际收入仅约 19 亿美元（QED-C）vs 2035 预测 600—8,117 亿（相差 13—427 倍）；2025 年公开投资 126 亿美元（≈2024 年 6.3 倍，90% 流向量子计算），资金与收入的错位未解。</li>
+</ul>
+</section>
+
+<section id="nuclear">
+<h2>二、核能 / SMR <span class="sec-tag"><span class="pill pill-nuclear">核能</span></span></h2>
+
+<h3>KPI 卡片（11-16 收盘 / 盘后快照截至北京 05:50）</h3>
+<div class="kpi-row">
+<div class="kpi-card"><div class="name">OKLO (Aurora 快堆)</div><div class="price">$23.03</div><div class="chg down">−3.72%</td><div class="label">盘后 $23.04（+0.04%）｜52周 18.54—115.72</div></div>
+<div class="kpi-card"><div class="name">NNE (NANO Nuclear·KRONOS MMR)</div><div class="price">$10.74</div><div class="chg down">−3.33%</td><div class="label">盘后 $10.71（−0.28%）｜52周 9.29—39.87</div></div>
+<div class="kpi-card"><div class="name">SMR (NuScale·唯一 NRC 设计批准)</div><div class="price">$4.27</div><div class="chg down">−8.37%</td><div class="label">盘后 $4.28（+0.23%）｜52周 4.26—23.35</div></div>
+</div>
+
+<h3>核心标的表</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>代码</th><th>公司</th><th>收盘涨跌幅</th><th>盘后</th><th>技术路线</th><th>监管节点</th><th>并网目标</th><th>标记</th><th>来源时点</th></tr></thead>
+<tbody>
+<tr><td>OKLO</td><td>Oklo</td><td class="chg down">−3.72%</td><td class="chg up">+0.04%</td><td>快堆 Aurora（15 MWe/模块）</td><td>Groves-1：DOE 最终运营节点通过（11-11），进入无限制研究/训练阶段；Aurora-INL：PDSA 已批、待 DSA+就绪审查+启动授权；Ohio 1.2GW：仅 NRC 预申请准备</td><td>Aurora-ID 2028-2029 首机</td><td><span class="badge-new">新增</span> Groves-1 DOE 节点；<span class="badge-cont">延续</span> PDC/Ohio 预申请</td><td>公司 PR 11-11 / NRC 官网 / 新浪 11-16</td></tr>
+<tr><td>NNE</td><td>NANO Nuclear</td><td class="chg down">−3.33%</td><td class="chg down">−0.28%</td><td>微堆 KRONOS MMR（15 MWe）+ TRISO 燃料</td><td>KRONOS 建设许可申请已获 NRC 正式受理（2026 中），目标 2027-09 完成最终安全评价；拟收购新墨西哥 NRC 许可燃料加工资产待交割</td><td>原型机 2027 H2 开工，商用 2030+</td><td><span class="badge-cont">延续</span> 建设许可审查/收购待交割</td><td>NRC ADAMS / 公司 IR / 新浪 11-16</td></tr>
+<tr><td>SMR</td><td>NuScale</td><td class="chg down">−8.37%</td><td class="chg up">+0.23%</td><td>轻水 SMR（50/77 MWe）</td><td>唯一获 NRC 标准设计批准（2020 SDA + 2023 DC + 2025 SDA 更新）；TVA Clinch River 300MW BWRX-300 建设批准（9-29，仍需运行许可）</td><td>ENTRA1×TVA 6GW 非约束；RoPower 罗马尼亚 FEED Phase 2</td><td><span class="badge-cont">延续</span> 设计批准/TVA 非约束</td><td>NRC ADAMS / 公司 IR / 新浪 11-16</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footnote">监管口径严格区分：PDC（主要设计标准批准）≠ 设计认证 ≠ 建设许可受理 ≠ 运行许可。TVA Clinch River 为 GEH BWRX-300（非 SMR 公司），仅建设批准，仍需单独申请运行许可。Oklo Aurora 走 DOE 授权路径，Groves-1 为测试堆，非商业发电许可。</div>
+
+<h3>逐股“一句话状态”</h3>
+<ul style="margin-left:16px;margin-bottom:12px;font-size:13px;line-height:1.8">
+<li><strong>OKLO（Aurora 快堆）</strong>：Groves-1 于 11-11 通过 DOE 最终运营节点，进入无限制研究/测试/训练阶段（首次临界 8-5，<1 年达成）；NRC 数据复用新规 11-25 生效，允许引用 DOE 演示数据支持商业许可申请；Q3 营收 186 万 vs 运营亏损 7,100 万，现金 31.3 亿；Aurora-ID 目标 2028-2029 首机；LCOE 80—130 $/MWh（光伏约 45）；YTD −61.6%，市场在消化“许可快、并网远、估值高”的矛盾。</li>
+<li><strong>NNE（KRONOS MMR 微堆）</strong>：建设许可申请已获 NRC 正式受理，技术审计中，目标 2027-09 完成最终安全评价；与 Hyundai Engineering 签 MOU（非独家、不含建设资金）；激光伙伴 LIS Technologies 递交 S-1 募 1,700 万，披露双方至今未签确定性商业协议；子公司 STS 参与巴西 Cs-137 移除任务；股价创 52 周新低（10.39），年内 −47%。</li>
+<li><strong>SMR（NuScale）</strong>：板块“监管锚”，唯一 NRC 设计批准（50/77 MWe）；但 Q1 营收跌至 60 万、运营现金烧 3.15 亿；ENTRA1×TVA 6GW 仍非约束；RoPower 罗马尼亚仍在 FEED；EV/Sales ~91x；年内 −58%；分析师连续下调（B.Riley 15→10、Truist 10→8、Barclays 低配/5）。</li>
+</ul>
+
+<h3>监管与政策驱动表</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>节点</th><th>内容</th><th>涉及标的</th><th>来源与时点</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>NRC 数据复用新规</td><td>允许开发商引用 DOE 示范项目数据支持商业核电厂申请；<b>11-25 生效</b>；Oklo Groves-1 数据可用于 Aurora 许可</td><td>OKLO/NNE/SMR</td><td>联邦公报 10-26 / NucNet</td><td class="pill pill-policy">11-25 生效</td></tr>
+<tr><td>美陆军 Janus 计划</td><td>遴选 5 家（Antares/BWXT/GA-EMS/Radiant/西屋政府），FY27-31 最多 22 亿，目标 2028-09-30 前至少一座投运；陆军授权 ≠ NRC 许可</td><td>BWXT/私营</td><td>DoE 公告 8 月 / NucNet 10-26</td><td class="pill pill-policy">推进中</td></tr>
+<tr><td>HALEU 供应链</td><td>中俄外商业产能有限；美投 27 亿建本土浓缩，Urenco 欧洲首座 2031 年前；Oklo/NNE 需 HALEU，SMR 用 LEU 相对有利</td><td>OKLO/NNE</td><td>DoE / 行业报告</td><td class="pill pill-data">瓶颈期</td></tr>
+<tr><td>CHIPS 进入聚变供应链</td><td>DoC 10-22 四份意向书合计最高 3.89 亿：Helion 1.75 亿、CFS 8,500 万、Vertical Semi 7,300 万、Sibelco 5,600 万；含政府少数股权；最终协议待完成</td><td>Helion/CFS</td><td>DoC 10-22</td><td class="pill pill-policy">意向书阶段</td></tr>
+<tr><td>国内核电审批</td><td>10-28 国家核准 8 台机组（6 台华龙一号，金七门二期/太平岭三期为 2.0 版示范）；华龙一号 12 台在运+35 台核准在建</td><td>A股核电</td><td>国家核安全局 10-24 / 国新办</td><td class="pill pill-policy">已生效</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>板块判断 <span class="pill pill-data">观点</span></h3>
+<p>核能板块的核心矛盾是“许可进展很快、并网很远、估值被利率重定价”：</p>
+<ul style="margin-left:16px;margin-bottom:12px;font-size:13px;line-height:1.8">
+<li><strong>许可节点密集兑现（Oklo Groves-1 DOE 最终节点、NRC 数据复用新规 11-25 生效、NNE 建设许可审查中、TVA Clinch River 建设批准），但均未触及“商业发电收入”</strong>；Oklo Aurora 首机 2028-2029，NNE 原型机 2027 H2 开工，SMR 无约束性订单；两年以上无电力销售收入、融资摊薄持续。</li>
+<li><strong>“ETF 涨、个股跌”背离反复</strong>：URA/NLR 近期随大盘波动，但 OKLO/NNE/SMR 个股持续创新低（OKLO YTD −61.6%、NNE −47%、SMR −58%），说明资金在用 ETF 做核能 Beta 对冲，而非押注个股基本面。</li>
+<li><strong>燃料端（铀/浓缩/燃料制造）基本面相对可比</strong>：铀长协 ~96.5 $/lb、现货 ~89.6 $/lb；HALEU 瓶颈利好浓缩服务商；SMR 用 LEU 供应链成熟为差异化优势。</li>
+<li><strong>估值分母端压力主导</strong>：10Y 美债 ~5.3%、隐含加息概率 ~50%，远期现金流标的承压；行政令 14300 支持长期叙事但短期无现金流改变。</li>
+</ul>
+</section>
+
+<section id="crypto">
+<h2>三、Crypto（行业数据以海外源为主） <span class="sec-tag"><span class="pill pill-crypto">Crypto</span></span></h2>
+
+<h3>市场总览 KPI（北京 05:50 实时快照，<strong>非收盘价</strong>）</h3>
+<div class="kpi-row">
+<div class="kpi-card"><div class="name">BTC 现货</div><div class="price">$65,385</div><div class="chg up">+0.35% / 24h</div><div class="label">高 $65,684 / 低 $63,909｜Gate.io</div></div>
+<div class="kpi-card"><div class="name">ETH 现货</div><div class="price">$1,830</div><div class="chg up">+0.35% / 24h</div><div class="label">高 $1,867 / 低 $1,787｜Gate.io</div></div>
+<div class="kpi-card"><div class="name">SOL</div><div class="price">$72.02</div><div class="chg down">−0.09% / 24h</div><div class="label">高 $72.93 / 低 $69.94｜Gate.io</div></div>
+<div class="kpi-card"><div class="name">XRP</div><div class="price">$0.9609</div><div class="chg down">−0.61% / 24h</div><div class="label">高 $0.978 / 低 $0.9426｜Gate.io</div></div>
+<div class="kpi-card"><div class="name">BNB</div><div class="price">$594.7</div><div class="chg up">+0.08% / 24h</div><div class="label">高 $598.5 / 低 $583.8｜Gate.io</div></div>
+<div class="kpi-card"><div class="name">DOGE</div><div class="price">$0.05955</div><div class="chg up">+0.81% / 24h</div><div class="label">高 $0.06012 / 低 $0.058｜Gate.io</div></div>
+<div class="kpi-card"><div class="name">恐惧与贪婪</div><div class="price">10</div><div class="chg down">极度恐惧</div><div class="label">前值 13/10/10｜Alternative.me（WebFetch）</div></div>
+<div class="kpi-card"><div class="name">稳定币总市值</div><div class="price">$286.9B</div><div class="chg down">日 −$0.73B / 周 −$4.96B</div><div class="label">USDT $175.3B / USDC $69.3B / USDS $5.2B｜DefiLlama 353 资产</div></div>
+</div>
+<div class="footnote">行情来源：Gate.io（直连成功），时间戳 server_time 2026-11-16 21:51 UTC ≈ 北京 05:51。总市值与 BTC 市占率因 CoinGecko/CoinMarketCap API 持续不可达，暂未取到。稳定币数据为 DefiLlama 直连，按 peggedUSD 求和，含 353 个美元锚定资产，日/周变化为 circulating 与 circulatingPrevDay/PrevWeek 差值。</div>
+
+<h3>资金流表（单位：百万美元）</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>指标</th><th>最新单日</th><th>近期累计（11 月至今）</th><th>10 月全月</th><th>累计净流入（自成立）</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>BTC 现货 ETF</td><td>11-11：−$299.9M（待 11-12/13/14/16/17 发布）</td><td>11-2 至 11-11 合计 <b>−$1,877.7M</b>（8 个交易日连续流出）</td><td>约 −$5.16B（由正转负）</td><td>+$54.7B</td><td>IBIT 单独贡献 −$1,770.6M（占 94%）；MSBT +$54.4M 为唯一持续流入</td></tr>
+<tr><td>ETH 现货 ETF</td><td>11-11：−$?（数据待更新）</td><td>11 月持续流出中</td><td>−$16.07B（成立以来最大单月流出）</td><td>+$11.6B</td><td>ETHA/FETH/ETHE 为主力流出方；FETH 偶有流入</td></tr>
+<tr><td>稳定币总市值</td><td>日 −$0.73B</td><td>周 −$4.96B</td><td>月度趋势下行</td><td>$286.9B</td><td>USDC −$0.02B/日、USDT −$0.04B/日；<b>无新增场外美元入场</b></td></tr>
+<tr><td>交易所 BTC 净流量</td><td>暂未取到</td><td>Santiment 10-27 净流出 ~14,942 BTC（五周最大）</td><td>-</td><td>-</td><td>Glassnode/CryptoQuant 需 key、近期不可达</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footnote">BTC ETF 单日流量以 Farside 表格日期列为唯一准绳（媒体常误标日期）。11-12 起数据截至北京 05:50 暂未发布，Farside 页面显示占位“—”。ETH ETF 表需自行对各基金列求和（末列非总计）。累计净流入自 2024-01 起算。稳定币“日变化”为 circulating 与 circulatingPrevDay 差值。</div>
+
+<h3>核心标的表（11-16 收盘 / 盘后快照截至北京 05:50）</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>代码</th><th>公司</th><th>收盘涨跌幅</th><th>盘后</th><th>业务属性</th><th>核心逻辑</th><th>近期关键进展</th><th>标记</th><th>来源时点</th></tr></thead>
+<tbody>
+<tr><td>COIN</td><td>Coinbase</td><td class="chg down">−6.11%</td><td class="chg down">−2.82%（盘后 17:50）</td><td>交易所</td><td>订阅服务占比提升、稳定币储备收益、ETF 托管</td><td>Q3 净利 7.19 亿（含浮盈 7.15 亿，调整后净利仅 7,800 万）；营收 12.2 亿（−35%）；订阅服务 5.7 亿（占 49%，稳定币 3.07 亿）；交易量市占 10.7%（连四季升）；平台资产占总市值 12.5%；平均持有 USDC 220 亿创新高；管理层 10b5-1 合计 1,360 万股（~22 亿，约去年 2 倍）；回购授权剩 19.6 亿</td><td><span class="badge-new">新增</span> Q3 全量/10b5-1</td><td>公司 IR 10-29 盘后 / 新浪 11-16</td></tr>
+<tr><td>CRCL</td><td>Circle</td><td class="chg down">−7.32%</td><td class="chg down">−4.04%</td><td>稳定币发行</td><td>USDC 流通量与储备收益；稳定币立法竞争</td><td>USDC 流通 692.7 亿（DefiLlama，日 −0.02B）；EURC 突破 4.5 亿欧元；Moody's 给 RLUSD A2/P-1；Q3 11-04 盘前（尚未发布）；Ark 加仓 520 万、减持自家 BTC ETF 1,590 万</td><td><span class="badge-cont">延续</span> USDC 流通下行/立法</td><td>DefiLlama / 公司 PR / 新浪 11-16</td></tr>
+<tr><td>HOOD</td><td>Robinhood</td><td class="chg down">−7.45%</td><td class="chg down">−4.02%</td><td>券商+加密</td><td>加密交易量弹性；预测市场年化破 5 亿</td><td>Q3 营收 14.2 亿（+12%）；加密收入仅 1.2 亿（−55%）；事件合约 1.73 亿（+6 倍）；净入金 157 亿（年化 17%）；Gold 订阅 520 万；预测市场年化破 5 亿、ARK 估算 2028 年超加密业务</td><td><span class="badge-cont">延续</span> Q3 财报后连跌</td><td>公司 IR 10-27 盘后 / 新浪 11-16</td></tr>
+<tr><td>MSTR</td><td>Strategy</td><td class="chg down">−7.70%</td><td class="chg down">−3.14%</td><td>BTC 财库</td><td>BTC 持仓、mNAV 溢价/折价、融资能力</td><td>持仓 848,517 BTC（成本 640.2 亿、均价 75,446）；Q3 买入 42,706 BTC @115,959；ATM 融资 Q3 54.1 亿、YTD 212.3 亿（全美第 4）；回购 STRC 20.4 亿；USD Reserve 48.3 亿 + Cash 2.4 亿 = 约 3.4 年覆盖；CFO 11-05 离任；每日股息修订案 99.3% 通过；<b>简单口径 mNAV ≈0.84x（折价扩大）</b></td><td><span class="badge-new">新增</span> mNAV 0.84x/CFO 离任</td><td>公司 IR 10-29 盘后 / 新浪 11-16</td></tr>
+<tr><td>BMNR</td><td>BitMine</td><td class="chg down">−7.51%</td><td class="chg up">+0.12%</td><td>ETH/BTC 财库</td><td>持仓规模与 mNAV 溢价/折价</td><td>上期持仓 6,041,481 ETH（4.945% 供应），质押 84%，年化质押收益 ~3.09 亿；总资产 ~151 亿；mNAV ≈0.95x；本期持仓未更新</td><td><span class="badge-cont">延续</span> 持仓暂未取到</td><td>公司 PR / 新浪 11-16</td></tr>
+<tr><td>SBET</td><td>SharpLink</td><td class="chg down">−5.53%</td><td class="chg up">+1.13%</td><td>ETH 财库</td><td>小市值、流动性风险</td><td>上期持仓 888,938 ETH（0.728%），mNAV ≈0.78x；本期持仓未更新</td><td><span class="badge-cont">延续</span> 持仓暂未取到</td><td>公司 PR / 新浪 11-16</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footnote">mNAV 简易口径 = 普通股市值 ÷ (BTC/ETH 持仓量 × 现价)。三家财库型 mNAV 全部 <1（MSTR 0.84x、BMNR 0.95x、SBET 0.78x），币跌得比股快导致折价小幅修复但仍显著。BMNR/SBET 最新持仓未取到，不复推，沿用上期数值并标注。COIN 盘后跌幅各源时点差异：新浪 17:51 → −2.82%、Yahoo 16:46 称“盘后基本持平”，已标注时点差异。</div>
+
+<h3>逐股“一句话状态”</h3>
+<ul style="margin-left:16px;margin-bottom:12px;font-size:13px;line-height:1.8">
+<li><strong>COIN（交易所）</strong>：Q3 盈利靠浮盈（7.15 亿），调整后净利仅 7,800 万；订阅服务占比 49%（稳定币 3.07 亿）为结构性亮点；交易量市占连四季升至 10.7%；管理层 10b5-1 抛售 1,360 万股（~22 亿）为年内最大卖压信号；回购授权剩 19.6 亿。</li>
+<li><strong>CRCL（Circle）</strong>：USDC 流通 692.7 亿持续微降（日 −0.02B），储备收益率降至 3.5% 区间；稳定币立法（GENIUS 11-25 生效）与银行系竞争（USD1、RedCoin、RLUSD、JPYSC）并行；Moody's 给 RLUSD A2/P-1 为行业首例；Q3 11-04 盘前待发。</li>
+<li><strong>HOOD（Robinhood）</strong>：加密收入占比已降至个位数（1.2 亿/14.2 亿），事件合约与预测市场成新增长极；净入金年化 17% 创纪录；但财报后连续三日下跌（盘后 −4%），市场担忧加密交易量回落与监管不确定性。</li>
+<li><strong>MSTR（Strategy）</strong>：BTC 持仓 848,517 枚未变（11-16 无新增 8-K）；Q3 买入均价 115,959 远高于当前价，BTC Yield −3.7%、BTC Gain −24,947 枚；ATM 融资 YTD 212 亿为全美第 4；<b>简单 mNAV 0.84x 创新低（上期 0.89x）</b>，折价扩大削弱融资能力；CFO 离任、每日股息生效为新增变量。</li>
+<li><strong>BMNR/SBET（财库型）</strong>：均为小市值、流动性风险高；mNAV 均 <1（0.95x/0.78x），ETH 价格下跌放大折价；最新持仓数据未更新，不复推。</li>
+</ul>
+
+<h3>监管与政策表</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>事件</th><th>内容</th><th>涉及标的/板块</th><th>来源与时点</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>美国中期选举结果</td><td>民主党赢得参众两院（参院 55:44、众院 255:168）；Warren 预任参院银行委主席、Waters 预任众院金融委主席；CLARITY Act 前景转暗，民主党版市场结构法案 2027 年推出</td><td>全板块</td><td>WSJ 11-06 / Bitcoin.com / WEEX 11-13</td><td class="pill pill-policy">权力交接中</td></tr>
+<tr><td>GENIUS Act 稳定币法</td><td>已成法律，**2027-01-18 生效**；OCC 规则制定中，目标 11 月出主体规则；Circle 致 SEC 意见信要求取消 2% 券商资本折扣、把合规稳定币按“现金”处理</td><td>CRCL/USDT/USDC/银行系稳定币</td><td>OCC Bulletin 2026-51 / Circle 意见信 10-28</td><td class="pill pill-policy">立法完成、规则制定中</td></tr>
+<tr><td>CLARITY Act</td><td>9-15 参院程序性投票 49:50 失败；跛脚鸭会期窗口极窄，暂无复议/捆绑动向；民主党掌院后极难推进共和党版本</td><td>交易所/代币分类</td><td>Foresight 11-12 / PANews 11-13</td><td class="pill pill-policy">停滞</td></tr>
+<tr><td>SEC/CFTC 行政规则</td><td>SEC 主席 Atkins、CFTC 主席 Selig 推进联合声明、豁免规则、代币分类、加密交易市场注册类别（CTX/CAM，ANPR 阶段，评论截止 12-14）；SEC 数字资产托管框架提案（允许州信托公司任合格托管人）；CFTC 12-15 举办“衍生品市场 24/7 交易”圆桌</td><td>全板块</td><td>SEC 8-18 提案 / CFTC 9-17 送 OIRA / 10-13 联邦公报</td><td class="pill pill-policy">推进中</td></tr>
+<tr><td>稳定币竞争加剧</td><td>RLUSD 上线 Coinbase/Prime/Exchange（XRPL/Eth/Base），市值 ~25 亿、Moody's A2/P-1；USD1（特朗普家族）面临政治风险；BlackRock×SBI×Startale MOU：代币化货币基金 BUIDL 对接 JPYSC（~21.7 亿）；Kaiko：USDC 占欧元稳定币交易 56%（2024-01 仅 10%）</td><td>CRCL/USDT/银行系</td><td>Ripple PR 10-26 / BlackRock PR 10-27 / Kaiko</td><td class="pill pill-data">推进中</td></tr>
+<tr><td>Binance 事件尾声</td><td>10-29 被盗 63.6 亿（FBI 归因朝鲜 Lazarus）；11-01 补回 95%、恢复提现；完整 zk-PoR 预计 11-03 发布；周日净流出 36 亿（占 AUM 2.1%）；冻结 27/28.4 亿（TRM/Elliptic 两源分歧）</td><td>CEX/市场信心</td><td>Binance PR 10-31/11-01 / FBI 10-31 / DefiLlama 转述</td><td class="pill pill-data">基本结束</td></tr>
+<tr><td>Mt.Gox 还款延期</td><td>还款期限延至 2027-10-31，余约 34,000 BTC</td><td>BTC 抛压</td><td>受托人公告</td><td class="pill pill-policy">延期</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>板块判断 <span class="pill pill-data">观点</span></h3>
+<p>Crypto 板块的定价重心正从“BTC 价格”转向“监管框架 + 机构资金流”——三者共同决定个股分化：</p>
+<ul style="margin-left:16px;margin-bottom:12px;font-size:13px;line-height:1.8">
+<li><strong>ETF 资金流是最直接的机构风向标</strong>：BTC ETF 连续 8 个交易日净流出（11-2 至 11-11 合计 −18.78 亿），IBIT 单独贡献 −17.7 亿（占 94%），剔除 IBIT 后其余 11 只合计仅 −1.07 亿；ETH ETF 11 月亦持续流出（10 月 −16.07 亿创纪录）。资金在“用脚投票”离场，而非单纯价格回调。</li>
+<li><strong>监管权力交接是中期最大变量</strong>：民主党赢参众两院，Warren 预任银行委主席，将从“立法推进”转向“监督听证+预算削减”卡住 SEC/CFTC 现有行政豁免；GENIUS Act 2027-01-18 生效是唯一确定性法律锚，但执行细则仍在 OCC 制定中；CLARITY Act 实质搁浅。</li>
+<li><strong>财库型（MSTR/BMNR/SBET）与业务型（COIN/CRCL/HOOD）驱动分化</strong>：MSTR mNAV 0.84x 创新低，折价扩大形成“折价→融资受阻→持仓增速下降”负反馈；COIN 靠订阅服务与稳定币收益维持基本面，但管理层大额 10b5-1 抛售（22 亿）为强卖压信号；CRCL 面临 USDC 流通下行+储备收益降+银行系竞争三重压力；HOOD 加密收入占比已降至个位数，预测市场成新叙事但监管风险高。</li>
+<li><strong>稳定币总市值连续回落（周 −4.96 亿）+ F&G 10 极度恐惧 = 无新增场外美元入场，反弹靠换手而非增量</strong>；BTC 从 10 月底 ~77K 跌至 65K（−15%），ETH 从 ~2,370 跌至 1,830（−23%），跌幅显著大于 ETF 流出比例，说明杠杆清算与情绪恐慌放大了下跌。</li>
+</ul>
+</section>
+
+<section id="cross">
+<h2>四、跨板块资金与情绪 <span class="sec-tag"><span class="pill pill-flow">资金流</span></span></h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>板块</th><th>代理指标</th><th>最新值</th><th>周变化</th><th>信号</th><th>来源与时点</th></tr></thead>
+<tbody>
+<tr><td>量子</td><td>个股资金流 + 政府资助兑现（无直接 ETF）</td><td>五只算术平均 −7.69%（11-16）</td><td>周内 −15%〜−20%</td><td class="pill pill-down">资金流出</td><td>新浪 11-16 / 公司 IR Q3</td></tr>
+<tr><td>核能</td><td>URA（铀矿 ETF）、NLR（核能 ETF）</td><td>URA ~$33.7、NLR ~$89.7</td><td>URA −2.37%、NLR −2.29%（11-02 基准）</td><td class="pill pill-down">资金流出</td><td>新浪 gb_ura/gb_nlr 11-16</td></tr>
+<tr><td>Crypto</td><td>IBIT/FBTC 资金流、CoinShares 周报、F&G 指数</td><td>BTC ETF 8 日 −$1,877.7M；F&G 10</td><td>加速流出</td><td class="pill pill-down">大幅流出</td><td>Farside/DefiLlama/Alternative.me 11-16</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>跨板块判断 <span class="pill pill-data">观点</span>：三板块同向大幅流出（真共振下跌），共同分母为三重叠加：① 利率/折现率（10Y ~5.3%、隐含加息 ~50%）；② 极度恐惧情绪（F&G 10、VIX 隐含高位）；③ 美国中期选举后监管权力交接（Warren 预任银行委主席）带来的政策不确定性。量子端“政策加码但股价不买账”说明市场在为兑现时间表定价；核能端“许可快并网远”在高利率下被重新定价；Crypto 端 ETF 资金实质性流出+稳定币萎缩+极度恐惧形成负反馈闭环。无板块幸免。</strong></p>
+</section>
+
+<section id="ashare">
+<h2>五、A股映射 <span class="sec-tag"><span class="pill pill-watch">关注</span></span></h2>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>板块</th><th>美股信号</th><th>对 A 股的可能影响</th><th>影响路径</th><th>标记</th></tr></thead>
+<tbody>
+<tr><td>量子</td><td>IonQ 营收指引 5 亿+、D-Wave 订单 +611%、Rigetti 悬于单一订单、CHIPS 最终协议、BIS 管制</td><td>量子通信/计算概念情绪催化（格尔软件、达华智能、电子城、诺禾致源、安路科技、普源精电、福晶科技等）</td><td><span class="pill pill-watch">情绪映射为主</span>：美股基本面兑现（订单/营收指引）与 A 股题材驱动联动弱；BIS 管制→低温 CMOS/稀释制冷国产替代（供给约束路径）为较硬逻辑；北京 1:1 配套 3,000 万、武汉 4,000 万</td><td>观点</td></tr>
+<tr><td>核能</td><td>NRC 数据复用新规 11-25 生效、Oklo Groves-1 DOE 节点、NNE 建设许可审查、TVA Clinch River 建设批准、国内 8 台机组核准、华龙一号 35 台在建</td><td>核电设备（东方电气、上海电气、哈焊华通）、SMR 概念（久立特材、西部超导、安泰科技）、铀资源（中核钛白、洛阳钼业）</td><td><span class="pill pill-policy">政策+情绪叠加</span>：全球核能复兴叙事 + 国内核电审批节奏（十五五规划/上海三年行动点名微堆/钍基/聚变）；铀价链条基本面最可比；设备与 SMR 概念偏情绪</td><td>观点</td></tr>
+<tr><td>Crypto</td><td>BTC ETF 连续流出、稳定币萎缩、F&G 10、GENIUS Act 1-18 生效、中期选举民主党胜、USD1/RLUSD/USDC 竞争</td><td>港股券商/虚拟资产（富途、老虎、盈透）、稳定币相关（数字货币概念）、区块链应用概念</td><td><span class="pill pill-tbc">仅作情绪与主题映射，不构成政策判断</span>：国内政策口径与海外根本不同（严禁发币/炒币/交易所）；海外 ETF 资金流/稳定币立法仅提供题材催化，不具备基本面传导；港股虚拟资产牌照受美监管间接影响</td><td>观点</td></tr>
+</tbody>
+</table>
+</div>
+<div class="footnote">A股 11-16 收盘：上证 3,599.02 (−1.44%)、深成 10,833.78 (−2.73%)、创业板 2,413.63 (−4.13%)、成交 1.67 万亿。量子概念跟跌属情绪映射；核电运营商逆势抗跌（中国广核/中国核电/东方电气）；可控核聚变概念回吐。以上映射仅描述影响路径，不做个股推荐。</div>
+</section>
+
+<section id="risk">
+<h2>六、风险与日程 <span class="sec-tag"><span class="pill pill-tbc">待证实</span></span></h2>
+
+<h3>风险提示</h3>
+<ul style="margin-left:16px;margin-bottom:12px;font-size:13px;line-height:1.8">
+<li><span class="pill pill-quantum">量子</span> <strong>政府资助落地不及预期</strong>：CHIPS 多为“最高 X 亿”上限口径、以政府少数股权为对价、里程碑分期拨付，拨付节奏未披露；即兑现即稀释。</li>
+<li><span class="pill pill-quantum">量子</span> <strong>纯叙事标的营收基数极低</strong>：QUBT/QBTS 营收百万级 vs 估值十亿级；QBTS 集体诉讼（12-15 首席原告截止）为新增法律风险。</li>
+<li><span class="pill pill-quantum">量子</span> <strong>技术路线纠错门槛未过</strong>：离子阱/超导/退火/光子/中性原子/硅自旋均未大规模演示容错逻辑比特；DARPA QBI C 阶段 2033 年目标仍远。</li>
+<li><span class="pill pill-nuclear">核能</span> <strong>NRC 许可节点延迟/并网时间表推迟</strong>：NNE 目标 2027-09 完成安全评价、Oklo Aurora 首机 2028-2029、SMR 无约束订单；环评/首次发电节点远，两年以上无电力收入。</li>
+<li><span class="pill pill-nuclear">核能</span> <strong>估值已透支许可进展</strong>：OKLO YTD −61.6%、SMR −58%、NNE −47%，但均未触及商业发电收入；EV/Sales 极高（SMR ~91x），高利率下估值分母持续收缩。</li>
+<li><span class="pill pill-crypto">Crypto</span> <strong>监管反复/权力交接</strong>：民主党掌院后 Warren 预任银行委主席，可能通过预算削减/听证会卡住 SEC/CFTC 行政豁免；GENIUS Act 执行细则不确定；CLARITY Act 实质搁浅。</li>
+<li><span class="pill pill-crypto">Crypto</span> <strong>ETF 资金流转负持续 + 稳定币萎缩</strong>：BTC ETF 8 日 −18.78 亿、ETH ETF 10 月 −16.07 亿、稳定币周 −4.96 亿 → 无增量资金入场，反弹靠换手。</li>
+<li><span class="pill pill-crypto">Crypto</span> <strong>财库型标的 mNAV 溢价收敛（折价扩大）</strong>：MSTR 0.84x/BMNR 0.95x/SBET 0.78x 全部 <1，币跌快于股，折价扩大削弱 ATM 融资能力，形成负反馈。</li>
+<li><span class="pill pill-crypto">Crypto</span> <strong>稳定币竞争加剧 + 储备收益率下行</strong>：RLUSD/USD1/RedCoin/JPYSC 多路并进，USDC 流通量创年内新低，储备收益率 3.5% 区间压缩 Circle 利润空间。</li>
+</ul>
+
+<h3>日程表（未来 1—2 周已知事件）</h3>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>日期</th><th>事件</th><th>板块</th><th>关注点</th></tr></thead>
+<tbody>
+<tr><td>11-17（周一）</td><td>美股常规交易日</td><td>全板块</td><td>个股数据更新（本纪要基准为 11-16）</td></tr>
+<tr><td>11-18（周二）</td><td>美股常规交易日</td><td>全板块</td><td>个股数据更新</td></tr>
+<tr><td>11-19（周三）</td><td>FASB 稳定币意见征询截止</td><td>Crypto</td><td>部分稳定币按现金等价物处理提案</td></tr>
+<tr><td>11-20（周四）</td><td>美股常规交易日</td><td>全板块</td><td>个股数据更新</td></tr>
+<tr><td>11-21（周五）</td><td>美股常规交易日</td><td>全板块</td><td>个股数据更新；CoinShares 周度数字资产基金流报告</td></tr>
+<tr><td>11-24（周一）</td><td>美股常规交易日</td><td>全板块</td><td>个股数据更新</td></tr>
+<tr><td>11-25（周二）</td><td><b>NRC 数据复用新规生效</b></td><td>核能</td><td>允许引用 DOE 演示数据支持商业许可；Oklo Groves-1 数据可用于 Aurora</td></tr>
+<tr><td>11-25（周二）</td><td>新加坡 MAS 量子安全迁移指引征询截止</td><td>量子</td><td>后量子密码监管时间表</td></tr>
+<tr><td>11-26（周三）</td><td>美股常规交易日</td><td>全板块</td><td>个股数据更新</td></tr>
+<tr><td>11-27（周四）</td><td>感恩节 <b>美股休市</b></td><td>-</td><td>仅 Crypto 7×24 运行</td></tr>
+<tr><td>11-28（周五）</td><td>美股半日市（13:00 收盘）</td><td>全板块</td><td>流动性极低，波动放大</td></tr>
+<tr><td>12-01（周一）</td><td>GENIUS Act 稳定币法规 OCC 规则目标日期</td><td>Crypto</td><td>主体规则出台时间点</td></tr>
+<tr><td>12-14（周一）</td><td>CFTC CTX/CAM ANPR 评论截止</td><td>Crypto</td><td>自愿联邦注册路径反馈截止</td></tr>
+<tr><td>12-15（周二）</td><td>QBTS 集体诉讼首席原告申请截止</td><td>量子</td><td>法律风险节点</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>
+<h3>数据来源</h3>
+<ul>
+<li>公司 IR/SEC 文件：IONQ/QBTS/RGTI/QUBT/QNT/OKLO/NNE/SMR/COIN/CRCL/HOOD/MSTR/BMNR/SBET Q3 财报、8-K、投资者演示</li>
+<li>美国政府/监管：NRC ADAMS 数据库、DoC CHIPS 公告、DARPA QBI、DOE Reactor Pilot Program、SEC/CFTC 联邦公报、OCC Bulletin、BIS 出口管制</li>
+<li>行业数据平台：Gate.io（行情）、DefiLlama（稳定币/ETF）、Farside Investors（BTC/ETH ETF 流量）、Alternative.me（F&G）、新浪财经（美股 gb_/btc_ 接口）</li>
+<li>媒体转述（标注“据XX转述”）：腾讯新闻/财联社/金十/华尔街见闻/QuantumExecBrief/Quantum Intelligence Daily/BeInCrypto/PANews/Foresight/WEEX/Zacks/NuclearNewsNetwork</li>
+</ul>
+<h3>数据说明</h3>
+<ul>
+<li>美股收盘价为上一交易日（11-16 周一）常规交易 16:00 EST；盘后快照为新浪返回的盘后价（时间戳 Nov 16 04:50PM EST），距收盘约 50 分钟，已基本结算（冬令时下）。</li>
+<li>Crypto 现货为北京 05:50 实时快照（Gate.io server_time 21:51 UTC），<strong>非收盘价</strong>；Crypto 7×24 交易，05:50 快照与亚洲时段开盘可能已变化。</li>
+<li>三板块口径定义与不混写规则：NRC“预申请批准”≠“建设许可受理”≠“设计认证”≠“PDC”；ETF 单日流量≠累计流量；Crypto 实时价≠收盘价；量子比特数≠营收；CHIPS“最高 X 亿”≠已拨付金额。</li>
+<li>双源校验：同一价格或资金流数据两源差异 >1 个百分点，标注“两源分歧”并优先采用官方/一手源（如 ETF 流量以 Farside 表格日期列为准、稳定币以 DefiLlama 直连为准）。</li>
+<li>待证实规则：无法核实的传闻仅进灰底 .tbc 块，不写入驱动逻辑；媒体转述海外数据须标注“据XX转述”。</li>
+<li>本纪要截至北京时间 2026-11-17 05:50；亚洲时段尚未发生的事件只能写“待观察/日程”，不得写成已发生。</li>
+</ul>
+<div class="disclaimer">
+<strong>免责声明：</strong>本纪要仅作市场信息整理与展示，不构成任何投资建议或证券咨询服务。投资有风险，决策需谨慎。<br>
+<strong>再次提示：</strong>美股前沿主题标的盘前流动性低，盘后与盘前波动可能放大；Crypto 7×24 交易，05:50 快照与开盘时点可能已变化；行业数据存在发布时滞。<br>
+<strong>Memory 记录：</strong>本期摘要已追加至 <code>.workbuddy/memory/automations/947aedf3-cda5-4433-ac16-550028bdc2ab/memory.md</code>；若该文件不存在或无法读取，已在 HTML 页脚注明并新建记录。
+</div>
+</footer>
+</div>
+</body>
+</html>

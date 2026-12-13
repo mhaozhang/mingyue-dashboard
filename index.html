@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* 分享链接参数透传：仅当 URL 带 sharecode 时生效（独立域名下完全不执行）。
+   作用：站内相对链接、iframe、按需 fetch 自动补上 sharecode，避免翻页丢参数；
+   并对 js/css 加载失败自动补 sharecode 重试一次，防止网关偶发 403 导致白屏。 */
+(function () {
+  var m = /[?&]sharecode=([^&#]+)/.exec(location.search);
+  if (!m) return;
+  var kv = 'sharecode=' + m[1];
+  function abs(u) { return /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u || ''); }
+  window.__withSC = function (u) {
+    if (typeof u !== 'string' || !u || abs(u) || u.indexOf('sharecode=') > -1) return u;
+    return u + (u.indexOf('?') > -1 ? '&' : '?') + kv;
+  };
+  function fixLinks() {
+    var a = document.querySelectorAll('a[href]'), i, h;
+    for (i = 0; i < a.length; i++) {
+      h = a[i].getAttribute('href');
+      if (h && h.charAt(0) !== '#') a[i].setAttribute('href', window.__withSC(h));
+    }
+    var f = document.querySelectorAll('iframe[src]');
+    for (i = 0; i < f.length; i++) f[i].setAttribute('src', window.__withSC(f[i].getAttribute('src')));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixLinks); else fixLinks();
+  var tried = {};
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || !t.tagName) return;
+    var raw = t.tagName === 'SCRIPT' ? t.getAttribute('src')
+            : (t.tagName === 'LINK' && /stylesheet/i.test(t.rel || '') ? t.getAttribute('href') : null);
+    if (!raw || tried[raw]) return;
+    var n = window.__withSC(raw);
+    if (n === raw) return;
+    tried[raw] = 1;
+    if (t.tagName === 'SCRIPT') {
+      var s = document.createElement('script');
+      s.src = n;
+      document.head.appendChild(s);
+    } else {
+      t.setAttribute('href', n);
+    }
+  }, true);
+})();
+</script>
+<title>明月策略 · 多策略模拟看板</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23e8b64c%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23101620%27%3E%E6%98%8E%3C/text%3E%3C/svg%3E">
+<meta name="description" content="明月策略 - 多市场多策略模拟交易看板（模拟演示数据，不构成投资建议）">
+<link rel="stylesheet" href="./styles.css?v=62fb215c">
+<script src="./vendor/echarts.min.js?v=334d8b37"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">明</div>
+      <div>
+        <h1>明月策略</h1>
+        <div class="sub">MINGYUE · MULTI-STRATEGY SIMULATOR</div>
+      </div>
+    </div>
+    <div class="meta">
+      <a class="nav-link" href="./dram.html">DRAM 持仓 →</a>
+      <a class="nav-link" href="./lyte.html">LYTE 持仓 →</a>
+      <a class="nav-link" href="./notes.html">每日纪要 →</a>
+      <div class="live"><span class="dot"></span>模拟盘 · 数据同步</div>
+      <div class="time" id="updTime">—</div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <div class="cmp-bar">
+    <span class="cmp-hd">赛道对比</span>
+    <button class="cmp-btn" data-pair="store">存储 · A股 vs 美股</button>
+    <button class="cmp-btn" data-pair="optic">光通信 · A股 vs 美股</button>
+    <span class="cmp-hd" style="margin-left:10px">合集 vs 基准</span>
+    <button class="cmp-btn" data-coll="cn">A股合集 · 上证/科创50</button>
+    <button class="cmp-btn" data-coll="us">美股合集 · SMH/SOXX/QQQ</button>
+  </div>
+
+  <div id="stratView">
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid-main">
+    <section class="panel">
+      <div class="panel-h">
+        <div class="panel-t">收益曲线<span class="sim-badge" title="净值曲线由模拟持仓推算，非真实交易业绩">模拟数据</span></div>
+        <div class="seg" id="curveSeg">
+          <button data-k="nav" class="on">净值</button>
+          <button data-k="dd">回撤</button>
+          <button data-k="pos">仓位</button>
+        </div>
+      </div>
+      <div id="chart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h">
+        <div class="panel-t">策略统计</div>
+        <span class="pill" id="statYear">2026年</span>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">盈亏日历</div>
+      <span class="pill" id="calSum">—</span>
+    </div>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">当前持仓</div>
+      <span class="pill" id="posSum">—</span>
+    </div>
+    <div class="tbl-wrap"><table id="posTbl"></table></div>
+  </section>
+
+  <section class="panel" style="margin-top:13px">
+    <div class="panel-h">
+      <div class="panel-t">调仓记录</div>
+      <span class="pill" id="tradeSum">—</span>
+    </div>
+    <div class="tbl-wrap"><table id="tradeTbl"></table></div>
+  </section>
+
+  </div><!-- /stratView -->
+
+  <section id="cmpView" hidden>
+
+    <section class="panel">
+      <div class="panel-h">
+        <div class="panel-t" id="cmpTitle">赛道对比</div>
+        <button class="cmp-back" id="cmpBack">← 返回策略视图</button>
+      </div>
+      <div id="cmpChart"></div>
+    </section>
+
+    <div class="grid-main">
+      <section class="panel">
+        <div class="panel-h">
+          <div class="panel-t">区间收益对比</div>
+          <span class="pill" id="cmpRangeNote">—</span>
+        </div>
+        <div class="tbl-wrap"><table id="cmpRangeTbl"></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <div class="panel-t">关键指标对比</div>
+        </div>
+        <div class="tbl-wrap"><table id="cmpTbl"></table></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:13px">
+      <div class="panel-h">
+        <div class="panel-t">月度收益对比</div>
+        <span class="pill">2026年 · 每月对拼</span>
+      </div>
+      <div class="tbl-wrap"><table id="cmpMonTbl"></table></div>
+    </section>
+
+  </section>
+
+  <section id="collView" hidden>
+
+    <section class="panel">
+      <div class="panel-h">
+        <div class="panel-t" id="collTitle">合集对比</div>
+        <button class="cmp-back" id="collBack">← 返回策略视图</button>
+      </div>
+      <div class="coll-sub" id="collSub">—</div>
+      <div id="collChart"></div>
+    </section>
+
+    <div class="grid-main">
+      <section class="panel">
+        <div class="panel-h">
+          <div class="panel-t">区间收益 vs 基准</div>
+          <span class="pill">超额 = 合集 − 基准均值</span>
+        </div>
+        <div class="tbl-wrap"><table id="collRangeTbl"></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <div class="panel-t">合集成分</div>
+          <span class="pill" id="collMemberSum">—</span>
+        </div>
+        <div class="tbl-wrap"><table id="collMemberTbl"></table></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:13px">
+      <div class="panel-h">
+        <div class="panel-t">风险收益指标对比</div>
+        <span class="pill">合集 vs 各基准</span>
+      </div>
+      <div class="tbl-wrap"><table id="collStatTbl"></table></div>
+    </section>
+
+  </section>
+
+  <footer>
+    <div>本页面仅用于产品演示与研究交流，<b>不构成任何投资建议</b>，不代表真实交易业绩。历史模拟收益不代表未来表现，市场有风险，决策需谨慎。</div>
+  </footer>
+
+</div>
+
+<!-- 个股 K 线弹窗（点击持仓表里的代码/名称时打开） -->
+<div class="kl-mask" id="klMask" hidden>
+  <div class="kl-box" role="dialog" aria-modal="true" aria-labelledby="klTitle">
+    <div class="kl-head">
+      <div class="kl-head-l">
+        <div class="kl-title" id="klTitle">—</div>
+        <div class="kl-sub" id="klSub">—</div>
+      </div>
+      <div class="kl-head-r">
+        <div class="seg" id="klSeg">
+          <button data-r="30">近1月</button>
+          <button data-r="65">近3月</button>
+          <button data-r="130" class="on">近半年</button>
+        </div>
+        <button class="kl-x" id="klX" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="kl-stats" id="klStats"></div>
+    <div id="klChart"></div>
+    <div class="kl-foot">日 K 线 · 数据来源：腾讯财经（A股、港股，前复权）、新浪财经（美股，按拆股比例折算为前复权）· 仅供参考，不构成投资建议</div>
+  </div>
+</div>
+
+<script src="./benchmarks.js?v=a332c9de"></script>
+<script src="./live.js?v=e39f5ffd"></script>
+<script src="./app.js?v=eadbbeb2"></script>
+<script src="./analytics.js?v=e06329e1"></script>
+</body>
+</html>
