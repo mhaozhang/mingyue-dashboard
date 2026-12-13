@@ -1,0 +1,13 @@
+# 白名单式忽略：默认什么都不跟踪，只放行「发布清单」里的站点资源。
+# 真正入仓由 publish-github.py 用 `git add -f <清单>` 显式完成，
+# 这里只做两件事：① 让 git status 保持干净；② 防止误跑 `git add .` 把脚本/缓存/凭据带上云。
+/*
+!/.gitignore
+!/.nojekyll
+!/.gitattributes
+!/*.html
+!/*.js
+!/*.css
+!/notes/
+!/vendor/
+!LYTE
