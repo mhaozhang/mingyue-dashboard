@@ -1,5 +1,5 @@
 window.NOTES_DATA = {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "groups": [
   {
    "id": "ai-brief",
