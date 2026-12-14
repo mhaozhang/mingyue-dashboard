@@ -456,6 +456,14 @@ window.NOTES_DATA = {
    "time": "不定时",
    "items": [
     {
+     "file": "notes/us-podcast__2026-12-12-Financial Education.html",
+     "type": "html",
+     "date": "2026-12-12",
+     "ts": 1797217263210.7637,
+     "title": "【Financial Education】 美股纪要",
+     "summary": "【Financial Education】· 【2026-12-12】美股纪要 播主： Financial Education（Jeremy） 交易日： 2026-12-12（周六） 时长： 15 分 05 秒 来源搬运"
+    },
+    {
      "file": "notes/us-podcast__2026-12-10-视野环球财经(晨间期).html",
      "type": "html",
      "date": "2026-12-10",
@@ -542,14 +550,6 @@ window.NOTES_DATA = {
      "ts": 1796792508616.2,
      "title": "【视野环球财经】 美股纪要（晨间期）",
      "summary": "【视野环球财经】· 2026-12-08 美股纪要（晨间期） 播主： 视野环球财经（Rainel） 交易日： 2026-12-08（周二） 时长： 37 分 42 秒 来源搬运号： 请不要叫我梁同学（12-09 07:0"
-    },
-    {
-     "file": "notes/us-podcast__2026-12-08-NaNa说美股.html",
-     "type": "html",
-     "date": "2026-12-08",
-     "ts": 1796785288236.17,
-     "title": "【NaNa说美股】 美股纪要",
-     "summary": "【NaNa说美股】· 2026-12-08 美股纪要 播主： NaNa说美股 交易日： 2026-12-08（周二） 时长： 15 分 48 秒 来源搬运号： 请不要叫我梁同学（12-09 07:03 上传） 是否转译："
     }
    ]
   },
