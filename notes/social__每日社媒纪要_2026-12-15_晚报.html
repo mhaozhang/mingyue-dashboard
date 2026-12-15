@@ -100,6 +100,22 @@ footer{text-align:center;font-size:12.5px;color:#8a95a5;padding:18px 0}
 .tbl-quote th:nth-child(2),.tbl-quote td:nth-child(2){width:112px}
 .tbl-quote th:nth-child(4),.tbl-quote td:nth-child(4){width:108px}
 .tbl-quote td{word-break:break-word}
+/* 窄屏：原固定列 92+112+108=312px 会挤掉第3列导致中文竖排，改成卡片式 */
+@media(max-width:680px){
+ .wrap{padding:14px 12px 60px}
+ header{padding:20px 18px}
+ header h1{font-size:21px}
+ section{padding:16px 14px}
+ table{font-size:13px}
+ .tbl-quote tr{display:block;border:1px solid #e3eaf4;border-radius:10px;
+  padding:10px 12px;margin:0 0 12px;background:#fafcff}
+ .tbl-quote th{display:none}
+ .tbl-quote td{display:block;border:none;padding:4px 0;width:auto!important;
+  word-break:break-word;white-space:normal}
+ .tbl-quote td:nth-child(1){font-weight:600;color:#1d3a63}
+ .tbl-quote td:nth-child(2){color:#6b7a8f;font-size:12.5px}
+ .tbl-quote td:nth-child(4){color:#a81a12;font-size:12.5px}
+}
 </style></head><body><div class="wrap">
 <header>
   <h1>每日社交媒体纪要 · 2026-12-15（周二）· 晚报</h1>
