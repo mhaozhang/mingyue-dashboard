@@ -286,6 +286,12 @@ const STRATS = [
 /* 行情覆盖：live.js（由 refresh-quotes.mjs 生成）按最近一个已收盘交易日的收盘价
    覆盖上面写死的 price/chg，避免每天手工改；没有 live.js 时行为与原来完全一致。 */
 const LIVE = (typeof window !== 'undefined' && window.LIVE) ? window.LIVE : null;
+
+/* A股基本面（真实数据）：fundamentals.js 由 fetch-fundamentals.mjs 生成，源同花顺金融数据 API。
+ * 注意：这是真实估值/财务，与上面模拟的净值/持仓/成本口径不同，界面里单独标注来源。
+ * 没有 fundamentals.js 时 FUND=null，估值列与财务面板自动隐藏，行为与原来完全一致。 */
+const FUND = (typeof window !== 'undefined' && window.FUND) ? window.FUND : null;
+
 if (LIVE && LIVE.px){
   STRATS.forEach(s => s.positions.forEach(p => {
     const q = LIVE.px[p.c];
@@ -557,14 +563,26 @@ function renderCal(s){
   document.getElementById('calSum').textContent = '当年收益率：' + spct(s.stat.total);
 }
 
+/* 估值数字格式化：负 PE 显示为「亏损」并标灰，避免 -636 这种数字误导；PB/PS 保留 1~2 位 */
+function fmtPE(v){ return v == null ? '—' : (v < 0 ? '<span style="color:var(--muted)">亏损</span>' : v.toFixed(1)); }
+function fmtPB(v){ return v == null ? '—' : v.toFixed(2); }
+function fmtPS(v){ return v == null ? '—' : v.toFixed(1); }
+
 function renderPos(s){
   const sumW = s.sumW;
+  const hasFund = !!(FUND && FUND.val);
   const rows = s.positions.map(p => {
     const retP = p.price / p.cost - 1;
     const dayP = p.chg / 100;
     const contrib = p.w * retP / sumW;
     const dayContrib = p.w * dayP / sumW;
     const qty = s.capital * p.w / p.cost;
+    const v = hasFund ? (FUND.val[p.c] || null) : null;
+    const fundTds = hasFund
+      ? '<td class="fund-cell">' + fmtPE(v && v.pe) + '</td>' +
+        '<td class="fund-cell">' + fmtPB(v && v.pb) + '</td>' +
+        '<td class="fund-cell">' + fmtPS(v && v.ps) + '</td>'
+      : '';
     return '<tr>' +
       '<td style="text-align:left">' + klLink(p.c, p.n) + '</td>' +
       '<td style="text-align:left" class="name">' + klLink(p.c, p.n, p.n) + '</td>' +
@@ -577,14 +595,70 @@ function renderPos(s){
       '<td>' + fmtPrice(p.cost) + '</td>' +
       '<td>' + pct(p.w) + '</td>' +
       '<td style="text-align:left;color:var(--sub)">' + p.buy + '</td>' +
+      fundTds +
     '</tr>';
   }).join('');
+  const fundHead = hasFund
+    ? '<th class="fund-cell" title="市盈率 TTM · 真实数据，来源同花顺金融数据 API">PE<span class="fund-mark">真实</span></th>' +
+      '<th class="fund-cell" title="市净率 MRQ · 真实数据">PB</th>' +
+      '<th class="fund-cell" title="市销率 TTM · 真实数据">PS</th>'
+    : '';
   document.getElementById('posTbl').innerHTML =
-    '<thead><tr><th>代码</th><th>名称</th><th>现价</th><th>持仓收益率</th><th>当日收益率</th><th>收益贡献</th><th>当日贡献</th><th>数量</th><th>成本价</th><th>市值占比</th><th>买入日期</th></tr></thead>' +
+    '<thead><tr><th>代码</th><th>名称</th><th>现价</th><th>持仓收益率</th><th>当日收益率</th><th>收益贡献</th><th>当日贡献</th><th>数量</th><th>成本价</th><th>市值占比</th><th>买入日期</th>' + fundHead + '</tr></thead>' +
     '<tbody>' + rows + '</tbody>';
-  document.getElementById('posSum').textContent = '实际仓位 ' + pct(s.posRate, 1) + ' · ' + s.positions.length + ' 只'
+  let sumTxt = '实际仓位 ' + pct(s.posRate, 1) + ' · ' + s.positions.length + ' 只'
     + ' · 点击代码或名称查看 K 线';
+  if (hasFund) sumTxt += ' · PE/PB/PS 为真实估值（同花顺）';
+  document.getElementById('posSum').textContent = sumTxt;
 }
+
+/* 财务面板：展示当前策略里 A股持仓的财务指标（真实数据，报告期随 fundamentals.js）。
+ * 指标：营收增速、净利增速、ROE(加权)、扣非ROE、毛利率、资产负债率。
+ * 接口返回的是「百分数」(如 55.88 表示 55.88%)，这里除以 100 后走统一的 spct 显示。
+ * 毛利率/负债率是水平值不着色，避免「+67% 负债」被误读成利好。 */
+const FIN_COLS = [
+  { k: 'calculate_operating_income_yoy_growth_ratio', t: '营收增速', pct: true, tone: 'updown' },
+  { k: 'calculate_parent_holder_net_profit_yoy_growth_ratio', t: '净利增速', pct: true, tone: 'updown' },
+  { k: 'index_weighted_avg_roe', t: 'ROE(加权)', pct: true, tone: 'updown' },
+  { k: 'index_deduct_weighted_avg_roe', t: '扣非ROE', pct: true, tone: 'updown' },
+  { k: 'sale_gross_margin', t: '毛利率', pct: true, tone: 'plain' },
+  { k: 'assets_debt_ratio', t: '资产负债率', pct: true, tone: 'plain' }
+];
+function renderFin(s){
+  const panel = document.getElementById('fundPanel');
+  if (!panel) return;
+  if (!FUND || !FUND.fin){ panel.hidden = true; return; }
+  const codes = s.positions.filter(p => FUND.fin[p.c]).map(p => p.c);
+  if (!codes.length){ panel.hidden = true; return; }
+  panel.hidden = false;
+
+  const rp = String(FUND.report || '').replace(/(\d{4})-(\d)/, '$1Q$2');
+  document.getElementById('fundSum').textContent = FUND.report + ' 报告期 · ' + codes.length + ' 只 A股 · 真实数据';
+
+  const rows = codes.map(c => {
+    const p = s.positions.find(x => x.c === c);
+    const f = FUND.fin[c] || {};
+    const cells = FIN_COLS.map(col => {
+      const v = f[col.k];
+      if (v == null) return '<td>—</td>';
+      const txt = spct(v / 100);
+      // 增速/ROE 用涨跌色（红涨绿跌）；毛利率、负债率只是水平值，中性显示避免误导
+      const color = col.tone === 'updown' ? ' class="' + cls(v) + '"' : '';
+      return '<td' + color + '>' + txt + '</td>';
+    }).join('');
+    return '<tr>' +
+      '<td style="text-align:left">' + klLink(p.c, p.n) + '</td>' +
+      '<td style="text-align:left" class="name">' + klLink(p.c, p.n, p.n) + '</td>' +
+      '<td>' + fmtPE(FUND.val[p.c] && FUND.val[p.c].pe) + '</td>' +
+      cells +
+    '</tr>';
+  }).join('');
+  const heads = FIN_HEAD;
+  document.getElementById('fundTbl').innerHTML = '<thead><tr>' + heads + '</tr></thead><tbody>' + rows + '</tbody>';
+  document.getElementById('fundAt').textContent = '同花顺 · ' + (FUND.at || '') + ' 抓取 · 报告期 ' + rp;
+}
+const FUND_HEAD = '<th>代码</th><th>名称</th><th class="fund-cell">PE</th>';
+const FIN_HEAD = FUND_HEAD + FIN_COLS.map(x => '<th class="fund-cell" title="来源：同花顺金融数据 API · 2026Q3 报告期 · 真实财务数据">' + x.t + '</th>').join('');
 
 function renderTrades(s){
   const recs = [];
@@ -620,6 +694,7 @@ function render(){
   renderStats(s);
   renderCal(s);
   renderPos(s);
+  renderFin(s);
   renderTrades(s);
   document.getElementById('updTime').textContent = updText();
 }
@@ -974,7 +1049,7 @@ function openColl(key){
 }
 
 /* ---------------- 个股 K 线弹窗 ---------------- */
-const KL_VER = '20261216-e4ef';
+const KL_VER = '20261217-d376';
 let klAll = null;        // 全量 K 线数据（懒加载后缓存）
 let klLoading = null;    // 加载中的 Promise
 let klChart = null;      // ECharts 实例
