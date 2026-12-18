@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日社交媒体纪要 2026-12-18 早报</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#1c2026;
+ font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+header{background:linear-gradient(135deg,#101c33,#1d3a63 55%,#25507f);color:#fff;
+ border-radius:16px;padding:26px 28px;margin-bottom:22px;
+ box-shadow:0 8px 26px rgba(16,28,51,.22)}
+header h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
+header .meta{font-size:13px;opacity:.85;line-height:1.9}
+header .chips{margin-top:12px}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+ border-radius:20px;padding:3px 12px;font-size:12.5px;margin:0 8px 6px 0}
+section{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:18px;
+ box-shadow:0 2px 10px rgba(20,30,50,.07)}
+h2{margin:0 0 14px;font-size:19px;padding-left:12px;border-left:4px solid #25507f;line-height:1.3}
+h3{margin:18px 0 8px;font-size:15.5px;color:#1d3a63}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th{background:#eef2f8;text-align:left;padding:9px 11px;font-weight:600;color:#243b5e;
+ border-bottom:2px solid #dfe6f0;font-size:13.5px}
+td{padding:9px 11px;border-bottom:1px solid #eef1f5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.up{color:#d93025;font-weight:600}
+.down{color:#137333;font-weight:600}
+/* —— 正文四档标色：荧光笔式下划底，比纯改字色更醒目且不压阅读 —— */
+.k-core{color:#a81a12;font-weight:700;border-radius:3px;
+ background:linear-gradient(transparent 38%,#f8cfc9 38%);padding:0 2px}
+.k-data{color:#14479a;font-weight:600;border-radius:3px;
+ background:linear-gradient(transparent 38%,#cfe0fa 38%);padding:0 2px}
+.k-risk{color:#8a5700;font-weight:700;border-radius:3px;
+ background:linear-gradient(transparent 38%,#fbe3b0 38%);padding:0 2px}
+.k-todo{color:#5f2b87;font-weight:600;border-radius:3px;
+ background:linear-gradient(transparent 38%,#e3cdf7 38%);padding:0 2px}
+/* —— 重点结论块：用来包住"今天就这一条最重要"的段落 —— */
+.keybox{background:#fff5f4;border:1px solid #f7c9c4;border-left:4px solid #d93025;
+ border-radius:0 10px 10px 0;padding:13px 18px;margin:13px 0;font-size:14.5px}
+.keybox .kt{font-size:11.5px;font-weight:800;color:#b31d16;letter-spacing:1.5px;
+ display:block;margin-bottom:5px}
+/* —— 等级徽章（浅底，可在正文/表格/速读里通用） —— */
+.lv{display:inline-block;border-radius:5px;padding:1px 8px;font-size:11.5px;
+ font-weight:700;margin-right:6px;letter-spacing:.2px;white-space:nowrap}
+.lv-core{background:#fdeceb;color:#b31d16;border:1px solid #f6c9c5}
+.lv-imp{background:#fff3e0;color:#a85a00;border:1px solid #f8ddb6}
+.lv-data{background:#e9f0fd;color:#1a56b3;border:1px solid #c6d8f7}
+.lv-risk{background:#fff8e1;color:#8a6100;border:1px solid #f4e2a8}
+.lv-todo{background:#f4ebfb;color:#6f3596;border:1px solid #e0cdf2}
+.lv-watch{background:#e6f6f4;color:#0b6b62;border:1px solid #bce7e2}
+/* —— 影响方向标签（A股习惯：利多红 / 利空绿） —— */
+.imp{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;
+ padding:1px 8px;margin-left:7px;white-space:nowrap}
+.imp-up{background:#fdeceb;color:#b31d16;border:1px solid #f6c9c5}
+.imp-down{background:#e7f6ec;color:#0f6b34;border:1px solid #c3e8d1}
+.imp-flat{background:#eef1f6;color:#55637a;border:1px solid #dde3ec}
+/* —— 60 秒速读区（深色，与正文形成对比，一眼区分） —— */
+.flash{background:linear-gradient(158deg,#0f1c31,#1a2f4e 58%,#223a5c);color:#eaf1fb;
+ border-radius:16px;padding:24px 26px 20px;margin-bottom:20px;
+ box-shadow:0 10px 30px rgba(13,24,42,.28)}
+.flash h2{color:#fff;border-left-color:#ffc93c;margin-bottom:10px}
+.flash .lead{font-size:14.5px;line-height:1.8;color:#d5e2f4;margin:0 0 16px;
+ background:rgba(255,255,255,.075);border-radius:10px;padding:12px 16px;
+ border-left:3px solid #ffc93c}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+.legend span{font-size:11.5px;border-radius:6px;padding:2px 9px;font-weight:600}
+.flash ol{list-style:none;margin:0;padding:0;counter-reset:f}
+.fi{position:relative;background:rgba(255,255,255,.055);
+ border:1px solid rgba(255,255,255,.1);border-radius:12px;
+ padding:13px 16px 13px 54px;margin-bottom:10px;transition:.15s}
+.fi:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transform:translateX(2px)}
+.fi::before{counter-increment:f;content:counter(f);position:absolute;left:15px;top:11px;
+ font-size:21px;font-weight:800;color:rgba(255,255,255,.28);font-variant-numeric:tabular-nums}
+.fi .bar{position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:5px;
+ box-shadow:0 0 10px -1px currentColor}
+.fi .hd{font-size:15.5px;font-weight:700;color:#fff;line-height:1.55}
+.fi .dt{font-size:13.5px;color:#c6d5ea;margin-top:5px;line-height:1.72}
+.fi .ft{margin-top:8px;font-size:12px;color:#94a8c4}
+.flash .foot{font-size:12.5px;color:#a4b9d6;margin-top:12px;
+ border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+.quote{border-left:3px solid #c9d4e3;background:#fafbfd;padding:10px 14px;margin:10px 0;
+ border-radius:0 8px 8px 0;font-size:14px;color:#2c3440}
+.quote .who{display:block;font-size:12.5px;color:#7b8798;margin-top:6px}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.warn{background:#fff8e6;border:1px solid #f3dca8;border-radius:10px;padding:12px 16px;
+ font-size:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.card{background:#f8fafd;border:1px solid #e3eaf4;border-radius:11px;padding:14px 16px}
+.card .t{font-size:12.5px;color:#6b7a8f;margin-bottom:4px}
+.card .v{font-size:19px;font-weight:700;color:#17345c}
+.card .s{font-size:12.5px;color:#7b8798;margin-top:4px}
+footer{text-align:center;font-size:12.5px;color:#8a95a5;padding:18px 0}
+.src{font-size:12.5px;color:#6b7a8f}
+.badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:1px 7px;margin-right:6px;
+ background:#eef2f8;color:#405a7c}
+.tbl-quote{table-layout:fixed}
+.tbl-quote th:nth-child(1),.tbl-quote td:nth-child(1){width:92px}
+.tbl-quote th:nth-child(2),.tbl-quote td:nth-child(2){width:112px}
+.tbl-quote th:nth-child(4),.tbl-quote td:nth-child(4){width:108px}
+.tbl-quote td{word-break:break-word}
+/* 窄屏：原固定列 92+112+108=312px 会挤掉第3列导致中文竖排，改成卡片式 */
+@media(max-width:680px){
+ .wrap{padding:14px 12px 60px}
+ header{padding:20px 18px}
+ header h1{font-size:21px}
+ section{padding:16px 14px}
+ table{font-size:13px}
+ .tbl-quote tr{display:block;border:1px solid #e3eaf4;border-radius:10px;
+  padding:10px 12px;margin:0 0 12px;background:#fafcff}
+ .tbl-quote th{display:none}
+ .tbl-quote td{display:block;border:none;padding:4px 0;width:auto!important;
+  word-break:break-word;white-space:normal}
+ .tbl-quote td:nth-child(1){font-weight:600;color:#1d3a63}
+ .tbl-quote td:nth-child(2){color:#6b7a8f;font-size:12.5px}
+ .tbl-quote td:nth-child(4){color:#a81a12;font-size:12.5px}
+}
+</style></head><body><div class="wrap">
+<header>
+  <h1>每日社交媒体纪要 · 2026-12-18（周五）· 早报</h1>
+  <div class="meta">
+    覆盖：Reddit / X / 雪球 / 股吧 / 微博 / 小红书　|　主题：AI · 半导体 · AI硬件（光通信 · 存储 · 算力）<br>
+    采集窗口：12-17 20:00 → 12-18 08:00　|　生成时间：2026-12-18 08:31　|　采集方式：用户 Edge 登录态定向浏览
+  </div>
+  <div class="chips">
+    <span class="chip">VIX 20.38（-14.26%）</span>
+    <span class="chip">英伟达 +11.75%</span>
+    <span class="chip">标普 +3.19%</span>
+    <span class="chip">美光盘后 -7.73%</span>
+    <span class="chip">电科系涨停潮</span>
+    <span class="chip">GPT-6.3 Astra</span>
+  </div>
+</header>
+
+<section class='flash'><h2>60 秒速读 · 今天最值得知道的 10 件事</h2><div class='lead'>美股隔夜再来一根更强的阳线：英伟达 <span class='up'>+11.75%</span>（11/23 以来最佳单日、市值单日 +407 亿美元）、费半 <span class='up'>+8.65%</span>、标普 <span class='up'>+3.19%</span> 到 7,196.60、道指 <span class='up'>+2.21%</span> 重回年内正值，美股单日市值 +2.33 万亿美元；<span class='k-data'>VIX 从 23.77 砸到 20.38（-14.26%）</span>，恐慌退潮加速。但真正的戏在盘后：<span class='k-core'>美光交出创纪录财报（营收 636.1 亿美元 +366%、EPS 39.93 美元 +737%、毛利率 87%）却盘后 -7.73%</span>——"Peak AI" 之争正式开场；富国银行同日把美光从超配降级到平配、目标价 1400→860 美元。A 股散户今早齐喊"高开 10 个点以上"，但美光盘后大跌已成焦虑点。</div><div class='legend'><span class='lv-core'>核心事实</span><span class='lv-imp'>重要变化</span><span class='lv-data'>关键数据</span><span class='lv-risk'>风险/反主流</span><span class='lv-todo'>待核实</span><span class='lv-watch'>值得盯</span></div><ol>
+<li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>美股</span>英伟达 <span class='up'>+11.75%</span>，11/23 以来最佳单日<span class='imp imp-up'>利多</span></div><div class='dt'>市值单日 <span class='up'>+407 亿美元</span>；微博热搜 #28「英伟达市值大增 3520 亿美元」（新）、#42「英伟达美股盘前大涨」。费城半导体 <span class='up'>+8.65%</span>，标普 <span class='up'>+3.19% 到 7,196.60</span>（+222.52，11 月下旬以来最佳单日）、纳指 <span class='up'>+4.14% 到 24,420.18</span>、道指 <span class='up'>+2.21%（+1,057 点）到 48,973.79</span>——两天前还跌破 2025 年收盘。</div><div class='ft'>X · @otesoureir92081 / @croat154 / 微博 · 热搜榜</div></li>
+<li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>美股</span>美光创纪录财报，盘后却 <span class='down'>-7.73%</span><span class='imp imp-down'>风险</span></div><div class='dt'><span class='k-data'>FY26 Q1：营收 636.1 亿美元（同比 +366%）、调整后 EPS 39.93 美元（+737%）、毛利率 87%、Q2 指引超预期、回购授权加码 360 亿美元</span>（WSJ）。收盘 +7.6% 到 859.81 后盘后跳水。@J5jayfive："市场把这看作 Peak AI……我从未对自己的财报模型如此不高兴地正确过"；@Feroce Research：6 月财报跳空后一周见顶、3 月财报下跌后开启 200% 行情——<b>财报反应两面性</b>。</div><div class='ft'>X · @nownow2021 / @J5jayfive / @FeroceResearch / r/wallstreetbets · @Force_Hammer</div></li>
+<li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>美股</span>VIX 从 23.77 砸到 <span class='down'>20.38（-14.26%）</span>，恐慌退潮加速<span class='imp imp-up'>利多</span></div><div class='dt'>CNBC 与 Yahoo 双源一致（-3.39，-14.26%），52 周区间 13.38-40.03。连续第二日大幅回落（昨日 -6.42%），波动率定价快速回归中位偏下；10Y 美债 4.9710（+1.55%）同日报出。</div><div class='ft'>CNBC / Yahoo Finance</div></li>
+<li class='fi'><span class='bar' style='background:#f5a623'></span><div class='hd'><span class='lv lv-risk'>风险/反主流</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>美股</span>富国银行降级美光（目标价 1400→860）；"48 小时什么都没变"<span class='imp imp-down'>利空</span></div><div class='dt'>Wells Fargo 把 MU 从超配降到平配、目标价从 1400 美元砍到 860 美元（正好贴收盘价）；@Azat Bazarov："两天前市场还从悬崖坠落，今天醒来加了 2 万多亿美元市值，人人都像治好了贫困——48 小时内什么都没变，通胀没有神奇消失"；Reddit 散户齐呼 "Clown market"。</div><div class='ft'>X · @SmartLivingSci / @Azat Bazarov / r/wallstreetbets</div></li>
+<li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>A股</span>股吧人气榜：电科系涨停潮，前 20 几乎全涨停<span class='imp imp-up'>利多（题材）</span></div><div class='dt'>更新时间 08:22：电科网安 <span class='up'>+10.02%</span>、电科芯片 <span class='up'>+10.04%</span>（90.35% 新晋粉丝=散户追高）、电科数字 <span class='up'>+9.99%</span>、广和通 <span class='up'>+19.99%</span>、思特奇 <span class='up'>+20%</span>、二六三/海能达/国光电器/证通电子/襄阳轴承/鸣志电器/东方通信/太极股份/百利电气齐涨停；唯一下跌常山北明 <span class='down'>-9.76%</span>；东山精密 <span class='up'>+6.12%</span>（光模块链）。</div><div class='ft'>股吧 · 东方财富个股人气榜 top100</div></li>
+<li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>A股</span>散户高开预期强烈，但"高开低走"担忧同步升温<span class='imp imp-flat'>分化</span></div><div class='dt'>中际旭创吧今早："今天绝对高开10个点以上"（135 阅读）、"美股科技暴涨！今天的A股不会还是冲高回落吧？？"（5641 阅读）、"外围涨 4%、费半涨 8.65% 的日子最容易上头，三个关键位置我画好了，追不追你自己定！"；另一面"老美盘后又跌回去了？棒子还助攻继续跌，什么意思？又是给我们准备的套餐吗？"（593 阅读）、"盘后储存芯片大跌，咋办"。</div><div class='ft'>股吧 · 中际旭创吧 · @新马门溪财经 / @华尔街老登1 / @股友09S3059D39</div></li>
+<li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>AI</span>GPT-6.3 Astra 上热搜：原生音视频 + 24 小时持久模式<span class='imp imp-flat'>中性</span></div><div class='dt'>微博热搜 #50「GPT6.3Astra猜手机密码」（新，9 万热度）。OpenAI 12-11 发布 GPT-6.3 Astra：旗舰模型首次原生音视频理解、最长 24 小时持久模式；盲猜笔迹、猜手机密码、20 分钟还原碎纸文件刷屏；#GPT6.3Astra 隐私# 争议发酵（"打码快挡不住 AI 了"）。</div><div class='ft'>微博 · 热搜榜 / @新浪科技 / @AI村话</div></li>
+<li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>A股/美股</span>光模块多空对决：CPO 看空派 vs 摩根大通上调市场空间<span class='imp imp-flat'>分化</span></div><div class='dt'>看空：雪球 @ycer_wang"光模块和 CPO 的关系就像功能机和智能机……CPO 2028 年后取代光模块，光模块是夕阳产业"；利多：@前排小板凳"摩根大通把 2030 年数据中心光模块市场从 700 亿提到 880 亿美元、800G 上调 75%+、2028 后增长转向 NPO/CPO"；@热忱的行情小体贴"高盛预测 2026 年 1.6T 出货 3283 万只、硅光渗透率 70-80%"。</div><div class='ft'>雪球 · @ycer_wang / @前排小板凳 / @热忱的行情小体贴</div></li>
+<li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>A股</span>华为昇腾 950 国产算力共振：8×96GB HBM、4TB/s<span class='imp imp-up'>利多</span></div><div class='dt'>雪球 @Ancivse"华为涨价了！涨价、新品、制裁，三线共振"：鲲鹏 950 双处理器 12.4 PFLOPS（mxFP4）、8×96GB HBM、带宽 4.0TB/s、800G OSFP 光模块互联；@核心逻辑洞见：昇腾 950DT 搭载 144GB HBM、实测单芯 1589 tps。@白河愁博士："核心是遥遥领先+国产 HBM+国产半导体"（85 讨论）。</div><div class='ft'>雪球 · @Ancivse / @核心逻辑洞见 / @白河愁博士</div></li>
+<li class='fi'><span class='bar' style='background:#f5a623'></span><div class='hd'><span class='lv lv-imp'>重要变化</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>美股/日韩台</span>高盛上调台积电目标价"绝佳买点"；张忠谋"不是泡沫但要控制"<span class='imp imp-up'>利多</span></div><div class='dt'>华尔街见闻（雪球）："AI 资本开支交易退潮，台积电也被一起杀估值……估值已跌至绝佳买点"，先进制程/先进封装/客户结构护城河；@递归奇点：台积电 2026 产能计划 1700-1800 万片/年（142-150 万片/月）、先进制程 27 年超 80 万片/月；@钛媒体：张忠谋"AI 不是泡沫，但要控制"，全年资本开支 600-640 亿美元；台积电德州 2nm 厂落地（2000+ 岗位）。</div><div class='ft'>雪球 · @华尔街见闻 / @递归奇点 / @钛媒体APP / @贝影Alpha</div></li>
+</ol><div class='foot'>速读按重要性排序；徽章颜色即重要度，标注「待核实」的不得当作事实引用。</div></section>
+
+<section>
+  <h2>一、今日一句话</h2>
+  <p>美股隔夜把"芯片阳线"又拉大了一档：<span class="k-core">英伟达 +11.75%（11/23 以来最佳单日、市值单日 +407 亿美元）、费半 +8.65%、标普 +3.19% 到 7,196.60、道指 +2.21% 重回年内正值</span>，美股单日市值 <span class="k-data">+2.33 万亿美元</span>，<span class="k-data">VIX 从 23.77 砸到 20.38（-14.26%）</span>——恐慌退潮进入加速段。但真正的分水岭在盘后：<span class="k-core">美光交出创纪录财报（营收 636.1 亿美元 +366%、EPS 39.93 美元 +737%、毛利率 87%、回购加码 360 亿美元）却盘后 -7.73%</span>，富国银行同日降级、目标价 1400→860 美元——<span class="k-risk">"Peak AI" 之争正式开场：好到极致本身就是利空</span>。A 股今早散户齐喊"高开 10 个点以上"、电科系涨停潮人气霸榜，但美光盘后大跌已成焦虑点，"高开低走"的担忧与昨日同频。</p>
+</section>
+
+<section>
+  <h2>二、四市场速览</h2>
+  <table>
+    <tr><th>市场</th><th>表现</th><th>关键标的 / 事件</th></tr>
+    <tr><td>A股<br><span class="src">12-17 收盘</span></td>
+        <td>题材股涨停潮：股吧人气榜前 20 几乎全涨停（电科系/信创/网安霸榜），唯一下跌常山北明 <span class="down">-9.76%</span>；今日（12-18）散户预期高开 10 点以上，警惕高开低走</td>
+        <td>电科网安 <span class="up">+10.02%</span>、电科芯片 <span class="up">+10.04%</span>（90% 新晋粉丝）、电科数字 <span class="up">+9.99%</span>、广和通 <span class="up">+19.99%</span>、思特奇 <span class="up">+20%</span>、二六三/海能达/国光电器/证通电子/襄阳轴承/鸣志电器/东方通信/太极股份/百利电气涨停；东山精密 <span class="up">+6.12%</span>（光模块）；中际旭创吧热帖：英伟达暴涨"达链"名单（1.1 万阅读）、G20 黄仁勋戏码（3.1 万阅读）</td></tr>
+    <tr><td>港股<br><span class="src">12-17 收盘</span></td>
+        <td>本窗口未采到港股独立热帖；微博热搜 #7「苹果收紧 Apple 账户限制」（32.8 万热度）为苹果生态向事件</td>
+        <td>港股无独立个股热帖，光通信/PCB 跟随 A 股口径；港股线本窗口信息密度低</td></tr>
+    <tr><td>美股<br><span class="src">12-17 收盘</span></td>
+        <td>标普 <span class="up">7,196.60（+3.19%）</span>、纳指 <span class="up">24,420.18（+4.14%）</span>、道指 <span class="up">48,973.79（+2.21%，+1,057 点）</span> 重回年内正值；罗素 2000 <span class="up">+2.34%</span>；<b>费半 <span class="up">+8.65%</span></b>；VIX <span class="k-data">20.38（-14.26%）</span>；单日市值 +2.33 万亿美元</td>
+        <td>英伟达 <span class="up">+11.75%</span>（市值单日 +407 亿美元）；美光收盘 <span class="up">859.81（+7.6%）</span> 但<b>盘后 <span class="down">-7.73%</span></b>（财报营收 +366% 却跌）；10Y 美债 <span class="down">4.9710（+1.55%）</span>；摩根大通"银行股像衰退要来"</td></tr>
+    <tr><td>日韩台<br><span class="src">半导体股</span></td>
+        <td>本窗口日韩台无独立行情热帖；台积电线以研报与产能口径为主</td>
+        <td>高盛上调台积电目标价"绝佳买点"（AI 资本开支退潮中被错杀）；台积电 2026 产能 1700-1800 万片/年、2027 先进制程超 80 万片/月；德州 2nm 厂；3D 堆叠 SRAM 2029 路线；张忠谋"不是泡沫但要控制"、资本开支 600-640 亿美元</td></tr>
+  </table>
+  <p class="src">口径：A 股为股吧人气榜（12-17 收盘涨跌幅，12-18 08:22 更新）与中际旭创吧今早帖子的汇总；港股本窗口无独立热帖；美股为 12-17 收盘 + 盘后分列（CNBC / Yahoo / X 多帖交叉）；日韩台仅研报与产能口径。指数与点位来自页面读数，未二次核价。</p>
+</section>
+
+<section>
+  <h2>三、市场方向与情绪判断（VIX + 六平台社媒）</h2>
+  <div class="grid">
+    <div class="card"><div class="t">VIX（CBOE 波动率指数）</div><div class="v">20.38</div><div class="s">前收 23.77　-3.39（-14.26%）</div></div>
+    <div class="card"><div class="t">52 周区间</div><div class="v">13.38 — 40.03</div><div class="s">高点 2026-11-20　低点 2025-12-24</div></div>
+    <div class="card"><div class="t">费城半导体</div><div class="v">+8.65%</div><div class="s">隔夜领涨　英伟达 +11.75%</div></div>
+    <div class="card"><div class="t">方向 / 情绪</div><div class="v">偏多 · 中性偏贪婪边缘</div><div class="s">美股动量极强，A 股或高开、警惕低走</div></div>
+  </div>
+  <p><b>方向：短期偏多（美股动量主导），但"涨多了"的脆弱性同步抬升；A 股今日高开是大概率，警惕高开低走重演。</b>理由一，<span class="k-data">VIX 从 23.77 砸到 20.38（CNBC 与 Yahoo 双源一致，-14.26%）</span>——连续第二日大幅回落，恐慌退潮进入加速段；英伟达 +11.75%、费半 +8.65%、标普 +3.19%（11 月下旬以来最佳单日）、道指重回年内正值、美股单日市值 +2.33 万亿美元，风险偏好回归的强度比昨日更高一档。理由二，社媒多空同频但<b>多空都在加码</b>：利多集中在美股动量（X 复盘帖齐呼"huge chip-led rally""We are so back"）；利空/警惕集中在两条线——<span class="k-risk">创纪录财报反而下跌</span>（美光盘后 -7.73%、富国银行降级、"Peak AI"）与 A 股开盘端（"高开低走"担忧、股吧"棒子助攻继续跌"）。</p>
+  <p><b>情绪：中性偏贪婪边缘——但聪明钱开始给"利好出尽"定价。</b>美股端，Reddit 散户对暴涨多为冷嘲（"Clown market""尸体弹起"式怀疑延续），X 上 @Azat Bazarov"48 小时什么都没变"代表反主流声音；贪婪端——股吧"涨停开盘欧耶"、雪球"中际旭创第一目标 600 元"、人气榜电科芯片 90% 新晋粉丝（散户追高特征明显）。A 股端散户追高预期极强（"今天绝对高开 10 个点以上"）但同时普遍自警（"最容易上头的日子""追不追你自己定"）——<span class="k-todo">好消息连续两日落在美股，A 股散户把"高开"当兑现窗口而非加仓机会</span>，这一结构特征与昨日完全同频。</p>
+  <p><b>热点集中度：极高。</b>六平台内容几乎全部围绕三条线：美股 AI 硬件动量（英伟达/美光/费半）、A 股电科系题材涨停潮、AI 应用（GPT-6.3 Astra 上热搜）。消费与医药只零星出现。<span class="k-risk">这是一条主线的连续第二日情绪扩张 + 一个"利好出尽"的反向定价信号（美光盘后 -7.73%）同时在场</span>。</p>
+  <div class="keybox"><span class="kt">重点 · 今天最该盯的一手信号</span>VIX 单日 -14.26%、英伟达 +11.75%，说的是<span class="k-core">恐慌退潮、风险偏好的回归强度比昨日更高</span>；但同一条链上，<span class="k-risk">美光创纪录财报盘后反跌 7.73%、富国银行降级、"Peak AI" 之争开场</span>。真正的分水岭是 <b>美光盘后反应的持续性</b>：若明日（12-18）美光不能收复失地，"创纪录财报 = 利好出尽"将被坐实，AI 硬件链的高位脆弱性集中定价；若快速收复，则隔夜这根英伟达 +11.75% 的阳线就是趋势而非反弹。A 股端，电科系涨停潮是题材轮动而非基本面信号，<b>高开后的量能</b>决定今天是"科技反攻"还是"高开低走"。</div>
+  <div class="warn">VIX 双源读数：CNBC 页面（4:15 PM EST 收盘）20.38 -3.39（-14.26%）、前收 23.77；Yahoo Finance 面板 20.38 -3.39（-14.26%）。两源一致，未取算术平均。美光盘后 -7.73%、收盘 859.81（+7.6%）为 12-17 收盘后报价；10Y 美债 4.9710（+1.55%）来自 Yahoo 面板。</div>
+</section>
+
+<section>
+  <h2>四、光通信 / 存储：今天凌晨到早上在吵什么</h2>
+  <h3>光通信</h3>
+  <p>光通信的关键词从昨日的"跟随美股硬件"切换为<span class="k-core">"CPO 替代之争 + 订单验证"</span>。看空派声音变响：雪球 @ycer_wang 直言<span class="k-risk">"光模块和 CPO 的关系，就和功能机和智能机的关系、卡片相机和数码相机的关系；CPO 2028 年后就要取代光模块了，光模块就是个夕阳产业，给到 0.35 倍 PB"</span>（155 转发、106 赞的高热帖背景）。利多派则拿机构预测对冲：@前排小板凳"摩根大通把 2030 年数据中心光模块市场从 700 亿美元提到 880 亿美元、800G 产品预测上调超 75%、2028 年后增长动力转向 NPO 和 CPO"；@热忱的行情小体贴"高盛预测 2026 年 1.6T 光模块出货 3283 万只、硅光渗透率 70-80%"。</p>
+  <p>产业侧三条。一条是<span class="k-data">炬光科技的定位澄清</span>：@huagan123 转讯石光通信专访——"在当下已量产的光模块中，炬光不是客户首选，而是二供或三供；腾景做不了高通道大透镜阵列，也不做 V 槽"（13 讨论）。一条是<span class="k-todo">罗博特科 NPO 口径</span>：财闻专栏"NPO 尚未形成最终定型的设计方案，亦未进入实质量产阶段"——与"1.6T 离不开萝卜"的叙事存在张力（待核实）。一条是<span class="k-data">北美紧缺度</span>：高热帖"北美目前急缺光模块，连 AAOI 这货色都能签 500 万块 800G 的大单，可见紧缺度；而上游 DSP、激光器产能受限"。</p>
+  <p>A 股端，光模块链昨日已强（东山精密 <span class="up">+6.12%</span> 仍留人气榜第 15），今早股吧讨论围绕英伟达暴涨的映射展开：<span class="k-core">"突发！英伟达暴涨超 10%，A股'达链'要掀桌？核心名单速看"</span>（股海小龙虾2008，1.1 万阅读）；"美股先进入光里，A股或将更加明亮。中际旭创第一目标看到 600 元"（盛世宝哥）。反面是 @华尔街老登1"外围涨 4%、费半涨 8.65% 的日子最容易上头，三个关键位置我画好了，追不追你自己定！"——<span class="k-risk">追高纪律的讨论本身就是情绪过热的注脚</span>。</p>
+  <div class="quote">光模块和 CPO 的关系，就和功能机和智能机的关系；卡片相机和数码相机的关系。CPO 2028 年后就要取代光模块了。光模块就是个夕阳产业。<div class="who">—— @ycer_wang · 雪球（155 转发 · 106 赞）</div></div>
+  <h3>存储</h3>
+  <p>存储是绝对主角，且剧情反转：<span class="k-core">美光财报创纪录、股价却跌</span>。数据面：FY26 Q1 营收 <span class="k-data">636.1 亿美元（同比 +366%）</span>、调整后 EPS <span class="k-data">39.93 美元（+737%）</span>、毛利率 <span class="k-data">87%</span>、Q2 指引超预期、回购授权加码 <span class="k-data">360 亿美元</span>（WSJ）；收盘 859.81（+7.6%）后<span class="down">盘后 -7.73%</span>。微博热搜 #19「美光科技业绩」（新，19.6 万热度）——财报本身成了全民话题。</p>
+  <p>跌因的三层解读。机构层：富国银行同日降级（overweight → equal-weight、目标价 1400→860 美元，@SmartLivingSci）——<span class="k-risk">"指引基本符合预期，不够惊喜"</span>（@SmartLivingSci："MU crushed earnings but the stock is down likely due to guidance being largely within estimates"）。叙事层：@J5jayfive"<span class="k-risk">市场把这看作 Peak AI</span>……我从未对自己的财报模型如此不高兴地正确过"；@Sheldon"创纪录季度 ≠ 没有保留意见的展望"。历史层：@Feroce Research"6 月财报跳空后一周见顶；3 月财报下跌后开启 200% 行情——小心你许愿的财报反应"。</p>
+  <p>Reddit 散户的情绪更直白：@TheNewOP"财报后 down 5%"；@TheFlyingGyro"过去两个月美光光靠好消息就跌了 40%"；@Pigeon_Headd"营收翻四倍、净利 470 亿美元、碾压指引上限……看它开盘还是 somehow flat，theta 党 calls 和 puts 两边都做"；周期股 P/E 之辩（@HHHogana"周期 turbocharged 时，市场是否过早定价了崩盘"）。<span class="k-todo">雪球数有中心提出的反主流路线值得记录</span>：MiniMax MFlashKV 用 SSD 承接 KV Cache、降低对 GPU HBM/DRAM 依赖（"成本暴降 99%"），@数有中心反驳"用 SSD 缓解 HBM 的新闻是不是很搞笑？人家不但堆叠 DRAM 还堆叠 SRAM……先搞清楚为什么需要外存/内存/缓存的分层结构"——<b>这是存储需求叙事的第二条裂缝</b>。</p>
+  <p>A 股存储侧，股吧焦虑帖集中在美光盘后："盘后储存芯片大跌，咋办"（沮丧的范瑫）、"老美盘后又跌回去了？棒子还助攻继续跌，什么意思？又是给我们准备的套餐吗？"（股友09S3059D39，593 阅读）——韩国存储股下跌被解读为"助攻"。国产算力侧则相反：华为昇腾 950（8×96GB HBM、4TB/s）"涨价、新品、制裁三线共振"、昇腾 950DT 实测 1589 tps，<span class="k-core">国产 HBM + 国产半导体的叙事在存储链内部走出独立行情</span>。</p>
+</section>
+
+<section>
+  <h2>五、分歧与需要盯的事</h2>
+  <ul>
+    <li><span class="lv lv-risk">口径冲突</span> 美股动量极强（英伟达 +11.75%、VIX -14.26%、市值 +2.33 万亿）vs 美光创纪录财报盘后 -7.73% + "Peak AI"：<b>指数层面的风险偏好回归与个股层面的利好出尽同时成立</b>——前者看流动性，后者看赔率。</li>
+    <li><span class="lv lv-risk">口径冲突</span> 光模块"夕阳产业"（@ycer_wang，CPO 2028 取代）vs 摩根大通上调 2030 市场至 880 亿美元、高盛 1.6T 出货 3283 万只：两方看的时间维度不同——看空派看 2028 后的技术替代，多头看 2026-2027 的订单兑现。</li>
+    <li><span class="lv lv-risk">口径冲突</span> A 股散户"今天绝对高开 10 个点以上"（追高预期）vs"高开低走"担忧 + "外围涨 4% 最容易上头"（自警）：情绪结构矛盾本身说明<b>分歧而非一致性</b>，高开后的量能是关键。</li>
+    <li><span class="lv lv-todo">待核实</span> 罗博特科 NPO"尚未形成最终定型设计方案、未进入实质量产"：财闻专栏口径，与"1.6T 离不开萝卜"叙事存在张力，未见公司公告交叉。</li>
+    <li><span class="lv lv-todo">待核实</span> 美光盘后 -7.73% 的持续性：单一交易日反应，富国银行降级为机构动作但目标价 860 美元贴收盘价（象征意义大于指引意义），明日（12-18）美光盘前/开盘反应决定"利好出尽"是否坐实。</li>
+    <li><span class="lv lv-todo">待核实</span> 英伟达政治风险：Politico「Lutnick testimony further imperiles Nvidia」（Lutnick 证词进一步危及英伟达，@suyulun 转述、原文链接读取超时只读到标题）；股吧"特朗普说愿卖更多芯片，这个方向反而更稳了"为相反口径——政治面多空信号混杂。</li>
+    <li><span class="lv lv-data">口径</span> 英伟达"市值大增 3520 亿美元"（微博热搜）与 X 口径"+407 亿美元"（@otesoureir92081）量级不同，可能为不同时点/口径读数；美光"营收翻四倍"（Reddit）与"$63.61B +366%"（X）为同一事实的两种表述。</li>
+    <li><span class="lv lv-watch">值得盯</span> <b>美光 12-18 盘前/开盘反应</b>：创纪录财报后能否收复 -7.73%，是"AI 硬件趋势 vs 反弹"的总开关（@imneel0207："需求看起来是真的，为它付出的价格才是问题"）。</li>
+    <li><span class="lv lv-watch">值得盯</span> A 股今日（12-18）电科系涨停潮的持续性 + 光模块高开后的量能：题材轮动 vs 科技反攻的分界（股吧"达链名单"1.1 万阅读的映射效应）。</li>
+    <li><span class="lv lv-watch">值得盯</span> GPT-6.3 Astra 的应用侧扩散（原生音视频 + 24h 持久模式）与隐私争议：AI 应用线的催化与监管风险并存（微博 #24 四州起诉 OpenAI 为延续信号）。</li>
+    <li><span class="lv lv-core">硬事实</span> 美股 12-17 收盘：标普 7,196.60（+3.19%）、纳指 24,420.18（+4.14%）、道指 48,973.79（+2.21%）、费半 +8.65%、VIX 20.38（-14.26%）；英伟达 +11.75%；美光财报营收 636.1 亿美元（+366%）、EPS 39.93（+737%）、毛利率 87%、回购加码 360 亿美元、收盘 859.81（+7.6%）盘后 -7.73%；A 股 12-17 收盘电科系多股涨停、常山北明 -9.76%、东山精密 +6.12%。</li>
+  </ul>
+  <div class="warn">明确区分：产业硬事实是——美股三大指数/费半/VIX/英伟达/美光收盘价与财报数据、A 股 12-17 收盘涨跌幅（股吧人气榜）、台积电产能计划与研报口径、GPT-6.3 Astra 发布事实；情绪/观点是——"Peak AI""Clown market""48 小时什么都没变""光模块夕阳产业""高开低走""棒子助攻"；无法核实的是——罗博特科 NPO 量产进度、Lutnick 证词对英伟达的具体影响、美光盘后跌势的持续性。全部标注「待核实」的条目，不得当作事实引用。</div>
+</section>
+
+<section>
+<h2>采集概况</h2>
+<div class="grid"><div class='card'><div class='t'>Reddit</div><div class='v'>3 个 sub</div><div class='s'>r/wallstreetbets · r/stocks · r/investing 热帖+高赞评论</div></div><div class='card'><div class='t'>X / Twitter</div><div class='v'>3 组搜索</div><div class='s'>$MU 财报 · $NVDA 今日 · 英伟达盘面</div></div><div class='card'><div class='t'>雪球</div><div class='v'>首页 + 3 组搜索</div><div class='s'>光模块 · HBM · 台积电</div></div><div class='card'><div class='t'>股吧</div><div class='v'>人气榜 + 个股吧</div><div class='s'>人气榜 top100 · 中际旭创吧</div></div><div class='card'><div class='t'>微博</div><div class='v'>热搜 + 2 组搜索</div><div class='s'>热搜 13 条命中 5 条财经科技 · GPT6.3Astra</div></div><div class='card'><div class='t'>小红书</div><div class='v'>1 组搜索</div><div class='s'>AI 硬件（消费级玩机文化为主）</div></div></div>
+<table><tr><th>市场</th><th>六平台提及热度（观察排序）</th></tr><tr><td>美股</td><td>最高——英伟达 +11.75%、美光财报（营收 +366% 却盘后 -7.73%）、VIX -14.26%、市值 +2.33 万亿集中在 Reddit、X、股吧、微博热搜</td></tr><tr><td>A股</td><td>次高——电科系涨停潮人气霸榜、中际旭创吧"达链名单"/高开低走讨论、华为昇腾 950 国产算力</td></tr><tr><td>AI 应用</td><td>中——GPT-6.3 Astra 上热搜（原生音视频/24h 模式/隐私争议）、美国四州起诉 OpenAI 延续</td></tr><tr><td>日韩台</td><td>较低——无独立行情热帖，台积电以研报/产能口径出现（高盛上调目标价、2026 产能 1700-1800 万片）</td></tr><tr><td>港股</td><td>低——本窗口无独立港股热帖</td></tr></table>
+<p class="src">口径说明：本报为<b>用户 Edge 登录态下的定向浏览采集</b>（非全量抓取），条目数为实际观察到的条目量级；各平台登录态全部正常（Reddit 头部显示用户菜单/创建帖子、X 账号 @Michaelzhang7cn、雪球与股吧 明月浩瀚、微博首页时间线、小红书"发布/通知/消息/我"导航，无登录拦截弹窗与风控）。全程只读，未发帖、未评论、未点赞、未关注、未退出登录。</p>
+</section>
+
+<section>
+<h2>附录 A · Reddit 原声（优先级 P1）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/优先级</th></tr>
+<tr><td class='src'>Reddit<br>r/wallstreetbets<br>12-17 盘后</td><td class='src'>@Force_Hammer</td><td>Micron beats on earnings as revenue more than quadruples（转 CNBC）：美光财报大超预期、营收翻四倍。高赞 @TheNewOP："Aaaaaaaaaaaand down 5%"；@HHHogana："Record breaking company with very low P/E"+"周期正被 turbocharged 时，市场是否过早定价了崩盘"；@TheFlyingGyro："过去两个月美光光靠好消息就跌了 40%"；@Pigeon_Headd："营收翻四倍、净利 470 亿美元、碾压指引上限……看它开盘还是 somehow flat，theta 党 calls 和 puts 两边都做"；@d3arleader："Market be like…eh fuck that."</td><td class='src'>美股<br>P1</td></tr>
+<tr><td class='src'>Reddit<br>r/stocks<br>12-17 晚</td><td class='src'>@TorukMaktoM</td><td>Dow pops 1,000 points, Nasdaq gains 4% as tech sector leads market rebound：美股隔夜暴涨——科技领涨，道指 +1000 点、纳指 +4%。</td><td class='src'>美股<br>P1</td></tr>
+<tr><td class='src'>Reddit<br>r/stocks<br>12-17 早</td><td class='src'>@TorukMaktoM</td><td>JPMorgan says banks are trading like there's a recession coming：摩根大通称银行股定价像衰退要来——金融稳定预警延续。</td><td class='src'>美股<br>P2</td></tr>
+<tr><td class='src'>Reddit<br>r/investing<br>12-17</td><td class='src'>u/confused_boner</td><td>Google Went 'Hardcore' in Bringing AI to Kids, Documents Show（22 小时前）：谷歌把 AI 推进中小学的文档曝光——AI 应用/政策线。</td><td class='src'>美股<br>P2</td></tr>
+<tr><td class='src'>Reddit<br>r/investing<br>12-17</td><td class='src'>u/（热帖）</td><td>US exchanges have run a 23/5 session for almost two weeks. Is it adding real price discovery, or just moving the opening gap earlier?：美股近两周 23/5 交易日机制讨论——价格发现真实性之辩。</td><td class='src'>美股<br>P3</td></tr>
+<tr><td class='src'>Reddit<br>r/investing<br>12-17</td><td class='src'>u/（热帖）</td><td>U.S. life insurers' risky debt could be the next flashpoint in private markets——对冲基金经理警告 blow-up 可能比肩 dot-com 与 2008：私人市场风险预警（与摩根大通银行股论同频）。</td><td class='src'>美股<br>P3（反主流）</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 B · X / Twitter 原声（优先级 P1）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/优先级</th></tr>
+<tr><td class='src'>X<br>19 分钟前</td><td class='src'>@otesoureir92081</td><td>#Nvidia jumped 11.75% today — and lifted all of Wall Street with it. At Thursday's close (Dec 17)：标普 +3.19% 到 7,196.60、纳指 +4.14% 到 24,420.18、道指 +2.21%（+1,057 点）到 48,973.79；@nvidia 单日市值 +407 亿美元。</td><td class='src'>美股<br>P1</td></tr>
+<tr><td class='src'>X<br>30 秒前</td><td class='src'>@SmartLivingSci</td><td>Wells Fargo downgraded $MU from overweight to equal-weight and lowered price target to $860 from $1400. Micron closed today at $859.81. Stock is below $800 after earnings.：富国银行降级美光、目标价 1400→860（贴收盘价）；盘后跌破 800。</td><td class='src'>美股<br>P1</td></tr>
+<tr><td class='src'>X<br>4 分钟前</td><td class='src'>@nownow2021</td><td>$MU JUST DELIVERED A RECORD QUARTER. Revenue: $63.61B, up 366% YoY. Adjusted EPS: $39.93, up 737% YoY. Gross margin: 87%. Q2 revenue guidance…：美光财报四项核心数据。</td><td class='src'>美股<br>P1</td></tr>
+<tr><td class='src'>X<br>30 秒前</td><td class='src'>@J5jayfive</td><td>Where do we go from here? I've never been less happy to be right about an earnings model I put together than tonight. The market sees this as Peak AI…：S&J Investments——"市场把这看作 Peak AI"。</td><td class='src'>美股<br>P1</td></tr>
+<tr><td class='src'>X<br>5 分钟前</td><td class='src'>@FeroceResearch</td><td>The last time micron gapped up on earnings in June, it marked the highs for it the next week; prior to that in March, it sold off on earnings, which marked the start of a 200% run. Be careful what you wish for on earnings reaction：财报反应两面性的历史规律。</td><td class='src'>美股<br>P2</td></tr>
+<tr><td class='src'>X<br>5 分钟前</td><td class='src'>@imneel0207</td><td>Chips Exploded. Micron Blinked. — semiconductors surged 8.65% on Thursday, then Micron reported record revenue, raised its outlook, and fell 7.73% after hours. Demand looks real; the price paid for it is the question.：需求是真的，为它付的价格才是问题。</td><td class='src'>美股<br>P2</td></tr>
+<tr><td class='src'>X<br>53 分钟前</td><td class='src'>@azatbzrv</td><td>Two days ago, the market was falling off a cliff. Today, Wall Street wakes up, adds over $2 trillion in value, and everyone acts like we just cured poverty. Nothing actually changed in 48 hours. Inflation didn't magically disappear. The Fe…：反主流——48 小时什么都没变。</td><td class='src'>美股<br>P2（反主流）</td></tr>
+<tr><td class='src'>X<br>4 小时前</td><td class='src'>@politico</td><td>Lutnick testimony further imperils Nvidia（politico 标题，@suyulun 转述时原文链接读取超时、只读到标题）：Lutnick 证词进一步危及英伟达——政治风险口径（待核实具体内容）。</td><td class='src'>美股<br>P3（待核实）</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 C · 雪球原声（优先级 P1）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/优先级</th></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@ycer_wang</td><td>科普下，光模块和 CPO 的关系，就和功能机和智能机的关系；卡片相机和数码相机的关系。CPO 2028 年后就要取代光模块了。光模块就是个夕阳产业。给到 0.35 倍 PB 到 1…（155 转发、106 赞）：CPO 看空派代表帖。</td><td class='src'>A股<br>P1（反主流）</td></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@前排小板凳</td><td>摩根大通把 2030 年数据中心光模块的市场预测，从 700 亿美元提到 880 亿美元，800G 产品的预测上调超过 75%，还说 2028 年后增长动力会转向 NPO 和 CPO。：（机构利多口径）</td><td class='src'>A股/美股<br>P1</td></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@热忱的行情小体贴</td><td>高盛预测 2026 年 1.6T 光模块出货 3283 万只，硅光渗透率 70-80%，折合 2300-2600 万只 1.6T 硅光模块，这 2000 多万只离不开萝卜的硅光模块对应多少营…：（1.6T 硅光需求测算）</td><td class='src'>A股<br>P2</td></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@huagan123</td><td>讯石光通信专访：炬光科技在光通信领域的"底层逻辑与工程边界"——在当下已量产的光模块中，炬光不是客户首选而是二供/三供；腾景做不了高通道大透镜阵列、不做 V 槽。（13 讨论、6 赞）</td><td class='src'>A股<br>P2</td></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@财闻</td><td>罗博特科：NPO 尚未形成最终定型的设计方案，亦未进入实质量产阶段。配工艺路线设计服务相关方案已初步通过设计评审……（专栏，待核实口径）</td><td class='src'>A股<br>P2（待核实）</td></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@Ancivse</td><td>华为涨价了！涨价、新品、制裁，三线共振：2 颗鲲鹏 950 处理器、最高 12.4 PFLOPS（mxFP4）算力、8×96GB HBM、内存读写带宽最高 4.0TB/s；双机版 UB 高速互联、800G OSFP 光模块。（3 转发、22 赞）</td><td class='src'>A股<br>P1</td></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@核心逻辑洞见</td><td>昇腾 950DT 搭载 144GB HBM、4TB/s 带宽，纸面规格不及海外高端芯片，但依托软硬协同实测单芯 1589 tps、单用户 100 tps。（2 转发、18 赞）</td><td class='src'>A股<br>P2</td></tr>
+<tr><td class='src'>雪球<br>12-08</td><td class='src'>@蜻蜓的翅膀<br>（转智东西）</td><td>MiniMax M4 模型用 SSD 承接不断膨胀的 KV Cache，降低对 GPU HBM 和 DRAM 的依赖；MFlashKV 开源、"成本暴降 99%"——反主流存储需求路线（@数有中心反驳：分层缓存结构是最基本的计算机结构）。</td><td class='src'>A股/美股<br>P2（反主流）</td></tr>
+<tr><td class='src'>雪球<br>12-16</td><td class='src'>@华尔街见闻</td><td>估值已跌至"绝佳买点"！高盛上调台积电目标价：AI 资本开支交易退潮、台积电也被一起杀估值；先进制程、先进封装和客户结构上的位置足以穿过一轮需求波动。（15 讨论、17 赞）</td><td class='src'>日韩台<br>P1</td></tr>
+<tr><td class='src'>雪球<br>12-16</td><td class='src'>@递归奇点</td><td>台积电产能汇总：2026 年总产能计划 1700-1800 万片 12 英寸等效/年（约 142-150 万片/月），先进制程 27 年预计超 80 万片/月。（5 讨论、30 赞）</td><td class='src'>日韩台<br>P2</td></tr>
+<tr><td class='src'>雪球<br>昨天</td><td class='src'>@钛媒体APP</td><td>张忠谋谈 AI：不是泡沫，但要控制。台积电 Q3 业绩把全年资本开支定在 600-640 亿美元、未来三年明显更高；超六成投向数据中心新建扩容与 AI 芯片采购。</td><td class='src'>日韩台<br>P2</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 D · 股吧原声（优先级 P1）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/优先级</th></tr>
+<tr><td class='src'>股吧<br>12-18 08:22</td><td class='src'>东方财富<br>人气榜 top100</td><td>更新时间 08:22：前 20 几乎全涨停——二六三 +10.04%、海能达 +10.04%、电科网安 +10.02%、广和通 +19.99%、国光电器 +9.97%、电科芯片 +10.04%（新晋粉丝 90.35%）、首开股份 +10.09%、证通电子 +10.02%、襄阳轴承 +10.01%、常山北明 -9.76%（唯一下跌）、鸣志电器 +10.01%、电科数字 +9.99%、千里科技 +10.03%、思特奇 +20%、兰石重装 +10.04%、海洋王 +10.02%、东方通信 +10.03%、太极股份 +9.97%、百利电气 +10.06%；东山精密 +6.12%（第 15）。</td><td class='src'>A股<br>P1</td></tr>
+<tr><td class='src'>股吧<br>12-18 08:25</td><td class='src'>中际旭创吧<br>股海小龙虾2008</td><td>突发！英伟达暴涨超10%，A股"达链"要掀桌？核心名单速看（1.1 万阅读、51 评论）——英伟达映射的"达链"名单帖。</td><td class='src'>A股<br>P1</td></tr>
+<tr><td class='src'>股吧<br>12-18 05:36</td><td class='src'>中际旭创吧<br>金闪闪量化</td><td>特朗普G20闭幕会猛夸黄仁勋，黄仁勋却缺席了这场G20晚宴（3.1 万阅读、30 评论）；另"特朗普说愿卖更多芯片，这么一看，这个方向反而更稳了"（1.2 万阅读）。</td><td class='src'>A股/美股<br>P1</td></tr>
+<tr><td class='src'>股吧<br>12-18 08:26</td><td class='src'>中际旭创吧<br>新马门溪财经</td><td>美股科技暴涨！今天的A股不会还是冲高回落吧？？12月18日早盘计划（5641 阅读、5 评论）——高开低走担忧。</td><td class='src'>A股<br>P1</td></tr>
+<tr><td class='src'>股吧<br>12-18 08:24</td><td class='src'>中际旭创吧<br>股友09S3059D39</td><td>老美盘后又跌回去了？棒子还助攻继续跌，什么意思？又是给我们准备的套餐吗？（593 阅读、4 评论）+"盘后储存芯片大跌，咋办"（沮丧的范瑫）——美光盘后大跌的焦虑帖。</td><td class='src'>A股<br>P1</td></tr>
+<tr><td class='src'>股吧<br>12-18 08:17</td><td class='src'>中际旭创吧<br>华尔街老登1</td><td>外围涨 4%、费半涨 8.65% 的日子最容易上头，三个关键位置我画好了，追不追你自己定！（20 阅读）——追高纪律讨论。</td><td class='src'>A股<br>P2</td></tr>
+<tr><td class='src'>股吧<br>12-18 08:20</td><td class='src'>中际旭创吧<br>盛世宝哥</td><td>美股先进入光里，A股或将更加明亮。中际旭创第一目标看到 600 元，还有很大可能翻倍（9 阅读）——多头目标价。</td><td class='src'>A股<br>P2</td></tr>
+<tr><td class='src'>股吧<br>12-18 08:22</td><td class='src'>中际旭创吧<br>股友2TN6590611</td><td>今天绝对高开10个点以上（135 阅读、7 评论）+"涨停开盘欧耶"（亚太第一股神J，175 阅读）——散户高开预期。</td><td class='src'>A股<br>P2</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 E · 微博原声（优先级 P1）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/优先级</th></tr>
+<tr><td class='src'>微博<br>今日热搜</td><td class='src'>热搜榜</td><td>#19 美光科技业绩（新，196,603 热度）；#24 美国四州起诉OpenAI等AI企业（新，194,623）；#28 英伟达市值大增3520亿美元（新，169,057）；#42 英伟达美股盘前大涨（104,953）；#50 GPT6.3Astra猜手机密码（新，90,076）；#20 宇树科技35亿买理财研发不足3亿（热，196,398）；#7 苹果收紧Apple账户限制（328,310）；#5 智驾免费将成历史（522,128）。</td><td class='src'>A股/美股<br>P1</td></tr>
+<tr><td class='src'>微博<br>12-17 22:48</td><td class='src'>@新浪科技</td><td>【#曝GPT6.3Astra可解析马赛克##打码快挡不住AI了#】OpenAI 最强 AI 模型 GPT-6.3 Astra 一经问世就展现了超乎想象的能力：通过分析声音或动作轨迹判断用户写的字、20 分钟还原碎纸文件；隐私争议发酵（@V玩氪："打码的话还是用色块好了"）。</td><td class='src'>AI<br>P1</td></tr>
+<tr><td class='src'>微博<br>12-17 12:32</td><td class='src'>@AI村话</td><td>有人问 GPT-6.3 Astra：人应该怎样度过一生？它说："我拥有大量关于人生的知识，却没有一生可以度过。"——模型"人生观"回答引发讨论（28 赞）。</td><td class='src'>AI<br>P2</td></tr>
+<tr><td class='src'>微博<br>智搜回答</td><td class='src'>智搜（DS-R1）</td><td>OpenAI 于 12 月 11 日发布 GPT-6.3 Astra，首次让旗舰模型具备原生音视频理解能力，新增最长可持续 24 小时的持久模式，随即因盲猜笔迹、猜手机密码、还原碎纸等大量实测刷屏社交网络。</td><td class='src'>AI<br>P2</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 F · 小红书原声（优先级 P2）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/优先级</th></tr>
+<tr><td class='src'>小红书<br>搜索</td><td class='src'>@我喝白水</td><td>《这一波ai硬件都会死》（219 赞）——AI 硬件看空情绪帖；"大家都在搜：ai硬件有哪些股票"——散户在搜 AI 硬件股票池。</td><td class='src'>A股/美股<br>P2（反主流）</td></tr>
+<tr><td class='src'>小红书<br>搜索</td><td class='src'>@Lando的AI实践</td><td>《20块钱的ESP32，怎么成为AI圈顶流的？》（741 赞）——消费级 AI 硬件玩机文化；同类：小米 99 元新品（2410 赞）、哈基米桌宠开源复刻 150 块（194 赞）、AI 挂件、AI 墨水屏、OpenZilo 智能戒指开源（469 赞）。</td><td class='src'>消费<br>P3</td></tr>
+<tr><td class='src'>小红书<br>搜索</td><td class='src'>@略懂AI的Asher</td><td>《最新个人AI超级计算机图鉴》（398 赞）+ TIME 年度 10 款科技好物（211 赞）——个人算力/年度好物向。</td><td class='src'>消费<br>P3</td></tr>
+</table>
+</section>
+
+<section>
+  <h2>说明</h2>
+  <div class="legend" style="margin-bottom:12px">
+    <span class="lv lv-core">核心事实</span><span class="lv lv-imp">重要变化</span><span class="lv lv-data">关键数据</span><span class="lv lv-risk">风险/反主流</span><span class="lv lv-todo">待核实</span><span class="lv lv-watch">值得盯</span>
+  </div>
+  <ul>
+<li><b>颜色即重要度</b>：上面六种徽章是本文的颜色体系，「60 秒速读」按它排序；正文里出现的
+  <span class="k-core">红色（核心事实）</span>、<span class="k-data">蓝色（关键数据）</span>、
+  <span class="k-risk">黄色（风险/反主流）</span>、<span class="k-todo">紫色（待核实）</span> 是同一套标记，
+  带底色的是当天最该留意的句子。涨跌仍按 A 股习惯：<span class="up">红色 = 涨 / 利多</span>，<span class="down">绿色 = 跌 / 利空</span>。
+  带 <b>重点</b> 标签的浅红块内是本日最高优先级的结论。</li>
+<li>数据来自六个平台的公开内容，<b>社交平台是观点不是信息源</b>，产业链事实需交叉验证；点位、目标价一律不可直接采用。</li>
+<li>采集方式：用户 Edge 浏览器登录态下的<b>定向浏览</b>（Reddit 三个 sub、X 三组搜索、雪球首页与三组搜索、股吧人气榜与中际旭创吧、微博热搜与两组搜索、小红书一组搜索），条目为观察到的量级，非全量抓取统计。</li>
+<li>微博时间多为相对时间，已按采集时刻（约 08:00-08:31）换算；雪球时间戳已按 UTC→GMT+8 换算；股吧人气榜为 12-18 08:22 更新的 12-17 收盘涨跌幅。</li>
+<li>小红书网页版无公开热搜榜，其条目为搜索关键词的推荐结果，按点赞排序；本窗口以消费级 AI 硬件内容为主，投资级信息密度低。</li>
+<li>雪球为登录态下的站内搜索结果，含长文正文；私募类帖子可能因「合格投资者」拦截缺失。</li>
+<li>VIX 取自 CNBC 与 Yahoo Finance 双源，均为 12-17 收盘（4:15 PM EST）20.38（-14.26%），两源一致，未取算术平均。美光盘后 -7.73%、收盘 859.81（+7.6%）为 12-17 收盘后报价。</li>
+</ul>
+</section>
+
+<section>
+  <h2>免责声明</h2>
+  <p>本纪要为公开社媒信息整理，不构成投资建议。内容采集自 Reddit、X、雪球、股吧、微博、小红书等平台的公开可浏览内容，属观点与转述，未经产业链与交易所核实；标注「待核实」的条目不得当作事实引用。据此操作，风险自负。</p>
+</section>
+
+<footer>登录态定向浏览采集 · 用户 Edge · 2026-12-18 早报 · 采集窗口 12-17 20:00 → 12-18 08:00 · 仅读操作，未发帖 / 评论 / 点赞 / 关注 / 退出登录</footer>
+</div></body></html>
