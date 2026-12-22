@@ -46,10 +46,10 @@
   }, true);
 })();
 </script>
-<title>明月策略 · 多策略模拟看板</title>
+<title>明月行情与策略 · 多市场行情与策略看板</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23e8b64c%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23101620%27%3E%E6%98%8E%3C/text%3E%3C/svg%3E">
-<meta name="description" content="明月策略 - 多市场多策略模拟交易看板（模拟演示数据，不构成投资建议）">
-<link rel="stylesheet" href="./styles.css?v=cdbc97fd">
+<meta name="description" content="明月行情与策略 - A股行情、多策略模拟看板、策略广场、情绪周期与每日社交媒体纪要（行情数据来自同花顺，模拟净值不构成投资建议）">
+<link rel="stylesheet" href="./styles.css?v=5bbb4710">
 <script src="./vendor/echarts.min.js?v=334d8b37"></script>
 </head>
 <body>
@@ -59,18 +59,27 @@
     <div class="brand">
       <div class="logo">明</div>
       <div>
-        <h1>明月策略</h1>
-        <div class="sub">MINGYUE · MULTI-STRATEGY SIMULATOR</div>
+        <h1>明月行情与策略</h1>
+        <div class="sub">MINGYUE · MARKET &amp; STRATEGY</div>
       </div>
     </div>
     <div class="meta">
       <a class="nav-link" href="./dram.html">DRAM 持仓 →</a>
       <a class="nav-link" href="./lyte.html">LYTE 持仓 →</a>
-      <a class="nav-link" href="./notes.html">每日社交媒体纪要 →</a>
-      <div class="live"><span class="dot"></span>模拟盘 · 数据同步</div>
+      <div class="live"><span class="dot"></span>同花顺行情 · 数据同步</div>
       <div class="time" id="updTime">—</div>
     </div>
   </header>
+
+  <nav class="main-tabs" id="mainTabs">
+    <button class="mtab on" data-main="market">行情</button>
+    <button class="mtab" data-main="mingyue">明月策略</button>
+    <button class="mtab" data-main="strategy">策略广场</button>
+    <button class="mtab" data-main="hot">情绪周期</button>
+    <button class="mtab" data-main="notes">每日社交媒体纪要</button>
+  </nav>
+
+  <section id="pane-mingyue" class="pane">
 
   <nav class="tabs" id="tabs"></nav>
 
@@ -220,8 +229,101 @@
 
   </section>
 
+  </section><!-- /pane-mingyue -->
+
+  <section id="pane-market" class="pane" hidden>
+    <div class="mkt-bar">
+      <span class="real-badge">真实数据 · 同花顺</span>
+      <span id="mktAt">—</span>
+      <span class="pill" id="mktStatus">—</span>
+    </div>
+    <div id="mktOverview" class="mkt-overview"></div>
+    <section class="panel" style="margin-top:13px">
+      <div class="panel-h"><div class="panel-t">指数卡片墙</div><span class="pill" id="mktIdxSum">A 股主要指数</span></div>
+      <div id="mktIndex" class="idx-wall"></div>
+    </section>
+    <div class="grid-main" style="margin-top:13px">
+      <section class="panel">
+        <div class="panel-h"><div class="panel-t">行业板块涨跌</div><span class="pill" id="mktIndSum">—</span></div>
+        <div class="tbl-wrap"><table id="mktIndTbl"></table></div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><div class="panel-t">概念板块涨跌</div><span class="pill" id="mktConSum">—</span></div>
+        <div class="tbl-wrap"><table id="mktConTbl"></table></div>
+      </section>
+    </div>
+    <section class="panel" style="margin-top:13px">
+      <div class="panel-h"><div class="panel-t">市场宽度与成交</div><span class="pill" id="mktBreadthSum">—</span></div>
+      <div id="mktBreadth" class="breadth-box"></div>
+    </section>
+  </section>
+
+  <section id="pane-strategy" class="pane" hidden>
+    <div class="mkt-bar">
+      <span class="real-badge">真实数据 · 同花顺</span>
+      <span>基金定期披露持仓 + 同花顺热股榜 + 龙虎榜</span>
+      <span class="pill" id="stSum">—</span>
+    </div>
+    <div class="subtabs" id="stSubtabs">
+      <button class="stab on" data-st="consensus">经理共识榜</button>
+      <button class="stab" data-st="hot">同花顺热股榜</button>
+      <button class="stab" data-st="dragon">龙虎榜 · 席位策略</button>
+    </div>
+    <div class="filter-bar" id="stFilter">
+      <button class="fbtn on" data-f="all">全部</button>
+      <button class="fbtn" data-f="ge3">共识≥3家</button>
+      <button class="fbtn" data-f="add">本期在加</button>
+      <input type="search" id="stQ" placeholder="搜索标的 / 代码 / 概念…">
+      <span class="pill" id="stRows">—</span>
+    </div>
+    <section class="panel">
+      <div class="panel-h"><div class="panel-t" id="stTitle">经理共识榜</div><span class="pill" id="stNote">—</span></div>
+      <div class="tbl-wrap"><table id="stTbl"></table></div>
+    </section>
+  </section>
+
+  <section id="pane-hot" class="pane" hidden>
+    <div class="mkt-bar">
+      <span class="real-badge">真实数据 · 同花顺</span>
+      <span id="hotAt">—</span>
+      <span class="pill" id="hotStatus">—</span>
+    </div>
+    <div class="subtabs" id="hotSubtabs">
+      <button class="stab on" data-hot="overview">总览</button>
+      <button class="stab" data-hot="ladder">连板天梯</button>
+      <button class="stab" data-hot="up">涨停池</button>
+      <button class="stab" data-hot="brk">炸板池</button>
+      <button class="stab" data-hot="down">跌停池</button>
+      <button class="stab" data-hot="dragon">龙虎榜</button>
+    </div>
+    <div id="hotOverview">
+      <div id="hotKpis" class="mkt-overview"></div>
+      <div class="grid-main" style="margin-top:13px">
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">情绪温度 · 近30交易日涨停与连板</div><span class="pill">同花顺涨停统计</span></div>
+          <div id="hotChart"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">题材热度</div><span class="pill" id="hotThemeSum">—</span></div>
+          <div class="tbl-wrap"><table id="hotThemeTbl"></table></div>
+        </section>
+      </div>
+    </div>
+    <section class="panel" id="hotListPane" hidden>
+      <div class="panel-h"><div class="panel-t" id="hotListTitle">—</div><span class="pill" id="hotListSum">—</span></div>
+      <div class="tbl-wrap"><table id="hotListTbl"></table></div>
+    </section>
+  </section>
+
+  <section id="pane-notes" class="pane" hidden>
+    <section class="panel">
+      <div class="panel-h"><div class="panel-t">每日社交媒体纪要</div><a class="nav-link" href="./notes.html" target="_blank" rel="noopener">独立页打开 ↗</a></div>
+      <iframe class="notes-frame" src="./notes.html" title="每日社交媒体纪要"></iframe>
+    </section>
+  </section>
+
   <footer>
-    <div>本页面仅用于产品演示与研究交流，<b>不构成任何投资建议</b>，不代表真实交易业绩。历史模拟收益不代表未来表现，市场有风险，决策需谨慎。</div>
+    <div>行情、基金持仓、热股榜、龙虎榜与涨跌停数据来自<b>同花顺金融数据 API</b>（截至上方标注时间）；「明月策略」净值/仓位/调仓为确定性模拟演示数据。本页面仅用于产品演示与研究交流，<b>不构成任何投资建议</b>，不代表真实交易业绩。历史模拟收益不代表未来表现，市场有风险，决策需谨慎。</div>
   </footer>
 
 </div>
@@ -250,9 +352,11 @@
 </div>
 
 <script src="./benchmarks.js?v=a332c9de"></script>
-<script src="./live.js?v=ec043745"></script>
-<script src="./fundamentals.js?v=ffeb5310"></script>
-<script src="./app.js?v=2e04e675"></script>
+<script src="./live.js?v=6ae6ea7b"></script>
+<script src="./fundamentals.js?v=f359ca9c"></script>
+<script src="./app.js?v=bae04c42"></script>
+<script src="./market-data.js?v=3efa2d71"></script>
+<script src="./market.js?v=0e20eb96"></script>
 <script src="./analytics.js?v=e06329e1"></script>
 </body>
 </html>

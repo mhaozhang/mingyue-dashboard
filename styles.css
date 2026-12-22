@@ -313,3 +313,79 @@ body.kl-open{overflow:hidden}
   .kl-st .l{white-space:normal;font-size:9.5px;line-height:1.3}
   .kl-st .v{font-size:12.5px}
 }
+
+/* ---------- 明月行情与策略 · 主导航与三大板块 ---------- */
+.main-tabs{
+  display:flex;gap:8px;align-items:center;overflow-x:auto;padding:14px 0 16px;
+  border-bottom:1px solid var(--line);margin-bottom:16px;scrollbar-width:thin;
+}
+.mtab{
+  flex:0 0 auto;border:1px solid var(--line2);background:var(--card);color:var(--sub);
+  padding:10px 20px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;
+  letter-spacing:.5px;transition:.16s;
+}
+.mtab:hover{color:var(--txt);border-color:var(--gold);background:var(--card-h)}
+.mtab.on{
+  color:#161005;border-color:var(--gold);
+  background:linear-gradient(135deg,#f7dc9a,#e3b85f);
+  box-shadow:0 5px 18px rgba(227,184,95,.24);
+}
+.pane{display:block}
+.pane[hidden]{display:none}
+.mkt-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);
+  margin-bottom:13px;
+}
+.mkt-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ov-card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+}
+.ov-card .l{font-size:11px;color:var(--sub);margin-bottom:5px}
+.ov-card .v{font-size:21px;font-weight:700;letter-spacing:.4px}
+.ov-card .v.up{color:var(--up)} .ov-card .v.down{color:var(--down)}
+.ov-card .s{font-size:10.5px;color:var(--muted);margin-top:3px}
+.idx-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:10px}
+.idx-card{
+  background:var(--card-h);border:1px solid var(--line);border-radius:11px;padding:12px 13px;
+}
+.idx-card .nm{font-size:12.5px;font-weight:600;color:var(--txt)}
+.idx-card .cd{font-size:10px;color:var(--muted);margin-left:5px}
+.idx-card .pr{font-size:21px;font-weight:700;margin:7px 0 3px}
+.idx-card .ch{font-size:11.5px;font-weight:600}
+.idx-card .ex{font-size:10px;color:var(--muted);margin-top:4px}
+.subtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.stab{
+  border:1px solid var(--line2);background:var(--card);color:var(--sub);
+  padding:7px 14px;border-radius:8px;font-size:12.5px;cursor:pointer;transition:.15s;
+}
+.stab:hover{color:var(--txt);border-color:var(--gold)}
+.stab.on{background:rgba(227,184,95,.16);border-color:var(--gold);color:var(--gold2);font-weight:600}
+.filter-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.fbtn{
+  border:1px solid var(--line2);background:transparent;color:var(--sub);
+  padding:5px 11px;border-radius:7px;font-size:11.5px;cursor:pointer;
+}
+.fbtn.on{border-color:var(--gold);color:var(--gold2);background:rgba(227,184,95,.12)}
+.filter-bar input[type=search]{
+  background:var(--card-h);border:1px solid var(--line2);border-radius:7px;
+  color:var(--txt);padding:6px 11px;font-size:12px;min-width:220px;outline:none;
+}
+.filter-bar input[type=search]:focus{border-color:var(--gold)}
+.breadth-box{padding:4px 0}
+.bd-bar{height:14px;border-radius:7px;overflow:hidden;display:flex;background:var(--line);margin:10px 0 8px}
+.bd-bar i{display:block;height:100%}
+.bd-up{background:var(--up)} .bd-flat{background:var(--muted)} .bd-down{background:var(--down)}
+.bd-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.bd-legend b{font-size:14px;margin-left:4px}
+.tag{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10.5px;background:rgba(72,201,222,.12);color:var(--cyan);margin-right:4px}
+.tag.gold{background:rgba(227,184,95,.15);color:var(--gold2)}
+.tag.red{background:rgba(255,77,94,.14);color:var(--up)}
+.tag.green{background:rgba(37,201,138,.14);color:var(--down)}
+.notes-frame{width:100%;height:78vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+#hotChart{height:280px}
+.muted{color:var(--muted)}
+@media(max-width:780px){
+  .mtab{padding:8px 14px;font-size:12.5px}
+  .filter-bar input[type=search]{min-width:150px;width:100%}
+  .notes-frame{height:68vh}
+}
