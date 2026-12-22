@@ -49,7 +49,7 @@
 <title>明月行情与策略 · 多市场行情与策略看板</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23e8b64c%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23101620%27%3E%E6%98%8E%3C/text%3E%3C/svg%3E">
 <meta name="description" content="明月行情与策略 - A股行情、多策略模拟看板、策略广场、情绪周期与每日社交媒体纪要（行情数据来自同花顺，模拟净值不构成投资建议）">
-<link rel="stylesheet" href="./styles.css?v=5bbb4710">
+<link rel="stylesheet" href="./styles.css?v=c8616c79">
 <script src="./vendor/echarts.min.js?v=334d8b37"></script>
 </head>
 <body>
@@ -233,29 +233,69 @@
 
   <section id="pane-market" class="pane" hidden>
     <div class="mkt-bar">
-      <span class="real-badge">真实数据 · 同花顺</span>
+      <span class="real-badge">真实数据 · 同花顺 / 新浪 / 腾讯</span>
       <span id="mktAt">—</span>
       <span class="pill" id="mktStatus">—</span>
     </div>
-    <div id="mktOverview" class="mkt-overview"></div>
-    <section class="panel" style="margin-top:13px">
-      <div class="panel-h"><div class="panel-t">指数卡片墙</div><span class="pill" id="mktIdxSum">A 股主要指数</span></div>
-      <div id="mktIndex" class="idx-wall"></div>
+
+    <section class="panel mkt-facts-card">
+      <div class="panel-h"><div class="panel-t">市场概况</div><span class="pill" id="mktFactsTime">—</span></div>
+      <div id="mktFacts" class="facts-grid"></div>
     </section>
-    <div class="grid-main" style="margin-top:13px">
+
+    <div class="sec-head"><h3>指数卡片墙</h3><span class="pill" id="mktIdxDate">—</span></div>
+    <div id="mktIndexGrid" class="idx-cards"></div>
+
+    <section class="panel" style="margin-top:16px">
+      <div class="panel-h"><div class="panel-t">全球市场</div><span class="pill" id="mktWorldSub">—</span></div>
+      <div id="mktWorld"></div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <div class="panel-h"><div class="panel-t">港美个股</div><span class="pill" id="mktGhotSub">—</span></div>
+      <div id="mktGhot" class="gh-grid"></div>
+    </section>
+
+    <div class="grid-main" style="margin-top:16px">
       <section class="panel">
-        <div class="panel-h"><div class="panel-t">行业板块涨跌</div><span class="pill" id="mktIndSum">—</span></div>
-        <div class="tbl-wrap"><table id="mktIndTbl"></table></div>
+        <div class="panel-h"><div class="panel-t">市场宽度</div><span class="pill" id="mktBreadthSum">—</span></div>
+        <div id="mktBreadth" class="breadth-box"></div>
+        <div class="panel-h" style="margin-top:18px;margin-bottom:8px"><div class="panel-t" style="font-size:13px">板块涨跌分布</div><span class="pill" id="mktSecSub">—</span></div>
+        <div id="mktSecDist" class="kv-list"></div>
       </section>
       <section class="panel">
-        <div class="panel-h"><div class="panel-t">概念板块涨跌</div><span class="pill" id="mktConSum">—</span></div>
-        <div class="tbl-wrap"><table id="mktConTbl"></table></div>
+        <div class="panel-h"><div class="panel-t">市场情绪</div><span class="pill">上涨家数占比</span></div>
+        <div class="mood-wrap">
+          <div class="mood-gauge"><canvas id="mktGauge" width="120" height="120"></canvas><div class="mood-num"><b id="mktMoodNum">--</b><span>情绪分</span></div></div>
+          <div class="mood-note" id="mktMoodNote">—</div>
+        </div>
       </section>
     </div>
-    <section class="panel" style="margin-top:13px">
-      <div class="panel-h"><div class="panel-t">市场宽度与成交</div><span class="pill" id="mktBreadthSum">—</span></div>
-      <div id="mktBreadth" class="breadth-box"></div>
-    </section>
+
+    <div class="grid-main" style="margin-top:16px">
+      <section class="panel">
+        <div class="panel-h"><div class="panel-t">领涨板块</div><span class="pill" id="mktUpSub">—</span></div>
+        <div id="mktSecUp" class="sec-list"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><div class="panel-t">领跌板块</div><span class="pill" id="mktDownSub">—</span></div>
+        <div id="mktSecDown" class="sec-list"></div>
+      </section>
+    </div>
+
+    <details class="panel" style="margin-top:16px">
+      <summary class="panel-h" style="cursor:pointer;margin-bottom:0"><div class="panel-t">全部行业 / 概念指数 · 同花顺</div><span class="pill" id="mktIdxSum">—</span></summary>
+      <div class="grid-main" style="margin-top:12px">
+        <div>
+          <div class="sub-t">行业指数 <span id="mktIndSum" class="pill">—</span></div>
+          <div class="tbl-wrap"><table id="mktIndTbl"></table></div>
+        </div>
+        <div>
+          <div class="sub-t">概念指数 <span id="mktConSum" class="pill">—</span></div>
+          <div class="tbl-wrap"><table id="mktConTbl"></table></div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section id="pane-strategy" class="pane" hidden>
@@ -290,29 +330,191 @@
     </div>
     <div class="subtabs" id="hotSubtabs">
       <button class="stab on" data-hot="overview">总览</button>
+      <button class="stab" data-hot="auction">竞价情况</button>
       <button class="stab" data-hot="ladder">连板天梯</button>
-      <button class="stab" data-hot="up">涨停池</button>
-      <button class="stab" data-hot="brk">炸板池</button>
-      <button class="stab" data-hot="down">跌停池</button>
-      <button class="stab" data-hot="dragon">龙虎榜</button>
+      <button class="stab" data-hot="pool">涨停池</button>
+      <button class="stab" data-hot="reg">重点监控</button>
+      <button class="stab" data-hot="bill">龙虎榜</button>
+      <button class="stab" data-hot="billwin">龙虎榜溢价率</button>
+      <button class="stab" data-hot="leader">龙头追踪</button>
     </div>
-    <div id="hotOverview">
-      <div id="hotKpis" class="mkt-overview"></div>
+
+    <!-- 总览 -->
+    <div id="hotOverview" class="hot-view">
+      <div id="hotKpis" class="mkt-overview kpi8"></div>
       <div class="grid-main" style="margin-top:13px">
         <section class="panel">
-          <div class="panel-h"><div class="panel-t">情绪温度 · 近30交易日涨停与连板</div><span class="pill">同花顺涨停统计</span></div>
+          <div class="panel-h"><div class="panel-t">情绪温度 · 近30交易日涨停 / 连板 / 封板率</div><span class="pill">同花顺涨停统计</span></div>
           <div id="hotChart"></div>
+          <div class="tlegend"><span><i class="tb"></i>涨停家数</span><span><i class="td"></i>连板股</span><span><i class="tl"></i>封板率（右轴）</span></div>
         </section>
         <section class="panel">
           <div class="panel-h"><div class="panel-t">题材热度</div><span class="pill" id="hotThemeSum">—</span></div>
           <div class="tbl-wrap"><table id="hotThemeTbl"></table></div>
         </section>
       </div>
+      <div class="grid-main" style="margin-top:13px">
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">连板梯队 · 今日</div><span class="pill" id="hotLadderSub2">—</span></div>
+          <div id="hotLadderToday"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">昨日涨停今日表现</div><span class="pill" id="hotEffSub">—</span></div>
+          <div id="hotEff" class="eff-grid"></div>
+        </section>
+      </div>
+      <div class="grid-main" style="margin-top:13px">
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">风险快照</div><span class="pill">重点监控 / 异动</span></div>
+          <div id="hotRiskSnap" class="kv-list"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">龙头追踪速览</div><button class="btn-mini" id="hotGoLeader">进入龙头追踪 →</button></div>
+          <div id="hotLeaderSnap"></div>
+        </section>
+      </div>
     </div>
-    <section class="panel" id="hotListPane" hidden>
-      <div class="panel-h"><div class="panel-t" id="hotListTitle">—</div><span class="pill" id="hotListSum">—</span></div>
-      <div class="tbl-wrap"><table id="hotListTbl"></table></div>
-    </section>
+
+    <!-- 竞价情况 -->
+    <div id="hotAuctionPane" class="hot-view" hidden>
+      <section class="panel">
+        <div class="panel-h"><div class="panel-t">集合竞价 · 短线风向标</div><span class="pill" id="aucBenchSub">—</span></div>
+        <div id="aucBench" class="auc-bench"></div>
+      </section>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h"><div class="panel-t">昨日涨停 / 炸板 · 今日竞价跟踪</div><span class="pill" id="aucSub">—</span></div>
+        <div class="subtabs small" id="aucTabs">
+          <button class="stab on" data-auc="all">全部</button>
+          <button class="stab" data-auc="1">昨日 1 板</button>
+          <button class="stab" data-auc="2">昨日 2 板</button>
+          <button class="stab" data-auc="3">昨日 3 板以上</button>
+          <button class="stab" data-auc="broken">昨日炸板</button>
+        </div>
+        <div class="tbl-wrap"><table id="aucTbl"></table></div>
+      </section>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h"><div class="panel-t">竞价异动类型</div><span class="pill" id="aucTypeSub">—</span></div>
+        <div id="aucTypes" class="auc-types"></div>
+      </section>
+    </div>
+
+    <!-- 连板天梯 -->
+    <div id="hotLadderPane" class="hot-view" hidden>
+      <div id="ladKpis" class="mkt-overview kpi8"></div>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h"><div class="panel-t">题材活跃全景</div><span class="pill" id="ladThemeSub">—</span></div>
+        <div id="ladThemes" class="chips-wrap"></div>
+      </section>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h"><div class="panel-t">连板梯队 · 今日</div><span class="pill" id="ladLadderSub">—</span></div>
+        <div id="ladLadder"></div>
+      </section>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h"><div class="panel-t">连板天梯 · 近 30 个交易日</div><span class="pill" id="ladHistSub">—</span></div>
+        <div class="tbl-wrap"><table id="ladHistTbl"></table></div>
+      </section>
+    </div>
+
+    <!-- 涨停池 -->
+    <div id="hotPoolPane" class="hot-view" hidden>
+      <section class="panel">
+        <div class="panel-h" style="flex-wrap:wrap;gap:10px">
+          <div class="seg" id="poolTabs">
+            <button class="seg-b on" data-pool="up">涨停一览</button>
+            <button class="seg-b" data-pool="brk">炸板池</button>
+            <button class="seg-b" data-pool="down">跌停池</button>
+          </div>
+          <input id="poolQ" class="tbl-search" type="search" placeholder="代码 / 名称 / 涨停原因" autocomplete="off">
+          <span class="pill" id="poolSum">—</span>
+        </div>
+        <div class="tbl-wrap"><table id="poolTbl"></table></div>
+      </section>
+    </div>
+
+    <!-- 重点监控 -->
+    <div id="hotRegPane" class="hot-view" hidden>
+      <section class="panel">
+        <div class="panel-h" style="flex-wrap:wrap;gap:10px">
+          <div class="subtabs small" id="regTabs" style="margin-bottom:0">
+            <button class="stab on" data-reg="severe">严重异动</button>
+            <button class="stab" data-reg="watch">重点监控</button>
+            <button class="stab" data-reg="涨停">异动解读 · 涨停</button>
+            <button class="stab" data-reg="跌停">异动解读 · 跌停</button>
+            <button class="stab" data-reg="大涨">异动解读 · 大涨</button>
+            <button class="stab" data-reg="大跌">异动解读 · 大跌</button>
+          </div>
+          <input id="regQ" class="tbl-search" type="search" placeholder="搜索名称 / 代码 / 关键词" autocomplete="off">
+          <span class="pill" id="regSum">—</span>
+        </div>
+        <div id="regBody" class="tbl-wrap"></div>
+      </section>
+    </div>
+
+    <!-- 龙虎榜 -->
+    <div id="hotBillPane" class="hot-view" hidden>
+      <div id="billSummary" class="mkt-overview" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h" style="flex-wrap:wrap;gap:10px">
+          <div class="subtabs small" id="billTabs" style="margin-bottom:0">
+            <button class="stab on" data-bill="all">全部</button>
+            <button class="stab" data-bill="netbuy">净买入</button>
+            <button class="stab" data-bill="netsell">净卖出</button>
+            <button class="stab" data-bill="org">机构净买</button>
+            <button class="stab" data-bill="hot">游资净买</button>
+          </div>
+          <input id="billQ" class="tbl-search" type="search" placeholder="代码 / 名称 / 概念 / 原因" autocomplete="off">
+          <span class="pill" id="billSum">—</span>
+        </div>
+        <div class="tbl-wrap"><table id="billTbl"></table></div>
+      </section>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h"><div class="panel-t">游资榜 · 净买入</div><span class="pill" id="billHmSub">—</span></div>
+        <div class="tbl-wrap"><table id="billHmTbl"></table></div>
+      </section>
+    </div>
+
+    <!-- 龙虎榜溢价率 -->
+    <div id="hotBillWinPane" class="hot-view" hidden>
+      <div class="panel-h">
+        <div class="seg" id="bwPeriod">
+          <button class="seg-b on" data-bw="1">次日</button>
+          <button class="seg-b" data-bw="3">第 3 个交易日</button>
+        </div>
+        <span class="pill" id="bwRange">—</span>
+      </div>
+      <div id="bwSummary" class="mkt-overview" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+      <p class="view-note" id="bwNote"></p>
+      <div class="grid-main">
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">上榜个股 · 溢价明细</div><span class="pill" id="bwStockSub">—</span></div>
+          <div class="tbl-wrap"><table id="bwStockTbl"></table></div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><div class="panel-t">游资席位 · 溢价榜</div><span class="pill" id="bwHotSub">—</span></div>
+          <div class="tbl-wrap"><table id="bwHotTbl"></table></div>
+        </section>
+      </div>
+      <section class="panel" style="margin-top:13px">
+        <div class="panel-h"><div class="panel-t">按日汇总 · 上榜次日平均溢价</div><span class="pill">净买入榜样本</span></div>
+        <div id="bwByDay" class="tbl-wrap"><table id="bwDayTbl"></table></div>
+      </section>
+    </div>
+
+    <!-- 龙头追踪 -->
+    <div id="hotLeaderPane" class="hot-view" hidden>
+      <section class="panel">
+        <div class="panel-h" style="flex-wrap:wrap;gap:10px">
+          <div class="panel-t">龙头追踪</div>
+          <div class="seg" id="leaderViews">
+            <button class="seg-b on" data-lv="current">当前龙头</button>
+            <button class="seg-b" data-lv="review">跟踪验证</button>
+            <button class="seg-b" data-lv="stats">龙头统计</button>
+          </div>
+          <span class="pill" id="leaderStatus">—</span>
+        </div>
+        <div id="leaderBody"></div>
+      </section>
+    </div>
   </section>
 
   <section id="pane-notes" class="pane" hidden>
@@ -353,10 +555,11 @@
 
 <script src="./benchmarks.js?v=a332c9de"></script>
 <script src="./live.js?v=6ae6ea7b"></script>
-<script src="./fundamentals.js?v=f359ca9c"></script>
+<script src="./fundamentals.js?v=37afd278"></script>
 <script src="./app.js?v=bae04c42"></script>
-<script src="./market-data.js?v=3efa2d71"></script>
-<script src="./market.js?v=0e20eb96"></script>
+<script src="./market-data.js?v=e5641697"></script>
+<script src="./leader-data.js?v=b78b85a1"></script>
+<script src="./market.js?v=6d89376b"></script>
 <script src="./analytics.js?v=e06329e1"></script>
 </body>
 </html>
