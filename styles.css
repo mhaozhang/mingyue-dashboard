@@ -699,3 +699,165 @@ body.kl-open{overflow:hidden}
 #regBody td:nth-child(2){width:110px}
 #regBody td:nth-child(3),#regBody td:nth-child(4){width:130px;font-variant-numeric:tabular-nums}
 #regBody td:nth-child(5){width:130px}
+
+/* ============================================================
+ * 策略广场 · 经理共识榜 / 基金持仓 / 私募持仓 / 席位策略
+ * ============================================================ */
+.hidden,.seg[hidden]{display:none!important}
+.st-pane{display:block}
+.st-pane[hidden]{display:none}
+.st-pane .cd{font-size:10px;color:var(--muted);margin-left:5px;font-family:"SFMono-Regular",Consolas,monospace}
+.slink{color:var(--txt);text-decoration:none;border-bottom:1px dotted rgba(154,165,184,.35);transition:.15s}
+.slink:hover{color:var(--gold2);border-bottom-color:var(--gold)}
+.chg-new{color:var(--cyan)} .chg-add{color:var(--up)} .chg-cut{color:var(--down)} .chg-flat{color:var(--muted)}
+.chg-tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:10.5px;font-weight:600;line-height:1.6;border:1px solid transparent;white-space:nowrap}
+.chg-tag.chg-new{color:var(--cyan);background:rgba(72,201,222,.12);border-color:rgba(72,201,222,.28)}
+.chg-tag.chg-add{color:var(--up);background:rgba(255,77,94,.13);border-color:rgba(255,77,94,.3)}
+.chg-tag.chg-cut{color:var(--down);background:rgba(37,201,138,.12);border-color:rgba(37,201,138,.28)}
+.chg-tag.chg-flat{color:var(--sub);background:rgba(255,255,255,.05);border-color:transparent}
+.act-tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.act-tag.act-strong{color:#fff;background:linear-gradient(135deg,#ff5f6f,#c9303f);box-shadow:0 3px 12px rgba(255,77,94,.25)}
+.act-tag.act-buy{color:var(--gold2);background:rgba(227,184,95,.16);border-color:rgba(227,184,95,.36)}
+.act-tag.act-watch{color:var(--cyan);background:rgba(72,201,222,.12);border-color:rgba(72,201,222,.26)}
+.act-tag.act-none{color:var(--muted);background:rgba(255,255,255,.04)}
+
+/* 经理共识榜 */
+#csTbl td{padding:8px 10px;vertical-align:middle}
+.cs-row{cursor:pointer}
+.cs-row:hover td{background:rgba(255,255,255,.028)}
+.cs-row.open td{background:rgba(227,184,95,.055)}
+.stk b{display:block;font-size:12.5px;font-weight:600;line-height:1.35}
+.stk span{display:block;font-size:10px;color:var(--muted);font-family:"SFMono-Regular",Consolas,monospace;margin-top:1px}
+.score-cell{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.score-cell b{font-size:12.5px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.score-bar{display:inline-block;width:52px;height:5px;border-radius:3px;background:#0b1018;border:1px solid var(--line);overflow:hidden}
+.score-bar i{display:block;height:100%;border-radius:2px;min-width:2px}
+.cs-detail td{padding:0 6px 12px!important;text-align:left;background:transparent}
+.cs-detail:hover td{background:transparent!important}
+.cs-detail-in{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;background:#0b1018;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.cs-detail-in h5{font-size:11.5px;font-weight:600;color:var(--sub);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cs-detail-in h5 em{font-style:normal;font-weight:400;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.holder-row{display:grid;grid-template-columns:minmax(0,1fr) 58px 44px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed rgba(31,40,54,.7);font-size:11.5px}
+.holder-row:last-child{border-bottom:0}
+.hr-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-name b{font-weight:600;color:var(--txt);margin-right:4px}
+.hr-name small{color:var(--muted);font-size:10.5px}
+.hr-ratio{text-align:right;font-variant-numeric:tabular-nums;color:var(--txt)}
+.hr-chg{text-align:right;font-weight:600}
+.cs-detail-in .kv{padding:5px 0;border-bottom:1px dashed rgba(31,40,54,.7)}
+.cs-detail-in .kv:last-child{border-bottom:0}
+
+/* 调仓卡片（12 位经理） */
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.pf-grid.wide{grid-template-columns:repeat(4,1fr)}
+.pf-card{background:#0b1018;border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-width:0}
+.pf-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.pf-head b{font-size:13px;font-weight:700;color:var(--gold2)}
+.pf-head em{font-style:normal;font-size:10.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-grp{margin-top:7px}
+.pf-grp-h{display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);margin-bottom:3px;font-weight:600}
+.pf-grp-h em{font-style:normal;color:var(--muted);font-weight:400}
+.pf-grp.new .pf-grp-h{color:var(--cyan)}
+.pf-grp.add .pf-grp-h{color:var(--up)}
+.pf-grp.cut .pf-grp-h{color:var(--down)}
+.pf-line{display:flex;align-items:center;gap:6px;font-size:11.5px;padding:2px 0;color:var(--txt);min-width:0}
+.pf-line>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-tag{display:inline-block;width:15px;height:15px;line-height:14px;text-align:center;border-radius:4px;font-size:9.5px;font-weight:700;flex:0 0 auto}
+.pf-tag.new{color:var(--cyan);background:rgba(72,201,222,.14)}
+.pf-tag.add{color:var(--up);background:rgba(255,77,94,.14)}
+.pf-tag.cut{color:var(--down);background:rgba(37,201,138,.13)}
+.pf-r{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pf-more{font-size:10.5px;color:var(--muted);margin-top:4px}
+
+/* 基金持仓 */
+.seg.small{padding:2px;margin-bottom:8px}
+.seg.small button{padding:4px 10px;font-size:11.5px}
+#fundModes{margin-bottom:4px}
+.fund-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;align-items:start}
+.fund-item{background:#0b1018;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.fund-title{display:flex;gap:9px;align-items:flex-start}
+.fund-title>b{font-size:12px;color:var(--gold2);font-weight:700;padding-top:1px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.fund-title>div{min-width:0;font-size:13px;font-weight:600;line-height:1.4}
+.fund-title small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.5}
+.fund-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 9px}
+.fund-metrics>div{background:rgba(255,255,255,.022);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:10px;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fund-metrics strong{display:block;font-size:13px;font-weight:700;color:var(--txt);margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.fund-metrics strong.up{color:var(--up)}
+.fund-metrics strong.down{color:var(--down)}
+.fund-detail{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.fund-manager{font-size:11px;color:var(--gold2);margin-bottom:4px}
+.fund-brief{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.fund-table{overflow-x:auto}
+.fund-table table{font-size:11.5px;white-space:nowrap}
+.fund-table th{padding:7px 8px}
+.fund-table td{padding:7px 8px}
+.fund-table td small{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.mini-badge{display:inline-block;padding:1px 6px;border-radius:5px;font-size:9.5px;font-weight:600;color:var(--gold2);background:rgba(227,184,95,.14);border:1px solid rgba(227,184,95,.3);margin-left:4px;vertical-align:middle;line-height:1.6}
+.pe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;align-items:start}
+.pe-brands{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.pe-brands .mini-badge{margin-left:0}
+.pe-brands .mini-badge:nth-child(n+6){display:none}
+.pe-list{margin-top:2px}
+.pe-stock,.pe-holder{display:grid;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed rgba(31,40,54,.7);font-size:11.5px}
+.pe-stock{grid-template-columns:minmax(0,1fr) 72px 54px 44px 58px}
+.pe-holder{grid-template-columns:minmax(0,1fr) 72px 54px 44px}
+.pe-stock:last-child,.pe-holder:last-child{border-bottom:0}
+.pe-st-name,.pe-h-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.pe-st-name small,.pe-h-name small{display:block;font-weight:400;font-size:10px;color:var(--muted);margin-top:1px;font-family:"SFMono-Regular",Consolas,monospace}
+.pe-st-cap,.pe-h-cap,.pe-st-ratio,.pe-h-ratio{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
+.pe-st-y{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pe-stock .chg-tag,.pe-holder .chg-tag{text-align:center}
+#peRankNote{margin-top:8px}
+#peStats{margin-top:0}
+#peStats b{color:var(--gold2)}
+
+/* 席位策略 */
+.seat-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:10px 0 12px}
+.seat-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seat-tools .pill{margin-left:auto}
+select.tbl-search{appearance:none;-webkit-appearance:none;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+#seatTbl td{padding:8px 10px;vertical-align:middle}
+.seat-row{cursor:pointer}
+.seat-row:hover td{background:rgba(255,255,255,.028)}
+.seat-row.open td{background:rgba(227,184,95,.055)}
+.kind-tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:10.5px;font-weight:600;background:rgba(255,255,255,.05);color:var(--sub);line-height:1.6}
+.kind-tag.kind-机构{color:var(--gold2);background:rgba(227,184,95,.14)}
+.kind-tag.kind-北向{color:var(--cyan);background:rgba(72,201,222,.12)}
+.kind-tag.kind-散户{color:var(--purple);background:rgba(167,139,250,.12)}
+.kind-tag.kind-营业部{color:var(--sub)}
+.seat-detail-row td{padding:0 6px 12px!important;text-align:left;background:transparent;white-space:normal}
+.seat-detail-row:hover td{background:transparent!important}
+.seat-detail-in{background:#0b1018;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.seat-detail-in h4{font-size:11.5px;font-weight:600;color:var(--sub);margin:12px 0 6px}
+.seat-detail-in h4:first-child{margin-top:0}
+.seat-detail-in h4 em{font-style:normal;font-weight:400;color:var(--muted);margin-left:6px;font-size:10.5px}
+.mini-tbl{width:100%;font-size:11.5px;white-space:nowrap}
+.mini-tbl th{padding:6px 8px}
+.mini-tbl td{padding:6px 8px}
+.mini-tbl td small{color:var(--muted);font-size:10px;margin-left:5px}
+.seat-detail-in .tbl-wrap{margin-bottom:2px}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+.pager-info{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pager .btn-mini[disabled]{opacity:.35;cursor:not-allowed}
+
+/* 策略广场响应式 */
+@media(max-width:1200px){
+  .pf-grid,.pf-grid.wide{grid-template-columns:repeat(2,1fr)}
+  .seat-kpis{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .fund-grid,.pe-grid{grid-template-columns:1fr}
+  .pf-grid,.pf-grid.wide{grid-template-columns:repeat(2,1fr)}
+  .cs-detail-in{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .pf-grid,.pf-grid.wide{grid-template-columns:1fr}
+  .fund-metrics{grid-template-columns:repeat(2,1fr)}
+  .seat-kpis{grid-template-columns:repeat(2,1fr)}
+  .seat-tools .pill{margin-left:0}
+  .seat-tools .tbl-search{flex:1 1 140px;min-width:0}
+  .pe-stock{grid-template-columns:minmax(0,1fr) 62px 46px 40px 54px;gap:5px}
+  .pe-holder{grid-template-columns:minmax(0,1fr) 62px 46px 40px;gap:5px}
+  .fund-item{padding:11px 12px}
+  .cs-detail-in{padding:11px 12px}
+}

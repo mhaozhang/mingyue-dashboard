@@ -5,6 +5,7 @@
 (function () {
   const M = window.MKT || {};
   const L = window.LEADER || {};
+  const STG = window.STRATEGY || {};
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
@@ -207,66 +208,506 @@
   renderMarket();
 
   /* ============================================================
-   * 策略广场
+   * 策略广场（经理共识榜 / 基金持仓 / 私募持仓 / 席位策略）
+   * 数据来源：window.STRATEGY（fetch-strategy.mjs）
    * ============================================================ */
-  let stTab = 'consensus', stFilter = 'all', stQ = '';
-  function renderStrategy() {
-    let rows = [], head = '', title = '', note = '';
-    if (stTab === 'consensus') {
-      title = '经理共识榜';
-      note = `基于 ${M.fundCount || 0} 只主动权益基金定期披露重仓汇总，非实时持仓`;
-      head = '<tr><th>标的</th><th>持有基金</th><th>平均仓位</th><th>新进 / 加 / 减</th><th>共识评分</th><th>信号</th><th>今日</th></tr>';
-      rows = (S.consensus || []).filter(x => {
-        if (stFilter === 'ge3' && x.funds < 3) return false;
-        if (stFilter === 'add' && x.add <= 0) return false;
-        if (stQ && !(x.name + x.code + (x.fundNames || []).join('')).toLowerCase().includes(stQ)) return false;
-        return true;
-      }).map(x => `<tr><td><b>${esc(x.name)}</b><span class="cd muted" style="margin-left:5px;font-size:10px">${esc(x.code)}</span></td>
-        <td>${x.funds} 家</td><td>${n2(x.avgRatio)}%</td>
-        <td>0 / <span class="up">${x.add}</span> / <span class="down">${x.cut}</span></td>
-        <td><b>${x.score}</b></td>
-        <td><span class="tag ${x.score >= 45 ? 'red' : 'gold'}">${x.score >= 45 ? '强共识·重点跟踪' : (x.score >= 28 ? '共识形成·可分批' : '弱共识·观察')}</span></td>
-        <td>${pcell(x.pct)}</td></tr>`);
-    } else if (stTab === 'hot') {
-      title = '同花顺热股榜'; note = '24 小时级别人气榜 · 行情为当日快照';
-      head = '<tr><th>排名</th><th>标的</th><th>热度</th><th>排名变化</th><th>最新价</th><th>今日</th></tr>';
-      rows = (S.hot || []).filter(x => !stQ || (x.name + x.code).toLowerCase().includes(stQ))
-        .map(x => `<tr><td><b>#${x.rank}</b></td><td><b>${esc(x.name)}</b><span class="cd muted" style="margin-left:5px;font-size:10px">${esc(x.code)}</span></td>
-          <td>${Number(x.heat || 0).toLocaleString()}</td><td>${x.rank_trend === 'up' ? '<span class="up">↑ ' + x.rank_change + '</span>' : (x.rank_trend === 'down' ? '<span class="down">↓ ' + x.rank_change + '</span>' : '—')}</td>
-          <td>${n2(x.last)}</td><td>${pcell(x.pct)}</td></tr>`);
-    } else {
-      title = '龙虎榜 · 席位策略'; note = '交易日 ' + (S.dtDate || '—') + ' · 机构与游资净买入';
-      head = '<tr><th>标的</th><th>涨跌幅</th><th>净买入</th><th>净买占比</th><th>机构净买</th><th>游资净买</th><th>相关概念</th></tr>';
-      rows = (S.dragon || []).filter(x => !stQ || (x.name + x.code + (x.concepts || []).join('')).toLowerCase().includes(stQ))
-        .map(x => `<tr><td><b>${esc(x.name)}</b><span class="cd muted" style="margin-left:5px;font-size:10px">${esc(x.code)}</span></td>
-          <td>${pcell(x.pct)}</td>
-          <td class="${pcls(x.net)}">${signedAmt(x.net)}</td>
-          <td>${typeof x.rate === 'number' ? (x.rate * 100).toFixed(2) + '%' : '—'}</td>
-          <td class="${pcls(x.orgNet)}">${signedAmt(x.orgNet)}</td>
-          <td class="${pcls(x.hotNet)}">${signedAmt(x.hotNet)}</td>
-          <td>${(x.concepts || []).map(c => `<span class="tag">${esc(c)}</span>`).join('')}</td></tr>`);
+  const C = STG.consensus || {};
+  const FB = STG.fundBoard || {};
+  const PR = STG.private || {};
+  const SEAT = STG.seat || {};
+  let stTab = 'consensus';
+  let csFilter = 'all';
+  const csOpen = new Set();
+  const CS_FILTER = { all: () => true, cons3: r => (r.count || 0) >= 3, adding: r => (r.add || 0) + (r.new || 0) > 0 };
+  const CHG_LABEL = { new: '新进', add: '加仓', cut: '减仓', flat: '持平' };
+  const CHG_CLS = { new: 'chg-new', add: 'chg-add', cut: 'chg-cut', flat: 'chg-flat' };
+  const ACT_CLS = { '强共识·重点跟踪': 'act-strong', '共识形成·可分批': 'act-buy', '弱共识·观察': 'act-watch', '单家持仓·不构成信号': 'act-none' };
+  const stockName = (code) => {
+    const q = (STG.seat && STG.seat.names) || {};
+    return q[code] || code;
+  };
+  function stockLink(code, name) {
+    if (!/^\d{6}$/.test(code)) {
+      return `<a class="slink" target="_blank" rel="noopener" href="https://quote.eastmoney.com/hk/${code}.html">${esc(name || code)}</a><span class="cd">${esc(code)}</span>`;
     }
-    $('#stTitle').textContent = title;
-    $('#stNote').textContent = note;
-    $('#stRows').textContent = `${rows.length} 条`;
-    $('#stTbl').innerHTML = '<thead>' + head + '</thead><tbody>' + rows.join('') + '</tbody>';
-    $('#stFilter').style.display = stTab === 'consensus' ? 'flex' : 'none';
-    $('#stSum').textContent = `${(S.consensus || []).length} 共识 · ${(S.hot || []).length} 热股 · ${(S.dragon || []).length} 龙虎榜`;
+    const mkt = /^(92|8|4)/.test(code) ? 'bj' : (/^(6|9)/.test(code) ? 'sh' : 'sz');
+    return `<a class="slink" target="_blank" rel="noopener" href="https://quote.eastmoney.com/${mkt}${code}.html">${esc(name || code)}</a><span class="cd">${esc(code)}</span>`;
   }
-  $('#stSubtabs').addEventListener('click', e => {
+  function pfCard(f, idx) {
+    const grp = (title, arr, cls) => arr && arr.length
+      ? `<div class="pf-grp ${cls}"><div class="pf-grp-h">${title} <em>${arr.length}</em></div>` +
+        arr.slice(0, 4).map(h => `<div class="pf-line"><span class="pf-tag ${cls}">${{ new: '新', add: '加', cut: '减' }[cls] || ''}</span>${esc(h.name || h.code)}<span class="pf-r">${h.ratio != null ? fmtNum(h.ratio, 2) + '%' : ''}</span></div>`).join('') +
+        (arr.length > 4 ? `<div class="pf-more">… 另 ${arr.length - 4} 只</div>` : '') + '</div>'
+      : '';
+    return `<article class="pf-card">
+      <div class="pf-head"><b>${esc(f.manager || '')}</b><em title="${esc(f.manager_all || '')}">${esc(f.company || '')}${f.scale ? ' · ' + fmtNum(f.scale, 1) + '亿' : ''} · ${esc(f.fund_name || '')}</em></div>
+      ${grp('新进', f.new, 'new')}${grp('加仓', f.add, 'add')}${grp('减仓', f.cut, 'cut')}
+      ${!(f.new || []).length && !(f.add || []).length && !(f.cut || []).length ? '<div class="pf-more">本期无动作</div>' : ''}
+    </article>`;
+  }
+  function renderConsensus() {
+    const meta = $('#csMeta');
+    if (meta) meta.innerHTML = `报告期 <b>${esc(C.period_label || '')}</b>（截至 ${esc(C.period_end || '—')} 季报快照，对比上期 ${esc(C.prev_period || '—')}） · 调仓区间 ${esc(C.win_start || '—')}–${esc(C.period_end || '—')} · 共跟踪 ${(C.rows || []).length} 只标的 / ${(C.funds || []).length} 位经理在管基金 · 点击任意行展开持有基金与信号拆解`;
+    const rows = (C.rows || []).filter(CS_FILTER[csFilter] || CS_FILTER.all);
+    const tbl = $('#csTbl');
+    if (!rows.length) { tbl.innerHTML = '<tbody><tr><td><div class="empty">暂无数据</div></td></tr></tbody>'; }
+    else {
+      const head = '<thead><tr><th>标的</th><th>持有基金</th><th>平均仓位</th><th>环比动作</th><th>新进 / 加 / 减</th><th>共识评分</th><th>信号</th><th>今日</th></tr></thead>';
+      const body = rows.map(r => {
+        const op = csOpen.has(r.code);
+        const q = r.quote || {};
+        const sc = Math.max(0, Math.min(100, r.score || 0));
+        const scColor = sc >= 78 ? 'var(--up)' : (sc >= 68 ? 'var(--gold2)' : 'var(--muted)');
+        const holders = (r.holders || []).map(h => `<div class="holder-row">
+            <span class="hr-name"><b>${esc(h.manager || '')}</b> <small>${esc(h.fund || '')}</small></span>
+            <span class="hr-ratio">${fmtNum(h.ratio, 2)}%</span>
+            <span class="hr-chg ${CHG_CLS[h.change] || ''}">${CHG_LABEL[h.change] || '—'}</span>
+          </div>`).join('');
+        return `<tr class="cs-row${op ? ' open' : ''}" data-code="${esc(r.code)}">
+          <td><div class="stk"><b>${esc(r.name)}</b><span>${esc(r.code)}</span></div></td>
+          <td>${r.count} 家</td>
+          <td>${fmtNum(r.avg_ratio, 2)}%</td>
+          <td><span class="chg-tag ${CHG_CLS[{ '新进': 'new', '加仓': 'add', '减仓': 'cut', '持平': 'flat' }[r.change]] || ''}">${esc(r.change)}</span></td>
+          <td><span class="chg-new">${r.new || 0}</span> / <span class="chg-add">${r.add || 0}</span> / <span class="chg-cut">${r.cut || 0}</span></td>
+          <td><div class="score-cell"><b style="color:${scColor}">${fmtNum(r.score, 1)}</b><span class="score-bar"><i style="width:${sc}%;background:${scColor}"></i></span></div></td>
+          <td><span class="act-tag ${ACT_CLS[r.action] || 'act-none'}">${esc(r.action || '')}</span></td>
+          <td>${q.pct != null ? pcell(q.pct) : '—'}</td>
+        </tr>
+        <tr class="cs-detail" ${op ? '' : 'hidden'}><td colspan="8"><div class="cs-detail-in">
+          <div><h5>持有基金（按仓位）<em>调仓区间 ${esc(C.win_start || '—')}–${esc(C.period_end || '—')} · ${esc(C.period_label || '')}季报</em></h5>${holders || '<div class="empty">无明细</div>'}</div>
+          <div><h5>信号拆解</h5>
+            <div class="kv"><span>共识家数</span><span><b>${r.count} 家基金</b></span></div>
+            <div class="kv"><span>平均仓位</span><span><b>${fmtNum(r.avg_ratio, 2)}%</b></span></div>
+            <div class="kv"><span>环比动作</span><span><b>${esc(r.change)}</b></span></div>
+            <div class="kv"><span>新进 / 加 / 减</span><span><b>${r.new || 0} / ${r.add || 0} / ${r.cut || 0}</b></span></div>
+            <div class="kv"><span>平均仓位变动</span><span><b>${r.avg_delta > 0 ? '+' : ''}${fmtNum(r.avg_delta, 2)} 百分点</b></span></div>
+            <div class="kv"><span>综合评分</span><span><b style="color:var(--gold2)">${fmtNum(r.score, 1)}</b></span></div>
+          </div>
+        </div></td></tr>`;
+      }).join('');
+      tbl.innerHTML = head + '<tbody>' + body + '</tbody>';
+    }
+    const note = $('#csPerNote');
+    if (note) note.textContent = `${(C.per_fund || []).length} 位经理 · 季报 ${C.period_label || ''}`;
+    const grid = $('#csPerGrid');
+    if (grid) grid.innerHTML = (C.per_fund || []).map(pfCard).join('') || '<div class="empty">暂无数据</div>';
+    const sum = $('#stSum');
+    if (sum) sum.textContent = `共识 ${(C.rows || []).length} 只 · 基金 ${(FB.rows || []).length} 只 · 私募 ${PR.stats ? PR.stats.total : 0} 条 · 席位 ${SEAT.seats ? SEAT.seats.length : 0} 家`;
+  }
+  function exportConsensusCsv() {
+    const rows = (C.rows || []).filter(CS_FILTER[csFilter] || CS_FILTER.all);
+    const head = ['代码', '名称', '持有基金数', '平均仓位%', '环比', '新进', '加仓', '减仓', '共识评分', '信号', '今日涨跌%', '报告期', '区间起', '区间止'];
+    const out = [head.join(',')];
+    for (const r of rows) {
+      out.push([r.code, r.name, r.count, r.avg_ratio, r.change, r.new || 0, r.add || 0, r.cut || 0, r.score,
+        (r.action || '').replace(/,/g, '、'), (r.quote && r.quote.pct != null ? r.quote.pct : ''), C.period_label || '', C.win_start || '', C.period_end || ''].join(','));
+    }
+    const blob = new Blob(['\ufeff' + out.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `经理共识榜_${C.period_label || ''}_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+
+  /* ---------- 基金持仓 ---------- */
+  let fundMode = 'rank';
+  const fundOpen = new Set();
+  function fundDetailHtml(code) {
+    const h = (FB.holdings || {})[code];
+    if (!h || !h.rows || !h.rows.length) return '<div class="empty">该基金季报持仓暂无数据</div>';
+    const rows = h.rows.map(r => {
+      const act = r.action === '新进前十' ? 'chg-new' : (r.action === '加仓' ? 'chg-add' : (r.action === '减仓' ? 'chg-cut' : 'chg-flat'));
+      return `<tr>
+        <td>${stockLink(r.code, r.name)}</td>
+        <td>${r.weight != null ? fmtNum(r.weight, 2) + '%' : '—'}<small>${r.previous != null ? fmtNum(r.previous, 2) + '%' : '—'}</small></td>
+        <td class="${r.weight_delta > 0 ? 'up' : (r.weight_delta < 0 ? 'down' : '')}">${r.weight_delta == null ? '—' : (r.weight_delta > 0 ? '+' : '') + fmtNum(r.weight_delta, 2)}</td>
+        <td>${r.action === '退出前十' ? '—' : (r.shares != null ? fmtNum(r.shares, 2) : '—')}<small>${r.delta != null ? (r.delta > 0 ? '+' : '') + fmtNum(r.delta, 2) : '—'}</small></td>
+        <td><span class="chg-tag ${act}">${esc(r.action)}</span></td>
+      </tr>`;
+    }).join('');
+    const counts = ['新进前十', '加仓', '减仓', '持平'].map(k => [k, h.rows.filter(r => r.action === k).length]).filter(x => x[1]).map(x => x.join(' ')).join(' · ');
+    const exits = h.rows.filter(r => r.action === '退出前十').length;
+    return `<div class="fund-manager">现任经理　${esc(h.manager || '暂无资料')}</div>
+      <div class="fund-brief">${h.previous ? counts + (exits ? ` · 退出前十 ${exits}` : '') : '上期数据缺失，暂不判断变化'}</div>
+      <div class="fund-table"><table><thead><tr><th>重仓股</th><th>本期 / 上期</th><th>变动(百分点)</th><th>万股 / 增减</th><th>动作</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  function renderFund() {
+    const gm = $('#fundGrid'); if (!gm) return;
+    const meta = $('#fundMeta');
+    $('#fundModes').classList.toggle('hidden', false);
+    if (fundMode === 'custom') {
+      meta.innerHTML = `原关注经理：12 位明星经理在管基金本期调仓（新进 / 加仓 / 减仓），明细口径同经理共识榜`;
+      gm.innerHTML = `<div class="pf-grid wide">${(C.per_fund || []).map(pfCard).join('') || '<div class="empty">暂无数据</div>'}</div>`;
+      return;
+    }
+    const codes = (FB.lists || {})[fundMode] || [];
+    const rows = codes.map(c => (FB.rows || []).find(r => r.code === c)).filter(Boolean);
+    const modeName = { rank: '综合 Top 20（今年收益 50% + 近1年 30% + 规模折算 20）', ytd_rank: '今年收益 Top 20', size_rank: '规模 Top 20' }[fundMode] || '';
+    meta.innerHTML = `净值日 ${esc(FB.nav || '—')} · 季报期 ${esc(FB.period || '—')} · ${esc(modeName)} · 样本取自全市场股票型+混合型基金（A 类合并）`;
+    gm.innerHTML = rows.map((r, i) => {
+      const op = fundOpen.has(r.code);
+      return `<article class="fund-item">
+        <div class="fund-title"><b>#${i + 1}</b><div>${esc(r.name)}<small>${esc(r.code)} · ${esc(r.kind || '')}${r.company ? ' · ' + esc(r.company) : ''}</small></div></div>
+        <div class="fund-metrics">
+          <div>今年来<strong class="${pcls(r.ytd)}">${r.ytd != null ? psign(r.ytd) : '—'}</strong></div>
+          <div>近1年<strong class="${pcls(r.y1)}">${r.y1 != null ? psign(r.y1) : '—'}</strong></div>
+          <div>规模<strong>${r.size != null ? fmtNum(r.size, 1) + ' 亿' : '—'}</strong></div>
+          <div>成立<strong>${esc(r.inception || '—')}</strong></div>
+        </div>
+        <button type="button" class="btn-mini fund-toggle" data-fund="${esc(r.code)}">${op ? '收起持仓 ▴' : '查看重仓股 ▾'}</button>
+        <div class="fund-detail" data-fund-detail="${esc(r.code)}" ${op ? '' : 'hidden'}>${op ? fundDetailHtml(r.code) : ''}</div>
+      </article>`;
+    }).join('') || '<div class="empty">暂无数据</div>';
+  }
+
+  /* ---------- 私募持仓 ---------- */
+  let peMode = 'brand', peRank = 'composite';
+  const peOpen = new Set();
+  function peBrandCard(b, i) {
+    const key = 'brand|' + b.org;
+    const op = peOpen.has(key);
+    const stocks = (b.stocks || []).map(s => `<div class="pe-stock">
+        <span class="pe-st-name">${esc(s.name)}<small>${esc(s.code)}</small></span>
+        <span class="pe-st-cap">${fmtNum(s.cap, 2)} 亿</span>
+        <span class="pe-st-ratio">${fmtNum(s.ratio, 2)}%</span>
+        <span class="chg-tag ${CHG_CLS[s.change] || ''}">${CHG_LABEL[s.change] || '—'}</span>
+        <span class="pe-st-y ${pcls(s.year_pct)}">${s.year_pct != null ? (s.year_pct > 0 ? '+' : '') + fmtNum(s.year_pct, 1) + '%' : '—'}</span>
+      </div>`).join('');
+    return `<article class="fund-item pe-card">
+      <div class="fund-title"><b>#${i + 1}</b><div>${esc(b.brand)}${b.isFamous ? ' <span class="mini-badge">知名私募</span>' : ''}<small>${esc(b.org !== b.brand ? b.org : '')}${b.org !== b.brand ? ' · ' : ''}持仓 ${b.stock_n} 只 · ${esc(PR.period_label || '')}</small></div></div>
+      <div class="fund-metrics">
+        <div>持仓市值<strong>${fmtNum(b.cap, 2)} 亿</strong></div>
+        <div>年内加权<strong class="${pcls(b.year_pct)}">${b.year_pct != null ? (b.year_pct > 0 ? '+' : '') + fmtNum(b.year_pct, 2) + '%' : '—'}</strong></div>
+        <div>新进 / 加 / 减<strong><span class="chg-new">${b.new || 0}</span> / <span class="chg-add">${b.add || 0}</span> / <span class="chg-cut">${b.cut || 0}</span></strong></div>
+        <div>上涨占比<strong>${b.stock_n ? Math.round((b.positive || 0) / b.stock_n * 100) + '%' : '—'}</strong></div>
+      </div>
+      <button type="button" class="btn-mini pe-toggle" data-pe-toggle="${esc(key)}">${op ? '收起持仓 ▴' : '展开持仓明细 ▾'}</button>
+      <div class="fund-detail pe-detail" data-pe-detail="${esc(key)}" ${op ? '' : 'hidden'}>${op ? `<div class="pe-list">${stocks}</div>` : ''}</div>
+    </article>`;
+  }
+  function peStockCard(s, i, kind) {
+    const key = kind + '|' + s.code;
+    const op = peOpen.has(key);
+    const holders = (s.holders || []).map(h => `<div class="pe-holder">
+        <span class="pe-h-name">${esc(h.brand || h.org)}<small>${esc(h.product || h.org)}</small></span>
+        <span class="pe-h-cap">${fmtNum(h.cap, 2)} 亿</span>
+        <span class="pe-h-ratio">${fmtNum(h.ratio, 2)}%</span>
+        <span class="chg-tag ${CHG_CLS[h.change] || ''}">${CHG_LABEL[h.change] || '—'}</span>
+      </div>`).join('');
+    const brands = (s.brands || []).map(b => `<span class="mini-badge">${esc(b)}</span>`).join('');
+    return `<article class="fund-item pe-card">
+      <div class="fund-title"><b>#${i + 1}</b><div>${esc(s.name)}<small>${esc(s.code)}${s.year_pct != null ? ' · 年内 ' + (s.year_pct > 0 ? '+' : '') + fmtNum(s.year_pct, 1) + '%' : ''}</small></div></div>
+      <div class="fund-metrics">
+        <div>持有私募数<strong>${s.count} 家</strong></div>
+        <div>持仓市值<strong>${fmtNum(s.cap, 2)} 亿</strong></div>
+        <div>新进 / 加 / 减<strong><span class="chg-new">${s.new || 0}</span> / <span class="chg-add">${s.add || 0}</span> / <span class="chg-cut">${s.cut || 0}</span></strong></div>
+        <div>知名私募<strong>${s.brand_n || 0} 家</strong></div>
+      </div>
+      ${brands ? `<div class="pe-brands">${brands}</div>` : ''}
+      <button type="button" class="btn-mini pe-toggle" data-pe-toggle="${esc(key)}">${op ? '收起股东明细 ▴' : '展开股东明细 ▾'}</button>
+      <div class="fund-detail pe-detail" data-pe-detail="${esc(key)}" ${op ? '' : 'hidden'}>${op ? `<div class="pe-list">${holders}</div>` : ''}</div>
+    </article>`;
+  }
+  const PE_RANK_NOTE = {
+    composite: '综合 Top 20：按持仓市值（对数）+ 新进/加仓 - 减仓 + 年内表现加权排序',
+    returns: '收益 Top 20：按持仓市值加权的年内涨幅排序（持有股票年内表现，非基金净值）',
+    size: '规模 Top 20：按私募最新报告期持仓总市值排序',
+    add: '加仓 Top 20：按新进 + 加仓只数排序，同分看市值',
+    known: '知名私募：16 家常见主观/量化私募（高毅、重阳、睿郡、聚鸣、景林、明汯、盘京、涌津、宁泉、仁桥、青骊、星石、正圆、灵均、石锋、九坤）'
+  };
+  function renderPrivate() {
+    const grid = $('#peGrid'); if (!grid) return;
+    const st = PR.stats || {};
+    const meta = $('#peMeta');
+    if (meta) meta.textContent = `报告期 ${PR.period || '—'}（${PR.period_label || ''}）· ${st.total || 0} 条 · ${st.orgs || 0} 家机构 · ${st.stocks || 0} 只股票`;
+    const rb = $('#peRankBar');
+    if (rb) rb.hidden = peMode !== 'brand';
+    const statsEl = $('#peStats');
+    if (statsEl) statsEl.innerHTML = `共 <b>${st.total || 0}</b> 条私募十大流通股东记录（原始 ${st.raw_total || 0} 条去重） · 知名私募 <b>${st.famous || 0}</b> 条 / ${st.famous_stocks || 0} 只股票 · 本期新进 <span class="chg-new">${st.new || 0}</span> / 加仓 <span class="chg-add">${st.add || 0}</span> / 减仓 <span class="chg-cut">${st.cut || 0}</span> · 数据源：东方财富 F10 十大流通股东（HOLDER_TYPE=私募基金）`;
+    const note = $('#peRankNote');
+    if (peMode === 'brand') {
+      if (note) { note.hidden = false; note.textContent = PE_RANK_NOTE[peRank] || ''; }
+      const brands = PR.by_brand || [];
+      const byName = new Map();
+      for (const b of brands) {
+        // 同一知名私募多主体合并展示
+        const key = b.isFamous ? b.brand : b.org;
+        if (b.isFamous && byName.has(key)) {
+          const t = byName.get(key);
+          t.cap = r2x(t.cap + b.cap, 2); t.count += b.count;
+          t.new += b.new; t.add += b.add; t.cut += b.cut; t.flat += b.flat;
+          t._orgs.push(b.org);
+          const seen = new Set((t.stocks || []).map(x => x.code));
+          for (const st of (b.stocks || [])) if (!seen.has(st.code)) { t.stocks.push(st); seen.add(st.code); }
+          t.stocks.sort((x, y) => (y.cap || 0) - (x.cap || 0));
+          t.stock_n = t.stocks.length;
+        } else {
+          byName.set(key, { ...b, _orgs: [b.org], stocks: (b.stocks || []).slice() });
+        }
+      }
+      const merged = Array.from(byName.values());
+      const codes = ((PR.rank_lists || {})[peRank] || []);
+      const list = peRank === 'known'
+        ? codes.map(n => merged.find(b => b.isFamous && b.brand === n)).filter(Boolean)
+        : codes.map(n => merged.find(b => (b.isFamous ? b.brand : b.org) === n)).filter(Boolean);
+      const rows = list.length ? list : merged.slice(0, 20);
+      grid.innerHTML = rows.map((b, i) => peBrandCard(b, i)).join('') || '<div class="empty">暂无数据</div>';
+    } else {
+      if (note) note.hidden = false;
+      const isFamous = peMode === 'stock';
+      if (note) note.textContent = isFamous
+        ? '按个股：知名私募（16 家）扎堆的股票，按持有私募产品数排序；展开可看各产品持仓市值 / 流通股占比 / 增减'
+        : '全市场扎堆：全部私募基金（含产业基金、创投、政府引导基金）扎堆的股票，按持有产品数排序';
+      const list = (isFamous ? PR.by_stock : PR.by_stock_all) || [];
+      grid.innerHTML = list.slice(0, 50).map((s, i) => peStockCard(s, i, peMode)).join('') || '<div class="empty">暂无数据</div>';
+    }
+  }
+
+  /* ---------- 席位策略 ---------- */
+  let seatQ = '', seatSort = 'count', seatPage = 0;
+  const SEAT_PAGE = 40;
+  const seatOpen = new Set();
+  let seatRowsCache = null;
+  function r2x(v, n = 2) { return typeof v === 'number' ? Math.round(v * 10 ** n) / 10 ** n : v; }
+  function seatWinRate(s) { return s.tr && s.tr.length ? r2x((s.wins || 0) / s.tr.length * 100, 1) : null; }
+  function seatRows() {
+    if (seatRowsCache) return seatRowsCache;
+    const seats = (SEAT.seats || []).map((s, i) => ({ ...s, _i: i }));
+    seatRowsCache = seats;
+    return seats;
+  }
+  function seatFiltered() {
+    let arr = seatRows();
+    if (seatQ) arr = arr.filter(s => (s.n + ' ' + (s.k || '')).toLowerCase().includes(seatQ));
+    const avgOf = s => (s.avg == null ? -9999 : s.avg);
+    const wrOf = s => (s.tr && s.tr.length ? (s.wins || 0) / s.tr.length : -1);
+    if (seatSort === 'count') arr = arr.slice().sort((a, b) => (b.tr ? b.tr.length : 0) - (a.tr ? a.tr.length : 0) || avgOf(b) - avgOf(a));
+    else if (seatSort === 'win-desc') arr = arr.slice().sort((a, b) => wrOf(b) - wrOf(a) || (b.tr ? b.tr.length : 0) - (a.tr ? a.tr.length : 0));
+    else if (seatSort === 'win-asc') arr = arr.slice().sort((a, b) => wrOf(a) - wrOf(b) || (b.tr ? b.tr.length : 0) - (a.tr ? a.tr.length : 0));
+    else if (seatSort === 'return-desc') arr = arr.slice().sort((a, b) => avgOf(b) - avgOf(a));
+    else if (seatSort === 'return-asc') arr = arr.slice().sort((a, b) => avgOf(a) - avgOf(b));
+    return arr;
+  }
+  function seatDetailHtml(s) {
+    const D = SEAT.dates || [];
+    const dt = (i) => (i >= 0 && D[i]) ? D[i] : '—';
+    const sym = (code) => `${esc(stockName(code))} <small class="cd">${esc(code)}</small>`;
+    const ps = (s.ps || []).map(p => `<tr>
+        <td>${sym(p.c)}</td><td>${dt(p.s)}</td><td>${dt(p.e)}<small>${fmtNum(p.ep, 2)} 元</small></td>
+        <td>${dt(p.md)}<small>${fmtNum(p.mp, 2)} 元</small></td>
+        <td>${p.st ? '<span class="chg-tag chg-cut">待模拟卖出</span>' : '<span class="chg-tag chg-flat">持仓中</span>'}${p.ss >= 0 ? `<small>卖出披露 ${dt(p.ss)}</small>` : ''}</td>
+        <td class="${pcls(p.p)}">${p.p != null ? (p.p > 0 ? '+' : '') + fmtNum(p.p, 2) + '%' : '—'}</td>
+      </tr>`).join('');
+    const trs = (s.tr || []).map(t => `<tr>
+        <td>${sym(t.c)}</td><td>${dt(t.s)}</td><td>${dt(t.e)}<small>${fmtNum(t.ep, 2)} 元</small></td>
+        <td>${t.ss >= 0 ? dt(t.ss) : '—'}</td><td>${dt(t.x)}<small>${fmtNum(t.xp, 2)} 元</small></td>
+        <td>${t.r ? '披露净卖出' : '持有 5 日强制卖出'}</td>
+        <td class="${pcls(t.p)}">${t.p != null ? (t.p > 0 ? '+' : '') + fmtNum(t.p, 2) + '%' : '—'}</td>
+      </tr>`).join('');
+    const evs = (s.ev || []).slice(0, 60).map(e => {
+      const net = (e[2] || 0) - (e[3] || 0);
+      return `<tr><td>${dt(e[0])}</td><td>${sym(e[1])}</td><td>${Number(e[2] || 0).toLocaleString()} 万</td><td>${Number(e[3] || 0).toLocaleString()} 万</td><td class="${pcls(net)}">${net > 0 ? '+' : ''}${Number(net).toLocaleString()} 万</td></tr>`;
+    }).join('');
+    return `<div class="seat-detail-in">
+      <h4>当前持仓 <em>${(s.ps || []).length} 笔</em></h4>
+      ${ps ? `<div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>标的</th><th>净买入披露</th><th>模拟买入（日期 / 开盘价）</th><th>估值（日期 / 收盘价）</th><th>状态</th><th>浮动盈亏</th></tr></thead><tbody>${ps}</tbody></table></div>` : '<div class="muted small">暂无</div>'}
+      <h4>模拟交割记录 <em>${(s.tr || []).length} 笔</em></h4>
+      ${trs ? `<div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>标的</th><th>净买入披露</th><th>模拟买入（日期 / 价格）</th><th>净卖出披露</th><th>交割（日期 / 价格）</th><th>退出原因</th><th>单笔收益</th></tr></thead><tbody>${trs}</tbody></table></div>` : '<div class="muted small">暂无</div>'}
+      <h4>单日龙虎榜披露流水 <em>${(s.ev || []).length} 条${(s.ev || []).length > 60 ? ' · 仅展示最近 60 条' : ''}</em></h4>
+      ${evs ? `<div class="tbl-wrap"><table class="mini-tbl"><thead><tr><th>日期</th><th>标的</th><th>买入</th><th>卖出</th><th>净买入</th></tr></thead><tbody>${evs}</tbody></table></div>` : '<div class="muted small">暂无</div>'}
+    </div>`;
+  }
+  function renderSeat() {
+    const tbl = $('#seatTbl'); if (!tbl) return;
+    const st = SEAT.stats || {};
+    const meta = $('#seatMeta');
+    if (meta) meta.textContent = `近 60 交易日 · ${SEAT.start || '—'} 至 ${SEAT.end || '—'} · ${st.seats || 0} 家席位 · 已交割 ${st.trades || 0} 笔`;
+    const rule = $('#seatRule');
+    if (rule) rule.innerHTML = `模拟规则：某席位在某股披露<b>净买入</b> → 次日开盘买入；持有期内披露<b>净卖出</b> → 次日开盘退出；否则持有 <b>5 个交易日</b>强制卖出（开盘价）。按模拟交割日期统计，未扣费用和滑点；数据源：东方财富龙虎榜营业部买卖明细 + 同花顺前复权日线。`;
+    const kp = $('#seatKpis');
+    if (kp) kp.innerHTML = [
+      ['覆盖席位', (st.seats || 0).toLocaleString(), '', '家'],
+      ['已交割笔数', (st.trades || 0).toLocaleString(), '', '笔'],
+      ['整体胜率', st.winRate != null ? fmtNum(st.winRate, 1) : '—', st.winRate >= 50 ? 'up' : 'down', '%'],
+      ['平均收益', st.avg != null ? (st.avg > 0 ? '+' : '') + fmtNum(st.avg, 2) + '%' : '—', pcls(st.avg), ''],
+      ['当前持仓', (st.positions || 0).toLocaleString(), '', '笔'],
+      ['覆盖交易日', `${SEAT.price_coverage || 0}/${(SEAT.dates || []).length}`, '', '日']
+    ].map(([l, v, c, u]) => `<div class="fact"><small>${l}</small><b class="${c}">${v}${u}</b></div>`).join('');
+    const arr = seatFiltered();
+    const pages = Math.max(1, Math.ceil(arr.length / SEAT_PAGE));
+    if (seatPage >= pages) seatPage = pages - 1;
+    if (seatPage < 0) seatPage = 0;
+    const slice = arr.slice(seatPage * SEAT_PAGE, seatPage * SEAT_PAGE + SEAT_PAGE);
+    const cnt = $('#seatCount'); if (cnt) cnt.textContent = `${arr.length} 家席位 · 第 ${seatPage + 1}/${pages} 页`;
+    const head = '<thead><tr><th>席位</th><th>类型</th><th>已交割</th><th>胜率</th><th>平均收益</th><th>当前持仓</th><th></th></tr></thead>';
+    if (!slice.length) { tbl.innerHTML = head + '<tbody><tr><td colspan="7"><div class="empty">没有匹配的席位</div></td></tr></tbody>'; }
+    else {
+      const body = slice.map(s => {
+        const open = seatOpen.has(s._i);
+        const cntT = (s.tr || []).length;
+        const wr = seatWinRate(s);
+        return `<tr class="seat-row${open ? ' open' : ''}" data-si="${s._i}">
+          <td><b>${esc(s.n)}</b></td><td><span class="kind-tag kind-${esc(s.k || '营业部')}">${esc(s.k || '营业部')}</span></td>
+          <td>${cntT}</td><td class="${wr == null ? '' : (wr >= 50 ? 'up' : 'down')}">${wr == null ? '—' : fmtNum(wr, 1) + '%'}</td>
+          <td class="${pcls(s.avg)}">${s.avg == null ? '—' : (s.avg > 0 ? '+' : '') + fmtNum(s.avg, 2) + '%'}</td>
+          <td>${(s.ps || []).length}</td>
+          <td><button type="button" class="btn-mini" data-seat-toggle="${s._i}">${open ? '收起 ▴' : '明细 ▾'}</button></td>
+        </tr>
+        <tr class="seat-detail-row" data-seat-detail="${s._i}" ${open ? '' : 'hidden'}><td colspan="7">${open ? seatDetailHtml(s) : ''}</td></tr>`;
+      }).join('');
+      tbl.innerHTML = head + '<tbody>' + body + '</tbody>';
+    }
+    const pager = $('#seatPager');
+    if (pager) {
+      pager.innerHTML = pages > 1 ? `<button class="btn-mini" data-page="${seatPage - 1}" ${seatPage <= 0 ? 'disabled' : ''}>上一页</button>
+        <span class="pager-info">第 ${seatPage + 1} / ${pages} 页</span>
+        <button class="btn-mini" data-page="${seatPage + 1}" ${seatPage >= pages - 1 ? 'disabled' : ''}>下一页</button>` : '';
+    }
+  }
+  function renderSt() {
+    $$('#stSubtabs .stab').forEach(x => x.classList.toggle('on', x.dataset.st === stTab));
+    $$('.st-pane').forEach(p => { p.hidden = p.id !== 'st-' + stTab; });
+    if (stTab === 'consensus') renderConsensus();
+    else if (stTab === 'fund') renderFund();
+    else if (stTab === 'private') renderPrivate();
+    else if (stTab === 'seat') renderSeat();
+  }
+  const stAtEl = $('#stAt');
+  if (stAtEl) {
+    if (STG.at) {
+      const d = new Date(STG.at), b = new Date(d.getTime() + 8 * 3600000), p2 = (n) => String(n).padStart(2, '0');
+      stAtEl.textContent = `更新 ${b.getUTCFullYear()}-${p2(b.getUTCMonth() + 1)}-${p2(b.getUTCDate())} ${p2(b.getUTCHours())}:${p2(b.getUTCMinutes())}`;
+    } else stAtEl.textContent = '—';
+  }
+  const stTabsEl = $('#stSubtabs');
+  if (stTabsEl) stTabsEl.addEventListener('click', e => {
     const b = e.target.closest('.stab'); if (!b) return;
-    stTab = b.dataset.st;
-    $$('#stSubtabs .stab').forEach(x => x.classList.toggle('on', x === b));
-    renderStrategy();
+    stTab = b.dataset.st; renderSt();
   });
-  $('#stFilter').addEventListener('click', e => {
-    const b = e.target.closest('.fbtn'); if (!b) return;
-    stFilter = b.dataset.f;
-    $$('#stFilter .fbtn').forEach(x => x.classList.toggle('on', x === b));
-    renderStrategy();
+  const csFilterEl = $('#csFilter');
+  if (csFilterEl) csFilterEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    csFilter = b.dataset.f;
+    $$('#csFilter button').forEach(x => x.classList.toggle('on', x === b));
+    renderConsensus();
   });
-  $('#stQ').addEventListener('input', e => { stQ = e.target.value.trim().toLowerCase(); renderStrategy(); });
-  renderStrategy();
+  const csCsvEl = $('#csCsv');
+  if (csCsvEl) csCsvEl.addEventListener('click', exportConsensusCsv);
+  const csTblEl = $('#csTbl');
+  if (csTblEl) csTblEl.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    const tr = e.target.closest('tr.cs-row'); if (!tr) return;
+    const code = tr.dataset.code;
+    const d = tr.nextElementSibling;
+    if (!d || !d.classList.contains('cs-detail')) return;
+    const willOpen = d.hidden;
+    d.hidden = !willOpen; tr.classList.toggle('open', willOpen);
+    if (willOpen) csOpen.add(code); else csOpen.delete(code);
+  });
+  const fundModesEl = $('#fundModes');
+  if (fundModesEl) fundModesEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    fundMode = b.dataset.mode;
+    $$('#fundModes button').forEach(x => x.classList.toggle('on', x === b));
+    renderFund();
+  });
+  const fundGridEl = $('#fundGrid');
+  if (fundGridEl) fundGridEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-fund]'); if (!b) return;
+    const code = b.dataset.fund;
+    const box = fundGridEl.querySelector(`[data-fund-detail="${CSS.escape(code)}"]`);
+    if (!box) return;
+    const willOpen = box.hidden;
+    if (willOpen) { box.innerHTML = fundDetailHtml(code); box.hidden = false; fundOpen.add(code); }
+    else { box.hidden = true; fundOpen.delete(code); }
+    b.textContent = willOpen ? '收起持仓 ▴' : '查看重仓股 ▾';
+  });
+  const peModesEl = $('#peModes');
+  if (peModesEl) peModesEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    peMode = b.dataset.pf;
+    $$('#peModes button').forEach(x => x.classList.toggle('on', x === b));
+    renderPrivate();
+  });
+  const peRankEl = $('#peRankBar');
+  if (peRankEl) peRankEl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    peRank = b.dataset.perank;
+    $$('#peRankBar button').forEach(x => x.classList.toggle('on', x === b));
+    renderPrivate();
+  });
+  const peGridEl = $('#peGrid');
+  if (peGridEl) peGridEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-pe-toggle]'); if (!b) return;
+    const key = b.dataset.peToggle;
+    const box = peGridEl.querySelector(`[data-pe-detail="${CSS.escape(key)}"]`);
+    if (!box) return;
+    const willOpen = box.hidden;
+    if (willOpen) {
+      const [kind, ...rest] = key.split('|'); const id = rest.join('|');
+      box.innerHTML = kind === 'brand' ? peBrandDetailHtml(id) : peStockDetailHtml(id, kind);
+      box.hidden = false; peOpen.add(key);
+    } else { box.hidden = true; peOpen.delete(key); }
+    b.textContent = (willOpen ? '收起' : '展开') + (key.startsWith('brand|') ? '持仓' : '股东') + (willOpen ? ' ▴' : '明细 ▾');
+  });
+  function peBrandDetailHtml(org) {
+    const all = PR.by_brand || [];
+    const b = all.find(x => x.org === org); if (!b) return '';
+    const brand = b.isFamous ? b.brand : null;
+    let stocks = b.stocks || [];
+    if (brand) {
+      const seen = new Set(); const acc = [];
+      for (const x of all.filter(z => z.isFamous && z.brand === brand)) for (const st of (x.stocks || [])) if (!seen.has(st.code)) { seen.add(st.code); acc.push(st); }
+      stocks = acc.sort((x, y) => (y.cap || 0) - (x.cap || 0));
+    }
+    return `<div class="pe-list">${stocks.map(s => `<div class="pe-stock">
+      <span class="pe-st-name">${esc(s.name)}<small>${esc(s.code)}</small></span>
+      <span class="pe-st-cap">${fmtNum(s.cap, 2)} 亿</span>
+      <span class="pe-st-ratio">${fmtNum(s.ratio, 2)}%</span>
+      <span class="chg-tag ${CHG_CLS[s.change] || ''}">${CHG_LABEL[s.change] || '—'}</span>
+      <span class="pe-st-y ${pcls(s.year_pct)}">${s.year_pct != null ? (s.year_pct > 0 ? '+' : '') + fmtNum(s.year_pct, 1) + '%' : '—'}</span>
+    </div>`).join('')}</div>`;
+  }
+  function peStockDetailHtml(code, kind) {
+    const list = ((kind === 'stock' ? PR.by_stock : PR.by_stock_all) || []).find(x => x.code === code);
+    if (!list) return '';
+    return `<div class="pe-list">${(list.holders || []).map(h => `<div class="pe-holder">
+      <span class="pe-h-name">${esc(h.brand || h.org)}<small>${esc(h.product || h.org)}</small></span>
+      <span class="pe-h-cap">${fmtNum(h.cap, 2)} 亿</span>
+      <span class="pe-h-ratio">${fmtNum(h.ratio, 2)}%</span>
+      <span class="chg-tag ${CHG_CLS[h.change] || ''}">${CHG_LABEL[h.change] || '—'}</span>
+    </div>`).join('')}</div>`;
+  }
+  const seatQEl = $('#seatQ');
+  if (seatQEl) seatQEl.addEventListener('input', e => { seatQ = e.target.value.trim().toLowerCase(); seatPage = 0; renderSeat(); });
+  const seatSortEl = $('#seatSort');
+  if (seatSortEl) seatSortEl.addEventListener('change', e => { seatSort = e.target.value; seatPage = 0; renderSeat(); });
+  const seatTblEl = $('#seatTbl');
+  if (seatTblEl) seatTblEl.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const btn = e.target.closest('[data-seat-toggle]');
+    const row = e.target.closest('tr.seat-row');
+    if (!btn && !row) return;
+    const si = (btn || row).dataset.seatToggle || row.dataset.si;
+    const idx = Number(si);
+    const detail = seatTblEl.querySelector(`tr[data-seat-detail="${idx}"]`);
+    if (!detail) return;
+    const willOpen = detail.hidden;
+    if (willOpen) {
+      if (!detail.dataset.filled) { detail.querySelector('td').innerHTML = seatDetailHtml(seatRows()[idx]); detail.dataset.filled = '1'; }
+      detail.hidden = false; seatOpen.add(idx);
+    } else { detail.hidden = true; seatOpen.delete(idx); }
+    const b = seatTblEl.querySelector(`[data-seat-toggle="${idx}"]`);
+    if (b) b.textContent = willOpen ? '收起 ▴' : '明细 ▾';
+    seatTblEl.querySelector(`tr.seat-row[data-si="${idx}"]`)?.classList.toggle('open', willOpen);
+  });
+  const seatPagerEl = $('#seatPager');
+  if (seatPagerEl) seatPagerEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-page]'); if (!b || b.disabled) return;
+    seatPage = Number(b.dataset.page); renderSeat();
+    const top = $('#st-seat'); if (top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  renderSt();
 
   /* ============================================================
    * 情绪周期
