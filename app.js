@@ -1049,7 +1049,7 @@ function openColl(key){
 }
 
 /* ---------------- 个股 K 线弹窗 ---------------- */
-const KL_VER = '20261222-2051';
+const KL_VER = '20261223-556f';
 let klAll = null;        // 全量 K 线数据（懒加载后缓存）
 let klLoading = null;    // 加载中的 Promise
 let klChart = null;      // ECharts 实例
