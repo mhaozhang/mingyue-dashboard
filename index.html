@@ -49,7 +49,7 @@
 <title>明月行情与策略 · 多市场行情与策略看板</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23e8b64c%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23101620%27%3E%E6%98%8E%3C/text%3E%3C/svg%3E">
 <meta name="description" content="明月行情与策略 - A股行情、多策略模拟看板、策略广场、情绪周期与每日社交媒体纪要（行情数据来自同花顺，模拟净值不构成投资建议）">
-<link rel="stylesheet" href="./styles.css?v=7fa9ad14">
+<link rel="stylesheet" href="./styles.css?v=568c69bb">
 <script src="./vendor/echarts.min.js?v=334d8b37"></script>
 </head>
 <body>
@@ -76,6 +76,7 @@
     <button class="mtab" data-main="mingyue">明月策略</button>
     <button class="mtab" data-main="strategy">策略广场</button>
     <button class="mtab" data-main="hot">情绪周期</button>
+    <button class="mtab" data-main="private">民企甄选</button>
     <button class="mtab" data-main="notes">每日社交媒体纪要</button>
   </nav>
 
@@ -590,6 +591,45 @@
     </div>
   </section>
 
+  <section id="pane-private" class="pane" hidden>
+    <div class="kpis" id="privKpis"></div>
+
+    <section class="panel" style="margin-top:16px">
+      <div class="panel-h">
+        <div class="panel-t">明月策略 A股持仓 × 民企口径体检 <span class="pill" id="privHoldSum">—</span></div>
+        <span class="hint">与明月策略 31 只 A 股持仓实时交叉：股息率 / 连续分红 / 估值 / 市值 / 硬筛判定</span>
+      </div>
+      <div class="tbl-wrap"><table id="privHoldTbl"></table></div>
+    </section>
+
+    <section class="panel" style="margin-top:13px">
+      <div class="panel-h">
+        <div class="panel-t">全市场民企甄选 · 五维综合评分 <span class="pill" id="privPoolSum">—</span></div>
+        <div class="priv-bar">
+          <label>PE≤ <input type="number" id="pvPe" value="30" min="0"></label>
+          <label>股息≥ <input type="number" id="pvDv" value="2" min="0" step="0.1">%</label>
+          <label>市值≤ <input type="number" id="pvMv" value="100" min="0" step="10">亿</label>
+          <label>连分红≥ <input type="number" id="pvDy" value="3" min="0"></label>
+          <input type="search" id="pvQ" placeholder="代码 / 名称…" style="min-width:140px">
+          <button class="btn-mini" id="pvCsv">导出 CSV</button>
+        </div>
+      </div>
+      <div class="tbl-wrap"><table id="privPoolTbl"></table></div>
+    </section>
+
+    <div class="grid-main" style="margin-top:13px">
+      <section class="panel">
+        <div class="panel-h"><div class="panel-t">全市场速查 <span class="pill" id="privAllSum">—</span></div></div>
+        <div class="priv-bar" style="margin-bottom:10px"><input type="search" id="pvAllQ" placeholder="输入 5589 只 A 股任意代码 / 名称查分红、估值、硬筛判定" style="min-width:260px"></div>
+        <div class="tbl-wrap" style="max-height:420px"><table id="privAllTbl"></table></div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><div class="panel-t">个股民企体检卡 <span class="pill" id="privDetailName">点击左侧行</span></div></div>
+        <div id="privDetail"><div class="hint" style="padding:26px 4px">点击上方持仓或全市场速查中的任意标的，查看五维评分、分红历史与硬性筛选逐条判定。</div></div>
+      </section>
+    </div>
+  </section>
+
   <section id="pane-notes" class="pane" hidden>
     <section class="panel">
       <div class="panel-h"><div class="panel-t">每日社交媒体纪要</div><a class="nav-link" href="./notes.html" target="_blank" rel="noopener">独立页打开 ↗</a></div>
@@ -598,7 +638,7 @@
   </section>
 
   <footer>
-    <div>行情、基金持仓、热股榜、龙虎榜与涨跌停数据来自<b>同花顺金融数据 API</b>（截至上方标注时间）；「明月策略」净值/仓位/调仓为确定性模拟演示数据。本页面仅用于产品演示与研究交流，<b>不构成任何投资建议</b>，不代表真实交易业绩。历史模拟收益不代表未来表现，市场有风险，决策需谨慎。</div>
+    <div>行情、基金持仓、热股榜、龙虎榜、涨跌停与民企甄选（估值/分红/财务/评分）数据来自<b>同花顺金融数据 API</b>（截至上方标注时间），总市值与实时价补充自腾讯公开行情；「民企甄选」按名称关键词推定国资、以 stock_tool 硬筛与五维评分呈现，非工商/投资口径。「明月策略」净值/仓位/调仓为确定性模拟演示数据。本页面仅用于产品演示与研究交流，<b>不构成任何投资建议</b>，不代表真实交易业绩。历史模拟收益不代表未来表现，市场有风险，决策需谨慎。</div>
   </footer>
 
 </div>
@@ -633,6 +673,8 @@
 <script src="./strategy-data.js?v=dcec41b4"></script>
 <script src="./market-data.js?v=74c2a30b"></script>
 <script src="./leader-data.js?v=cc6ec3e1"></script>
+<script src="./private-data.js?v=678879e3"></script>
+<script src="./private.js?v=b0b74a84"></script>
 <script src="./market.js?v=e82c8b9a"></script>
 <script src="./analytics.js?v=e06329e1"></script>
 </body>
