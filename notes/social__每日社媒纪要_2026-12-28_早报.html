@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日社交媒体纪要 2026-12-28 早报</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#1c2026;
+ font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+header{background:linear-gradient(135deg,#101c33,#1d3a63 55%,#25507f);color:#fff;
+ border-radius:16px;padding:26px 28px;margin-bottom:22px;
+ box-shadow:0 8px 26px rgba(16,28,51,.22)}
+header h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
+header .meta{font-size:13px;opacity:.85;line-height:1.9}
+header .chips{margin-top:12px}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+ border-radius:20px;padding:3px 12px;font-size:12.5px;margin:0 8px 6px 0}
+section{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:18px;
+ box-shadow:0 2px 10px rgba(20,30,50,.07)}
+h2{margin:0 0 14px;font-size:19px;padding-left:12px;border-left:4px solid #25507f;line-height:1.3}
+h3{margin:18px 0 8px;font-size:15.5px;color:#1d3a63}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th{background:#eef2f8;text-align:left;padding:9px 11px;font-weight:600;color:#243b5e;
+ border-bottom:2px solid #dfe6f0;font-size:13.5px}
+td{padding:9px 11px;border-bottom:1px solid #eef1f5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.up{color:#d93025;font-weight:600}
+.down{color:#137333;font-weight:600}
+/* —— 正文四档标色：荧光笔式下划底，比纯改字色更醒目且不压阅读 —— */
+.k-core{color:#a81a12;font-weight:700;border-radius:3px;
+ background:linear-gradient(transparent 38%,#f8cfc9 38%);padding:0 2px}
+.k-data{color:#14479a;font-weight:600;border-radius:3px;
+ background:linear-gradient(transparent 38%,#cfe0fa 38%);padding:0 2px}
+.k-risk{color:#8a5700;font-weight:700;border-radius:3px;
+ background:linear-gradient(transparent 38%,#fbe3b0 38%);padding:0 2px}
+.k-todo{color:#5f2b87;font-weight:600;border-radius:3px;
+ background:linear-gradient(transparent 38%,#e3cdf7 38%);padding:0 2px}
+/* —— 重点结论块：用来包住"今天就这一条最重要"的段落 —— */
+.keybox{background:#fff5f4;border:1px solid #f7c9c4;border-left:4px solid #d93025;
+ border-radius:0 10px 10px 0;padding:13px 18px;margin:13px 0;font-size:14.5px}
+.keybox .kt{font-size:11.5px;font-weight:800;color:#b31d16;letter-spacing:1.5px;
+ display:block;margin-bottom:5px}
+/* —— 等级徽章（浅底，可在正文/表格/速读里通用） —— */
+.lv{display:inline-block;border-radius:5px;padding:1px 8px;font-size:11.5px;
+ font-weight:700;margin-right:6px;letter-spacing:.2px;white-space:nowrap}
+.lv-core{background:#fdeceb;color:#b31d16;border:1px solid #f6c9c5}
+.lv-imp{background:#fff3e0;color:#a85a00;border:1px solid #f8ddb6}
+.lv-data{background:#e9f0fd;color:#1a56b3;border:1px solid #c6d8f7}
+.lv-risk{background:#fff8e1;color:#8a6100;border:1px solid #f4e2a8}
+.lv-todo{background:#f4ebfb;color:#6f3596;border:1px solid #e0cdf2}
+.lv-watch{background:#e6f6f4;color:#0b6b62;border:1px solid #bce7e2}
+/* —— 影响方向标签（A股习惯：利多红 / 利空绿） —— */
+.imp{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;
+ padding:1px 8px;margin-left:7px;white-space:nowrap}
+.imp-up{background:#fdeceb;color:#b31d16;border:1px solid #f6c9c5}
+.imp-down{background:#e7f6ec;color:#0f6b34;border:1px solid #c3e8d1}
+.imp-flat{background:#eef1f6;color:#55637a;border:1px solid #dde3ec}
+/* —— 60 秒速读区（深色，与正文形成对比，一眼区分） —— */
+.flash{background:linear-gradient(158deg,#0f1c31,#1a2f4e 58%,#223a5c);color:#eaf1fb;
+ border-radius:16px;padding:24px 26px 20px;margin-bottom:20px;
+ box-shadow:0 10px 30px rgba(13,24,42,.28)}
+.flash h2{color:#fff;border-left-color:#ffc93c;margin-bottom:10px}
+.flash .lead{font-size:14.5px;line-height:1.8;color:#d5e2f4;margin:0 0 16px;
+ background:rgba(255,255,255,.075);border-radius:10px;padding:12px 16px;
+ border-left:3px solid #ffc93c}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+.legend span{font-size:11.5px;border-radius:6px;padding:2px 9px;font-weight:600}
+.flash ol{list-style:none;margin:0;padding:0;counter-reset:f}
+.fi{position:relative;background:rgba(255,255,255,.055);
+ border:1px solid rgba(255,255,255,.1);border-radius:12px;
+ padding:13px 16px 13px 54px;margin-bottom:10px;transition:.15s}
+.fi:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transform:translateX(2px)}
+.fi::before{counter-increment:f;content:counter(f);position:absolute;left:15px;top:11px;
+ font-size:21px;font-weight:800;color:rgba(255,255,255,.28);font-variant-numeric:tabular-nums}
+.fi .bar{position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:5px;
+ box-shadow:0 0 10px -1px currentColor}
+.fi .hd{font-size:15.5px;font-weight:700;color:#fff;line-height:1.55}
+.fi .dt{font-size:13.5px;color:#c6d5ea;margin-top:5px;line-height:1.72}
+.fi .ft{margin-top:8px;font-size:12px;color:#94a8c4}
+.flash .foot{font-size:12.5px;color:#a4b9d6;margin-top:12px;
+ border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+.quote{border-left:3px solid #c9d4e3;background:#fafbfd;padding:10px 14px;margin:10px 0;
+ border-radius:0 8px 8px 0;font-size:14px;color:#2c3440}
+.quote .who{display:block;font-size:12.5px;color:#7b8798;margin-top:6px}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.warn{background:#fff8e6;border:1px solid #f3dca8;border-radius:10px;padding:12px 16px;
+ font-size:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.card{background:#f8fafd;border:1px solid #e3eaf4;border-radius:11px;padding:14px 16px}
+.card .t{font-size:12.5px;color:#6b7a8f;margin-bottom:4px}
+.card .v{font-size:19px;font-weight:700;color:#17345c}
+.card .s{font-size:12.5px;color:#7b8798;margin-top:4px}
+footer{text-align:center;font-size:12.5px;color:#8a95a5;padding:18px 0}
+.src{font-size:12.5px;color:#6b7a8f}
+.badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:1px 7px;margin-right:6px;
+ background:#eef2f8;color:#405a7c}
+.tbl-quote{table-layout:fixed}
+.tbl-quote th:nth-child(1),.tbl-quote td:nth-child(1){width:92px}
+.tbl-quote th:nth-child(2),.tbl-quote td:nth-child(2){width:112px}
+.tbl-quote th:nth-child(4),.tbl-quote td:nth-child(4){width:108px}
+.tbl-quote td{word-break:break-word}
+/* 窄屏：原固定列 92+112+108=312px 会挤掉第3列导致中文竖排，改成卡片式 */
+@media(max-width:680px){
+ .wrap{padding:14px 12px 60px}
+ header{padding:20px 18px}
+ header h1{font-size:21px}
+ section{padding:16px 14px}
+ table{font-size:13px}
+ .tbl-quote tr{display:block;border:1px solid #e3eaf4;border-radius:10px;
+  padding:10px 12px;margin:0 0 12px;background:#fafcff}
+ .tbl-quote th{display:none}
+ .tbl-quote td{display:block;border:none;padding:4px 0;width:auto!important;
+  word-break:break-word;white-space:normal}
+ .tbl-quote td:nth-child(1){font-weight:600;color:#1d3a63}
+ .tbl-quote td:nth-child(2){color:#6b7a8f;font-size:12.5px}
+ .tbl-quote td:nth-child(4){color:#a81a12;font-size:12.5px}
+}
+</style></head><body><div class="wrap">
+<header>
+  <h1>每日社交媒体纪要 · 2026-12-28（周一）早报</h1>
+  <div class="meta">
+    覆盖：Reddit / X / 雪球 / 股吧 / 微博 / 小红书　|　主题：AI · 半导体 · AI硬件（光通信 · 存储 HBM/NAND/DRAM · 算力/服务器）<br>
+    采集窗口：12-27 20:00 → 12-28 08:00（近 12 小时）　|　生成时间：2026-12-28 08:00
+  </div>
+  <div class="chips">
+    <span class="chip">政策·出口管制 6 平台共振</span>
+    <span class="chip">存储 HBM4E 量产</span>
+    <span class="chip">光模块 砍单恐慌</span>
+    <span class="chip">英伟达自研模型</span>
+    <span class="chip">地缘风险升温</span>
+  </div>
+</header>
+
+<section class='flash'><h2>60 秒速读 · 今天最值得知道的 10 件事</h2><div class='lead'>特朗普深夜发文拒签芯片出口管制法案、允许其自动成为法律，六平台共振；但白宫同步警告该法案恐引「对台攻击不可避免」，美股期货盘前三大期指走弱——政策靴子落地，地缘风险与存储见顶担忧未消，AI 硬件「产业强、股价弱」的裂口仍在。</div><div class='legend'><span class='lv-core'>核心事实</span><span class='lv-imp'>重要变化</span><span class='lv-data'>关键数据</span><span class='lv-risk'>风险/反主流</span><span class='lv-todo'>待核实</span><span class='lv-watch'>值得盯</span></div><ol><li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>政策</span>特朗普拒签《2026 出口管制现代化法案》，1 月 1 日自动成法<span class='imp imp-flat'>中性</span></div><div class='dt'>12-27 深夜发长文：法案「无必要、严重损害美中关系、仅虚张声势」，不会签署、也不否决——按宪法规定送达 10 天不签即自动成为法律（1 月 1 日生效）；再次称「目前计划所有芯片都产自中国台湾」。六平台共振（X/微博/股吧资讯/小红书/Reddit），A 股散户分歧解读：「最大的利好就是特朗普不会签署，今天高开 4 个点以上」vs「特朗普拒签了，算利好吗？」。</div><div class='ft'>X @EricLDaugh/@AP/@AJEnglish + 微博 @新浪科技/@中新经纬/@纪春生在美国 + 股吧 + 小红书 @发牌员</div></li><li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>存储</span>SK 海力士 32GB HBM4E 量产：8 层、>16Gbps、能效 +20%<span class='imp imp-up'>利多</span></div><div class='dt'>8 层 DRAM 堆叠、32GB 封装、单引脚 >16Gbps、能效较 HBM4 +20%；48GB 12 层在开发；已向客户送样但未披露客户与认证结果。此前 12-27 早报「提前量产」被证实，存储升级节奏加快。</div><div class='ft'>Reddit r/Semiconductors + X @0xpipi/@PWenzhen76938/@TheAbundanceAge</div></li><li class='fi'><span class='bar' style='background:#ff9f43'></span><div class='hd'><span class='lv lv-imp'>重要变化</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>AI</span>黄仁勋：英伟达要自研前沿模型，与 OpenAI/Anthropic/Google 竞争<span class='imp imp-flat'>中性</span></div><div class='dt'>黄仁勋称英伟达计划自建前沿 AI 模型，直接与最大客户 OpenAI/Anthropic/Google 竞争；传闻其内部模型已击败 GPT Ada 与 Opus 5.6（待核实）。「与客户竞争」是英伟达商业模式的新变量，利空客户关系、利多算力竞赛叙事。</div><div class='ft'>X @Kalshi/@BullTheoryio/@theaidesk_</div></li><li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>光模块</span>英伟达各投 20 亿美元 Coherent 与 Lumentum<span class='imp imp-up'>利多</span></div><div class='dt'>据 Nikkei xTECH，英伟达投资 Coherent、Lumentum 各 20 亿美元，两者均在 CPO 地图上（与 TSMC、博通并列）——光模块/光通信长期需求背书，对冲近期砍单恐慌。</div><div class='ft'>X @NEWS2082680（trendforce 转引）</div></li><li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>集中度</span>SpaceX 为英伟达最大客户，2027 占 NVL72 出货 20-40%<span class='imp imp-flat'>中性</span></div><div class='dt'>SpaceX 自 2026 下半年成为英伟达最大客户，预计 2027 年占 NVL72 机架出货 20%-40%；xAI 曾测试约 6000 颗 AMD 处理器（因改写软件量太大未推广），马斯克多次因价格争议暂停采购英伟达芯片数周。</div><div class='ft'>X @G2AIStack/@ZhuLingxuan</div></li><li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>存储</span>德银：HBM 短缺致 GPU 无法完成装配，或持续到 2028<span class='imp imp-up'>利多</span></div><div class='dt'>德银称英伟达 GPU 库存虽在积累但「不完整」——严重 HBM 内存短缺阻碍功能单元最终装配，预计 2028 年前 GPU 无法运转；美光 2027 年 HBM 已全部售罄。「短缺不缓解、反而在加速」。</div><div class='ft'>X @pequityresearch/@TheAbundanceAge</div></li><li class='fi'><span class='bar' style='background:#ff9f43'></span><div class='hd'><span class='lv lv-imp'>重要变化</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>地缘</span>白宫警告：芯片法案恐引「中国对台攻击不可避免」<span class='imp imp-down'>利空</span></div><div class='dt'>据 Axios，白宫向共和党议员警告新出口限制可能让中国对台攻击「不可避免」；特朗普假期代发的短信召集紧急会议。地缘风险升温，直接压制半导体/AI 硬件风险偏好。</div><div class='ft'>X @firesidealpha/@DeItaone/@JonTrader</div></li><li class='fi'><span class='bar' style='background:#4c8dff'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>情绪</span>美股期货盘前三大期指全跌，纳指 -0.57% 最深<span class='imp imp-down'>利空</span></div><div class='dt'>标普期指 7468.50（-0.34%）、道指期指 50767.00（-0.22%）、纳指期指 28111.25（-0.57%）；VIX 14.82（UNCH）仍在 52 周低 13.38 上方约 10%。周一避险情绪先行。</div><div class='ft'>Yahoo Finance（大陆端可用）+ CNBC 双源一致</div></li><li class='fi'><span class='bar' style='background:#ffb020'></span><div class='hd'><span class='lv lv-risk'>风险/反主流</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>存储</span>高盛：存储 2027 转跌，DRAM +12%/NAND -5%<span class='imp imp-down'>利空</span></div><div class='dt'>高盛预计 2027 年 DRAM +12%、NAND -5%，低于市场共识（+17%/+7%）；2028 年 DRAM -17%、NAND -13%。与「短缺到 2028」的产业共识直接对撞——本轮涨价 300% 后的见顶担忧抬头。</div><div class='ft'>X @BullRush__</div></li><li class='fi'><span class='bar' style='background:#ff9f43'></span><div class='hd'><span class='lv lv-risk'>风险/反主流</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>光模块</span>砍单恐慌 +「Meta 1.6T 订单砍半」待核实<span class='imp imp-down'>利空</span></div><div class='dt'>雪球「很多光模块到了很恐慌地步，感觉 27 或 28 年就要走下坡」；传 Meta 2027 年 1.6T 订单从 500 万只砍到 200 万只、中国厂商订单排到 2027 底（待核实）；股吧「你想抄中际旭创的底，中际旭创想抄你家！」。A 股科技情绪冰点，但英伟达 20 亿投资为长期背书。</div><div class='ft'>雪球 @戊-戌/@风清云淡祥和的日子 + 股吧中际旭创吧</div></li></ol><div class='foot'>标签体系：核心事实 / 重要变化 / 关键数据 / 风险反主流 / 待核实 / 值得盯；涨跌按 A 股习惯（红涨绿跌）。</div></section>
+
+<section>
+  <h2>一、今日一句话</h2>
+  <p>特朗普深夜拒签芯片出口管制法案、允许其 1 月 1 日自动成法，让「美中缓和」预期升温、A 股散户解读为利好（高开预期），但<span class="k-core">白宫同步警告恐引「对台攻击不可避免」+ 美股期货盘前走弱 + 高盛看存储 2027 转跌</span>——<span class="k-risk">政策靴子落地，地缘与存储见顶风险未消</span>，AI 硬件「产业强、股价弱」的裂口仍在。</p>
+  <div class="keybox"><span class="kt">重点 · 今天最该盯的一手信号</span>特朗普「不签也不否决」→ 法案<span class="k-data">1 月 1 日自动生效</span>（此前 12-27 早报「确认签署」判断被证伪）；但白宫「对台攻击不可避免」警告 + 美股期货盘前纳指 -0.57%，<span class="k-core">政策落地 ≠ 不确定性消除</span>，反而把地缘风险推上台面。</div>
+</section>
+
+<section>
+  <h2>二、四市场速览</h2>
+  <table>
+    <tr><th>市场</th><th>表现</th><th>关键标的 / 事件</th></tr>
+    <tr><td>美股<br><span class="src">12-24 圣诞半日收盘</span></td>
+        <td>道指 <span class="up">50539.15（+0.86%）</span>、纳指 <span class="up">25187.15（+0.63%）</span>、标普 <span class="up">7430.93（+0.71%）</span>；12-25 休市、12-26/27 周末无新交易；<span class="k-risk">期货盘前走弱</span>：标普 7468.50（-0.34%）、道指 50767.00（-0.22%）、纳指 28111.25（-0.57%）</td>
+        <td>英伟达 <span class="up">141.83（+0.72%）</span>、美光 <span class="down">760.19（-1.41%）</span>、博通 <span class="down">398.38（-0.32%）</span>、Lumentum <span class="down">632.33（-1.81%）</span>、AMD <span class="down">481.10（-1.34%）</span>；黄仁勋「自研前沿模型」+ SpaceX 占 NVL72 出货 20-40%</td></tr>
+    <tr><td>日韩台<br><span class="src">12-25 收盘</span></td>
+        <td>日经 <span class="down">60170.79（-0.12%）</span>、韩国 KOSPI <span class="down">5184.48（-1.18%）</span>、台湾加权 <span class="up">38040.02（+2.06%）</span></td>
+        <td>SK 海力士 32GB HBM4E 量产；三星 1.4nm「One Team」正式进入 2029 量产轨道（Reddit 128 分）；台积电为「制裁台积电是最好反制」讨论焦点（待核实）</td></tr>
+    <tr><td>港股<br><span class="src">12-25 收盘</span></td>
+        <td>恒生 <span class="up">22697.41（+0.46%）</span></td>
+        <td>芯片出口管制成法对港股半导体/红筹情绪影响待观察；反制叙事（网络安全+稀土）升温</td></tr>
+    <tr><td>A股<br><span class="src">12-25 收盘</span></td>
+        <td>上证 <span class="down">3557.74（-0.72%）</span>、深成 <span class="down">10310.05（-1.60%）</span>、创业板 <span class="down">2189.33（-2.18%）</span>、科创50 <span class="down">1234.62（-2.25%）</span>；今日 12-28 开盘关注<span class="k-watch">高开</span></td>
+        <td>中际旭创 <span class="down">361.74（-4.20%）</span> 创年内新低、新易盛 <span class="down">156.36（-3.36%）</span>、兆易 <span class="down">199.93（-3.18%）</span>、长鑫 <span class="down">36.98（-1.15%）</span>、佰维 <span class="down">130.37（-1.40%）</span>；网安+稀土涨停潮（启明星辰/天融信/格尔软件/电科网安 +10%、盛和资源）</td></tr>
+  </table>
+  <p class="src">口径：美股为 12-24 圣诞半日收盘、期货为 12-28 盘前；日韩台/港股为 12-25 收盘；A 股为 12-25 收盘（今日 12-28 开盘前）。美股期货与指数来自 Yahoo Finance 全球市场条 + 东财 push2 全球指数交叉一致；个股来自东财 push2（美股 ÷1000、A 股 ÷100）。</p>
+</section>
+
+<section>
+  <h2>三、市场方向与情绪判断（VIX + 社媒）</h2>
+  <table>
+    <tr><th>指标</th><th>读数</th><th>解读</th></tr>
+    <tr><td>VIX（CBOE 波动率）</td>
+        <td><span class="up">14.82（UNCH，0.00%）</span><br><span class="src">12/24/26 EST 圣诞半日收盘静态；52 周 13.38 - 40.03</span></td>
+        <td>CNBC + Yahoo 双源一致（大陆端本轮 Yahoo 可用）。12-25 休市、12-26/27 周末，VIX 为静态读数；距 52 周低 13.38 仅约 10%，<span class="k-risk">恐慌极低</span>，但期货盘前走弱显示避险在累积</td></tr>
+    <tr><td>方向</td>
+        <td><span class="down">震荡偏空</span></td>
+        <td>①美股期货盘前三大期指全跌（纳指 -0.57% 最深）；②白宫「对台攻击不可避免」警告——地缘风险升温；③高盛看存储 2027 转跌 + DDR5 现货 -10%；④光模块/存储 A 股端极度悲观。支撑：VIX 低位 + 特朗普拒签（美中缓和）+ HBM4E 量产/美光 2027 售罄/英伟达 20 亿投资光模块。政策靴子落地但不确定性未消</td></tr>
+    <tr><td>情绪</td>
+        <td><span class="down">中性偏恐惧</span>（两市场错位）</td>
+        <td>A 股科技端：股吧/雪球光模块恐慌（「中际旭创想抄你家」「年内新低」、长鑫「又是来圈钱的」）——<span class="k-risk">恐惧</span>；美股端：WSB 悲情收割帖 2656 分 +「2027 SHORT and CHILL」473 分，散户自嘲偏空，但 VIX 低位——<span class="k-data">未到极端</span>。整体恐惧升温、未见贪婪</td></tr>
+    <tr><td>热点集中度</td>
+        <td><span class="up">极高</span></td>
+        <td>四条线并进：芯片出口管制自动成法 / 存储 HBM4E 量产 / 英伟达自研模型 + 光模块 20 亿投资 / 地缘风险（对台）。无主线外的独立增量，分歧全挤在这几条上</td></tr>
+  </table>
+  <p class="src">判断口径：VIX 数值 + 六平台社媒多空信号 + 热点集中度。VIX 取不到时按规则试新浪/东财，本轮 CNBC 与 Yahoo 双源均取到，未用单源。</p>
+</section>
+
+<section>
+  <h2>四、光通信 / 存储：今天在吵什么</h2>
+  <h3>光通信</h3>
+  <p>砍单恐慌仍在发酵。雪球「很多光模块到了很恐慌地步，感觉 27 年或 28 年就要走下坡路了」，且传<span class="k-todo">Meta 2027 年 1.6T 光模块订单从 500 万只砍到 200 万只、中国厂商订单却排到 2027 年底</span>（@戊-戌，<span class="k-todo">待核实</span>）——一条「砍单 + 中国订单排满」的耐人寻味组合。股吧中际旭创吧情绪更直白：「还有投资价值吗？光模块不需要了吗」「<span class="k-core">你想抄中际旭创的底，中际旭创想抄你家！</span>」；雪球 @风清云淡祥和的日子称「现在很多光模块到了很恐慌地步」。</p>
+  <p>但产业与资金端给出反向信号：<span class="k-core">英伟达各投 20 亿美元 Coherent 与 Lumentum</span>（Nikkei xTECH，均在 CPO 地图，与 TSMC/博通并列）——长期需求背书；雪球 @冰无糖可乐认为「中际旭创估值已更接近 2024 年初的宁德时代，可能重演宁德走势」（观点）；雪球 @高教大道「PCB 比光模块还难做、高阶 HDI 英伟达工程师都要驻场」——上游材料端仍紧。@carrioresearch 转 CAICT 报告：<span class="k-risk">CPO 在中国不占优，北美走紧耦合垂直整合、中国整体绕开 CPO 建设</span>——结构分歧。</p>
+  <p>反制视角：雪球 @素雅的小观测员「倘若美国落地出口管制法案，可通过禁止高端数通光模块对美出口反制——但综合产业格局看并不妥当，大概率杀敌八百、自损一千」（<span class="k-watch">值得盯</span>，反制方向与光模块出口的权衡）。</p>
+  <div class="keybox"><span class="kt">重点 · 光模块今天最该看清的</span>「<span class="k-data">Meta 1.6T 砍单传闻</span>」与「<span class="k-data">英伟达 20 亿投资 Coherent/Lumentum</span>」同日出现——<span class="k-risk">短期恐慌 vs 长期背书</span>。前者待核实、后者为机构/产业口径，别把传闻当事实、把背书当解药。</div>
+  <h3>存储</h3>
+  <p>多空对撞最激烈的一天。<span class="k-core">SK 海力士 32GB HBM4E 正式量产</span>（8 层、>16Gbps、能效 +20%、48GB 12 层开发中、已送样未披露客户）——存储升级加速，Reddit r/Semiconductors + X @0xpipi/@PWenzhen76938/@TheAbundanceAge 三源共振；<span class="k-data">德银：HBM 短缺致英伟达 GPU 无法完成最终装配、或持续到 2028</span>；<span class="k-data">美光 2027 年 HBM 已售罄</span>（@TheAbundanceAge）——「短缺不缓解、反而在加速」。</p>
+  <p>但看空派同日发力：<span class="k-core">高盛预计 2027 年 DRAM +12%、NAND -5%</span>（低于共识 +17%/+7%）、<span class="k-risk">2028 年 DRAM -17%、NAND -13%</span>——本轮涨价 300% 后的见顶担忧；<span class="k-risk">DDR5 现货价 -10%</span>（16Gb DDR5 自 10 月底 $61.33→$54.83，@OwnYourCompute）——现货先于合约转弱；雪球 @JEDI 关键长文《谁在付钱，瓶颈在哪》给出中性判断：<span class="k-data">AI 链 2027 上半年仍紧、存储最先转松；云厂商现金流变薄、2027 更多开支要靠发债</span>——「最先转松」是分歧核心。</p>
+  <p>国产存储：雪球 @舱總伽對「美国新法案把光刻机和维修都管起来，国内两家存储厂扩产被拖慢，机器坏了修都要许可证；自己造的光刻机 2026 年才 5 台、2027 年目标 20 台，补不上缺口」（<span class="k-watch">值得盯</span>）；股吧长鑫吧「长鑫科技上市原以为国家芯片树立标杆，现在看来买入长鑫真是难以解套，又是来圈钱的」——情绪悲观；「<span class="k-data">1.9 万亿待解禁！硬科技新股明年迎大考</span>」供给压力。台系存储（南亚科/华邦电/晶豪）过去 4 个月营收维持高位且环比微增（@vholic）。</p>
+</section>
+
+<section>
+  <h2>五、分歧与需要盯的事</h2>
+  <ul>
+    <li><span class="lv lv-core">已证伪</span> 12-27 早报「特朗普确认签署出口管制法案（不否决）」——本轮特朗普深夜发文「不会签署、也不否决」，<span class="k-todo">法案 1 月 1 日自动成法</span>。判断被证伪，此前「确认签署」口径作废。</li>
+    <li><span class="lv lv-todo">待核实</span> Meta 1.6T 光模块订单「500 万只砍到 200 万只」（雪球 @戊-戌）——无公司/机构口径佐证，仅供应链传闻；与「中国厂商订单排到 2027 底」并存，方向存疑。</li>
+    <li><span class="lv lv-risk">口径冲突</span> 高盛「存储 2027 转跌（DRAM +12%/NAND -5%）」vs 德银「HBM 短缺到 2028」+ 美光「2027 HBM 售罄」——同一时点、看涨看空并存；关键在<span class="k-risk">「最先转松的品种」（NAND vs HBM）</span>与「2027 价格拐点是否提前」。</li>
+    <li><span class="lv lv-todo">待核实</span> 黄仁勋「英伟达自研前沿模型已击败 GPT Ada/Opus 5.6」（X @theaidesk_）+「黄仁勋亲自参加每周两次模型评估会」（@WildVariable01）——均属传闻，官方仅确认「英伟达计划自建前沿模型」。</li>
+    <li><span class="lv lv-watch">值得盯</span> 中国反制方向：@立刚看科技「制裁台积电是对美国芯片法案最好的反制」+ 网安/稀土涨停潮（启明星辰/天融信/格尔软件/电科网安 +10%、盛和资源）+ 股吧「北方稀土涨了，反倒让我有点不放心」——若中国实质反制落地，光模块出口与台系供应链首当其冲。</li>
+    <li><span class="lv lv-data">口径</span> 美中期指/指数用 Yahoo 全球市场条 + 东财 push2 双源交叉一致；美股期货为 12-28 盘前（非收盘），与 12-24 收盘分列不混写；小红书笔记正文因平台限制「暂时无法浏览」，仅记录标题信号，未独立采信正文。</li>
+  </ul>
+  <div class="warn">明确区分：产业硬事实是——SK 海力士 32GB HBM4E 量产（8 层、>16Gbps、+20%）、英伟达各投 20 亿美元 Coherent/Lumentum、德银「HBM 短缺到 2028」、美光 2027 HBM 售罄、SpaceX 占 NVL72 出货 20-40%；观点/传闻是——Meta 1.6T 砍单、英伟达自研模型击败 GPT Ada/Opus 5.6、中际旭创「重演宁德走势」、雪球「杀敌八百自损一千」；无法核实的是——高盛/德银目标价与拐点细节（转述）、白宫「对台攻击不可避免」警告的措辞、台积电反制表态。</div>
+</section>
+
+<section>
+<h2>六、各平台采集概况</h2>
+<div class="grid"><div class='card'><div class='t'>Reddit</div><div class='v'>登录正常</div><div class='s'>r/WSB·stocks·investing·Semiconductors，热帖+评论</div></div><div class='card'><div class='t'>X / Twitter</div><div class='v'>登录正常</div><div class='s'>@Michaelzhang7cn，时间线+10 组站内搜索</div></div><div class='card'><div class='t'>雪球</div><div class='v'>登录正常</div><div class='s'>明月浩瀚，首页+光模块/存储/HBM/半导体搜索</div></div><div class='card'><div class='t'>股吧</div><div class='v'>登录正常</div><div class='s'>明月浩瀚，中际旭创/长鑫/兆易/新易盛/佰维 5 吧</div></div><div class='card'><div class='t'>微博</div><div class='v'>登录正常</div><div class='s'>明月浩瀚，热搜榜+「芯片 出口管制」搜索</div></div><div class='card'><div class='t'>小红书</div><div class='v'>登录正常</div><div class='s'>含发布/通知/我，AI硬件/存储芯片/光模块/AI投资搜索</div></div></div>
+<p class="src">六平台登录态全部正常，未触发登录干预，全程只读（不发帖/不评论/不点赞/不关注/不退出）。Reddit、X、雪球、股吧、微博、小红书 6 个平台标签用完全部关闭；本地预览标签已关闭。小红书笔记正文受平台「暂时无法浏览」限制，按规则未反复重试，仅记录标题信号。</p>
+</section>
+
+<section>
+<h2>附录 A · Reddit 原声（按优先级）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>优先级</th></tr>
+<tr><td class='src'>r/Semiconductors<br>12-27</td><td class='src'>热帖</td><td><span class='lv lv-core'>核心事实</span><b>SK hynix starts mass production of 32 GB HBM4E memory for AI accelerators</b>（18 分/4 评论）：8 层 DRAM 堆叠、>16Gbps、能效 +20%；48GB 12 层在开发；已送样未披露客户。</td><td class='src'>高</td></tr>
+<tr><td class='src'>r/wallstreetbets<br>12-27</td><td class='src'>热帖</td><td><span class='lv lv-risk'>情绪</span><b>Me patiently waiting for next week to harvest the generational losses I've built throughout 2026</b>（2656 分/93 评论）——散户自嘲「2026 全年亏损等下周收割」，评论：「我的组合像《边境杀手》结尾的 Benicio del Toro」。<span class='imp imp-down'>偏空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>r/wallstreetbets<br>12-27</td><td class='src'>热帖</td><td><span class='lv lv-risk'>情绪</span><b>2027 is the year of SHORT and CHILL</b>（473 分/162 评论）——「2027 做空并躺平」，评论大量玩「call/is it」文字游戏。<span class='imp imp-down'>偏空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>r/wallstreetbets<br>12-27</td><td class='src'>热帖</td><td><span class='lv lv-data'>情绪</span><b>What Are Your Moves Tomorrow, December 28, 2026</b>（94 分/1832 评论）——周一大规模情绪样本，明日操作讨论。<span class='imp imp-flat'>中性</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>r/investing<br>12-27</td><td class='src'>热帖</td><td><span class='lv lv-data'>关键数据</span><b>OpenAI's 2027 revenue target needs a run rate of about $160B by next December. It's at about $50B now.</b>（106 分/70 评论）——目标营收 $105B/2027，现年化约 $50B 低于预期；评论主论「Google 是最大挑战者，自有芯片/数据中心/模型，可比 OpenAI 便宜」。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>r/stocks<br>12-25</td><td class='src'>热帖</td><td><span class='lv lv-data'>重要变化</span><b>Samsung Electronics Launches 1.4nm "One Team," Formally Shifts to Mass-Production Track With 2029 Target</b>（128 分）——三星 1.4nm「One Team」正式进入 2029 量产轨道。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>r/stocks<br>12-24</td><td class='src'>热帖</td><td><span class='lv lv-todo'>待核实</span><b>Is the Semiconductor Export Control Bill already priced in?</b>（52 分）——「法案是否已被定价」之争，呼应本窗口特朗普拒签/自动成法。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>r/wallstreetbets<br>12-26</td><td class='src'>热帖</td><td><span class='lv lv-data'>关注</span><b>Anthropic is now worth more than Meta. Meta makes ~7x more revenue btw.</b>（6623 分/819 评论）——Anthropic 市值超 Meta 的估值争议延续。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>r/Semiconductors<br>12-27</td><td class='src'>热帖</td><td><span class='lv lv-todo'>待核实</span><b>IREN is 77% lower than before it signed Microsoft for $9.7B</b>——「签了微软大单仍跌 77%」的估值质疑。<span class='imp imp-down'>利空</span></td><td class='src'>低</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 B · X / Twitter 原声（按优先级）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>优先级</th></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@EricLDaugh<br>@AP<br>@AJEnglish</td><td><span class='lv lv-core'>核心事实</span><b>BREAKING: President Trump REFUSES to sign the Congress-passed chips export control legislation</b>，警告将严重损害对华关系、冲击农民；<b>「won't sign, will let it become law on January 1」</b>，称法案「ridiculous」、国会全票通过后成法。Reuters/AP 口径。<span class='imp imp-flat'>中性</span></td><td class='src'>最高</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@firesidealpha<br>@DeItaone</td><td><span class='lv lv-imp'>重要变化</span><b>WHITE HOUSE WARNS U.S. CHIP BILL COULD TRIGGER CHINESE ATTACK ON TAIWAN</b>（Axios）——白宫警告新出口限制恐让中国对台攻击「不可避免」，特朗普假期代发短信召集紧急会议。<span class='imp imp-down'>利空</span></td><td class='src'>最高</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@0xpipi<br>@PWenzhen76938</td><td><span class='lv lv-core'>核心事实</span><b>SK hynix has started mass-producing 8-layer HBM4E ahead of schedule</b>——32GB、16Gbps、能效 +20%；6 月已送 12 层样品、客户更想要 32GB 档，需求一转直接量产。<span class='imp imp-up'>利多</span></td><td class='src'>最高</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@Kalshi<br>@BullTheoryio</td><td><span class='lv lv-imp'>重要变化</span><b>Jensen Huang says Nvidia plans to build its own frontier AI models</b>——英伟达将直接与 OpenAI/Anthropic/Google 竞争，「Nvidia is about to compete with its own customers」；计划覆盖 5 个方向。<span class='imp imp-flat'>中性</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@G2AIStack</td><td><span class='lv lv-data'>关键数据</span><b>SpaceX 自 2026 下半年成英伟达最大客户，2027 占 NVL72 机架出货 20%-40%</b>——集中度风险；「模型提升本质靠数据，数据靠算力生成」。<span class='imp imp-flat'>中性</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>X<br>12-26</td><td class='src'>@NEWS2082680</td><td><span class='lv lv-data'>关键数据</span><b>NVIDIA is investing $2 billion each in Coherent and Lumentum</b>（Nikkei xTECH 转 trendforce）——两者均在 CPO 地图上，与 TSMC/博通并列。<span class='imp imp-up'>利多</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>X<br>12-25</td><td class='src'>@BullRush__</td><td><span class='lv lv-risk'>风险/反主流</span><b>高盛：存储价格 2027 转跌</b>——2027 年 DRAM +12%、NAND -5%（低于共识 +17%/+7%）；2028 年 DRAM -17%、NAND -13%；本轮涨价约 300%。<span class='imp imp-down'>利空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@pequityresearch</td><td><span class='lv lv-data'>关键数据</span><b>德银：HBM 短缺致 GPU 库存不完整、无法完成最终装配，或持续到 2028</b>——「严重 HBM 短缺阻碍功能单元装配」。<span class='imp imp-up'>利多</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@TheAbundanceAge</td><td><span class='lv lv-data'>关键数据</span><b>Micron's HBM for all of 2027 is already sold out. The memory shortage is not easing. It is speeding up.</b><span class='imp imp-up'>利多</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>X<br>12-23</td><td class='src'>@carrioresearch</td><td><span class='lv lv-risk'>风险/反主流</span><b>CPO isn't winning the AI optical interconnect race in China</b>（CAICT 报告）——北美走紧耦合垂直整合，中国整体绕开 CPO 建设；光互连结构分歧。<span class='imp imp-down'>利空</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@ZhuLingxuan</td><td><span class='lv lv-watch'>值得盯</span><b>马斯克暂无法离开英伟达但也是双刃剑</b>——xAI 2025 年测试约 6000 颗 AMD（改写软件量太大未推广）；马斯克多次因价格争议暂停采购英伟达芯片数周。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>X<br>12-27</td><td class='src'>@theaidesk_</td><td><span class='lv lv-todo'>待核实</span><b>传闻：黄仁勋亲自操刀英伟达前沿模型，已击败 GPT Ada 与 Opus 5.6</b>（内部编码/科学推理）。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>X<br>12-26</td><td class='src'>@yabhishekhd</td><td><span class='lv lv-watch'>值得盯</span><b>两家中国公司试图去 HBM 化</b>——一个把内存放进 GPU、一个把整个模型放内存；「HBM 是 AI 芯片所需最快内存」。<span class='imp imp-flat'>中性</span></td><td class='src'>低</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 C · 雪球原声（按优先级）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>优先级</th></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@JEDI_</td><td><span class='lv lv-risk'>分歧核心</span><b>《谁在付钱，瓶颈在哪：AI 链 2027 上半年仍紧，存储最先转松》</b>——云厂商现金流变薄、2027 更多开支靠发债；三个瓶颈松开时间不同，<span class='k-data'>存储最先转松</span>。<span class='imp imp-down'>利空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@戊-戌</td><td><span class='lv lv-todo'>待核实</span><b>Meta 的 1.6T 光模块订单据报从 500 万只砍到 200 万只，中国厂商订单却排到 2027 年底</b>——「耐人寻味的消息」（供应链传闻）。<span class='imp imp-down'>利空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@风清云淡祥和的日子</td><td><span class='lv lv-risk'>风险/情绪</span><b>「现在很多光模块到了很恐慌地步，感觉 27 年或 28 年就要走下坡路了」</b>——北美数据中心建设、光模块扩产等讨论；9 赞/6 评。<span class='imp imp-down'>利空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@舱總伽對_專注美股</td><td><span class='lv lv-watch'>值得盯</span><b>美国新法案把光刻机和维修都管起来，国内两家存储厂扩产被拖慢；自造光刻机 2026 年才 5 台、2027 年目标 20 台补不上缺口</b>。<span class='imp imp-up'>利多</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@素雅的小观测员</td><td><span class='lv lv-watch'>值得盯</span><b>若美国落地法案，可通过禁止高端数通光模块对美出口反制——但综合产业格局看并不妥当，大概率杀敌八百、自损一千</b>（22 赞）。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@律动周期研究所</td><td><span class='lv lv-data'>情绪</span><b>《冬至夜，半导体行业铁幕落下》</b>（50 赞）——12-22 中国半导体行业协会「不要再抱有任何幻想」声明后的情绪延续。<span class='imp imp-down'>利空</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@加薪在这</td><td><span class='lv lv-risk'>风险/集中度</span><b>「2027 年可能需要重新理解什么叫分散投资」</b>——买了芯片/电力/存储/云计算/软件甚至标普，背后押注的可能是同一件事。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@vholic</td><td><span class='lv lv-data'>关键数据</span><b>台系存储（南亚科/华邦电/晶豪）含 11 月在内过去 4 个月营收维持高位、环比微增</b>；后量子迁移硬件成本约 500 亿美元增量。<span class='imp imp-flat'>中性</span></td><td class='src'>低</td></tr>
+<tr><td class='src'>雪球<br>12-27</td><td class='src'>@冰无糖可乐</td><td><span class='lv lv-todo'>观点</span><b>「中际旭创估值已更接近 2024 年初的宁德时代，可能重演宁德走势」</b>——但评论区看多人存在估值计算错误。<span class='imp imp-flat'>中性</span></td><td class='src'>低</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 D · 股吧原声（按优先级）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>优先级</th></tr>
+<tr><td class='src'>中际旭创吧<br>12-28 08:10</td><td class='src'>股友</td><td><span class='lv lv-risk'>情绪</span><b>「最大的利好就是特朗普不会签署，今天高开 4 个点以上」</b>——散户把拒签当利好。<span class='imp imp-up'>利多</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>中际旭创吧<br>12-28 08:09</td><td class='src'>股友</td><td><span class='lv lv-todo'>分歧</span><b>「特朗普拒签了，算利好吗？」</b>——拒签的利好属性存疑，与「高开 4 个点」看法分叉。<span class='imp imp-flat'>中性</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>中际旭创吧<br>12-28 08:09</td><td class='src'>股友</td><td><span class='lv lv-risk'>情绪</span><b>「还有投资价值吗？光模块不需要了吗」</b>——光模块需求恐慌。<span class='imp imp-down'>利空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>中际旭创吧<br>12-28 08:09</td><td class='src'>股友</td><td><span class='lv lv-risk'>情绪</span><b>「你想抄中际旭创的底，中际旭创想抄你家！」</b>——抄底被套的黑色幽默。<span class='imp imp-down'>利空</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>中际旭创吧<br>12-28 08:08</td><td class='src'>股友</td><td><span class='lv lv-watch'>值得盯</span><b>「中际旭创跌到 361 元，我还拿着 600 股！北方稀土涨了，反倒让我有点不放心」</b>——反制预期与光模块的跷跷板。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>长鑫科技吧<br>12-28 07:53</td><td class='src'>资讯</td><td><span class='lv lv-data'>关键数据</span><b>「1.9 万亿待解禁！硬科技新股明年迎大考」</b>——硬科技次新股解禁供给压力。<span class='imp imp-down'>利空</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>长鑫科技吧<br>12-28 07:58</td><td class='src'>股友</td><td><span class='lv lv-risk'>情绪</span><b>「长鑫科技上市原以为国家芯片树立标杆，现在看来买入长鑫真是难以解套，又是来圈钱的」</b>。<span class='imp imp-down'>利空</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>长鑫科技吧<br>12-28 07:48</td><td class='src'>资讯</td><td><span class='lv lv-core'>核心事实</span><b>「特朗普当地时间 27 日在社交媒体平台上发文称，自己不会签署《2026 年出口管制现代…》」</b>——股吧资讯转发确认。<span class='imp imp-flat'>中性</span></td><td class='src'>高</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 E · 微博原声（按优先级）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>优先级</th></tr>
+<tr><td class='src'>微博<br>12-28 06:33</td><td class='src'>@牧星观海天</td><td><span class='lv lv-core'>核心事实</span><b>特朗普发长文：不会签署《2026 年出口管制现代化法案》</b>——「无必要、严重损害美中关系」；并再次表示「目前计划所有芯片都产自中国台湾」。<span class='imp imp-flat'>中性</span></td><td class='src'>最高</td></tr>
+<tr><td class='src'>微博<br>12-28 06:51</td><td class='src'>@纪春生在美国</td><td><span class='lv lv-core'>核心事实</span><b>川普未行使否决权，将允许这项错误的立法推进</b>——按宪法规定，总统在法案送达后 10 天内不签即自动成为法律。<span class='imp imp-flat'>中性</span></td><td class='src'>最高</td></tr>
+<tr><td class='src'>微博<br>12-28 07:15</td><td class='src'>@新浪科技</td><td><span class='lv lv-core'>核心事实</span><b>【#特朗普称不会签芯片管制法案#】</b>「它没有必要，且会严重损害美中关系」；称法案「仅仅是为了虚张声势」，美国已有法律保护本国制造产品。<span class='imp imp-flat'>中性</span></td><td class='src'>最高</td></tr>
+<tr><td class='src'>微博<br>12-28 07:32</td><td class='src'>@立刚看科技</td><td><span class='lv lv-watch'>值得盯</span><b>【制裁台积电是对美国芯片法案最好的反制】</b>——法案含《AI 监控法案》《芯片安全法案》《MATCH 法案》三项独立法案；反制方向讨论。<span class='imp imp-up'>利多</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>微博热搜<br>12-28</td><td class='src'>热搜榜</td><td><span class='lv lv-data'>情绪</span><b>#3「我国多领域突破纪录」662088</b>——科技突破话题热搜（是否半导体/算力相关待查）；其余热搜多为社会/娱乐类（16 岁女生伤人、梁靖崑、杨超越春晚等）。<span class='imp imp-flat'>中性</span></td><td class='src'>低</td></tr>
+</table>
+</section>
+
+<section>
+<h2>附录 F · 小红书原声（按优先级）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>优先级</th></tr>
+<tr><td class='src'>小红书<br>12-28 07:00</td><td class='src'>@发牌员</td><td><span class='lv lv-core'>核心事实</span><b>「12 月 28 日 AI 早报：芯片法案不签自生效」</b>（9 赞）——小红书也跟进拒签/自动成法，与 X/微博/股吧共振。<span class='imp imp-flat'>中性</span></td><td class='src'>高</td></tr>
+<tr><td class='src'>小红书<br>12-27 20:01</td><td class='src'>@V观投资</td><td><span class='lv lv-risk'>分歧</span><b>「存储芯片还在涨价，股价为什么跌了？」</b>——存储「涨价但股价跌」背离。<span class='imp imp-down'>利空</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>小红书<br>12-27 19:00</td><td class='src'>@纵论天下之事</td><td><span class='lv lv-watch'>值得盯</span><b>「存储芯片，拐点将至？」</b>（8 赞）——存储见顶讨论。<span class='imp imp-flat'>中性</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>小红书<br>12-27</td><td class='src'>@半岛路单吊王</td><td><span class='lv lv-risk'>情绪</span><b>「光模块还有救么，家人们」</b>（41 赞）——光模块散户绝望情绪。<span class='imp imp-down'>利空</span></td><td class='src'>中</td></tr>
+<tr><td class='src'>小红书<br>12-27 22:15</td><td class='src'>@西部世界</td><td><span class='lv lv-risk'>情绪</span><b>「存储涨 300%，等等党再等两年」</b>——存储涨幅与追高犹豫。<span class='imp imp-flat'>中性</span></td><td class='src'>低</td></tr>
+</table>
+<p class="src">注：小红书笔记正文本轮受平台「当前笔记暂时无法浏览」限制，仅记录标题与点赞信号，未独立采信正文内容（按规则未反复重试）。</p>
+</section>
+
+<section>
+  <h2>说明与免责声明</h2>
+  <div class="legend" style="margin-bottom:12px">
+    <span class="lv lv-core">核心事实</span><span class="lv lv-imp">重要变化</span><span class="lv lv-data">关键数据</span><span class="lv lv-risk">风险/反主流</span><span class="lv lv-todo">待核实</span><span class="lv lv-watch">值得盯</span>
+  </div>
+  <ul>
+<li><b>颜色即重要度</b>：六种徽章是本文颜色体系，「60 秒速读」按它排序；正文里
+  <span class="k-core">红色（核心事实）</span>、<span class="k-data">蓝色（关键数据）</span>、
+  <span class="k-risk">黄色（风险/反主流）</span>、<span class="k-todo">紫色（待核实）</span> 是同一套标记。
+  涨跌按 A 股习惯：<span class="up">红色 = 涨 / 利多</span>，<span class="down">绿色 = 跌 / 利空</span>。
+  带 <b>重点</b> 标签的浅红块是本日最高优先级结论。</li>
+<li>数据来自六个社交平台的公开内容，<b>社交平台是观点不是信息源</b>，产业链事实需交叉验证；点位、目标价一律不可直接采用。</li>
+<li>微博/小红书时间多为相对时间，已按采集时刻换算；个别无法解析的保留原文。</li>
+<li>小红书网页版无公开热搜榜，其条目为搜索关键词推荐结果；本轮笔记正文受限，仅记标题信号。</li>
+<li>雪球为登录态下的站内搜索结果，含长文正文；私募类帖子可能因「合格投资者」拦截缺失。</li>
+<li>股吧条目为 5 只主线个股吧帖子标题（服务端渲染、公开可读），覆盖光通信/存储/半导体主线代表标的，标题长度有限、不等同全文。</li>
+<li>VIX 为 CNBC + Yahoo 双源一致（12/24/26 EST 圣诞半日收盘静态读数，12-25 休市、12-26/27 周末）；美股期货为 12-28 盘前，非收盘。</li>
+</ul>
+  <div class="warn"><b>免责声明：</b>本纪要为公开社媒信息整理，不构成投资建议。所有观点、目标价、传闻均来自第三方平台作者本人，未做二次核价；「待核实」条目不可当作事实采用。市场有风险，投资需谨慎。</div>
+</section>
+
+<footer>自动生成 · 每日社交媒体纪要早报 · 2026-12-28 08:00 · 采集窗口 12-27 20:00 → 12-28 08:00 · 六平台登录态全部正常 · 全程只读</footer>
+</div></body></html>
