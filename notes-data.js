@@ -1,5 +1,5 @@
 window.NOTES_DATA = {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "groups": [
    {
     "id": "social",
@@ -7,6 +7,15 @@ window.NOTES_DATA = {
     "market": "社媒",
     "time": "04:30",
     "items": [
+
+     {
+      "file": "notes/social__每日社媒纪要_2026-12-29_早报.html",
+      "type": "html",
+      "date": "2026-12-29",
+      "ts": 1798502400000,
+      "title": "每日社交媒体纪要",
+      "summary": "每日社交媒体纪要 · 2026-12-29（周二）· 早报 覆盖：Reddit / X / 雪球 / 股吧 / 微博 / 小红书 | 主题：AI · AI硬件（光通信 · 存储 · 算力）· 半导体 · 市场情绪与散户热点 采集窗口：12-28 20:00 → 12-29 08:00"
+     },
      {
       "file": "notes/social__每日社媒纪要_2026-12-28_晚报.html",
       "type": "html",
