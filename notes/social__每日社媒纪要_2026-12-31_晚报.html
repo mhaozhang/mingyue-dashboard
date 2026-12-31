@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日社交媒体纪要 2026-12-31 晚报</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#1c2026;
+ font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+header{background:linear-gradient(135deg,#101c33,#1d3a63 55%,#25507f);color:#fff;
+ border-radius:16px;padding:26px 28px;margin-bottom:22px;
+ box-shadow:0 8px 26px rgba(16,28,51,.22)}
+header h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
+header .meta{font-size:13px;opacity:.85;line-height:1.9}
+header .chips{margin-top:12px}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+ border-radius:20px;padding:3px 12px;font-size:12.5px;margin:0 8px 6px 0}
+section{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:18px;
+ box-shadow:0 2px 10px rgba(20,30,50,.07)}
+h2{margin:0 0 14px;font-size:19px;padding-left:12px;border-left:4px solid #25507f;line-height:1.3}
+h3{margin:18px 0 8px;font-size:15.5px;color:#1d3a63}
+p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th{background:#eef2f8;text-align:left;padding:9px 11px;font-weight:600;color:#243b5e;
+ border-bottom:2px solid #dfe6f0;font-size:13.5px}
+td{padding:9px 11px;border-bottom:1px solid #eef1f5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.up{color:#d93025;font-weight:600}
+.down{color:#137333;font-weight:600}
+/* —— 正文四档标色：荧光笔式下划底，比纯改字色更醒目且不压阅读 —— */
+.k-core{color:#a81a12;font-weight:700;border-radius:3px;
+ background:linear-gradient(transparent 38%,#f8cfc9 38%);padding:0 2px}
+.k-data{color:#14479a;font-weight:600;border-radius:3px;
+ background:linear-gradient(transparent 38%,#cfe0fa 38%);padding:0 2px}
+.k-risk{color:#8a5700;font-weight:700;border-radius:3px;
+ background:linear-gradient(transparent 38%,#fbe3b0 38%);padding:0 2px}
+.k-todo{color:#5f2b87;font-weight:600;border-radius:3px;
+ background:linear-gradient(transparent 38%,#e3cdf7 38%);padding:0 2px}
+/* —— 重点结论块：用来包住"今天就这一条最重要"的段落 —— */
+.keybox{background:#fff5f4;border:1px solid #f7c9c4;border-left:4px solid #d93025;
+ border-radius:0 10px 10px 0;padding:13px 18px;margin:13px 0;font-size:14.5px}
+.keybox .kt{font-size:11.5px;font-weight:800;color:#b31d16;letter-spacing:1.5px;
+ display:block;margin-bottom:5px}
+/* —— 等级徽章（浅底，可在正文/表格/速读里通用） —— */
+.lv{display:inline-block;border-radius:5px;padding:1px 8px;font-size:11.5px;
+ font-weight:700;margin-right:6px;letter-spacing:.2px;white-space:nowrap}
+.lv-core{background:#fdeceb;color:#b31d16;border:1px solid #f6c9c5}
+.lv-imp{background:#fff3e0;color:#a85a00;border:1px solid #f8ddb6}
+.lv-data{background:#e9f0fd;color:#1a56b3;border:1px solid #c6d8f7}
+.lv-risk{background:#fff8e1;color:#8a6100;border:1px solid #f4e2a8}
+.lv-todo{background:#f4ebfb;color:#6f3596;border:1px solid #e0cdf2}
+.lv-watch{background:#e6f6f4;color:#0b6b62;border:1px solid #bce7e2}
+/* —— 影响方向标签（A股习惯：利多红 / 利空绿） —— */
+.imp{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;
+ padding:1px 8px;margin-left:7px;white-space:nowrap}
+.imp-up{background:#fdeceb;color:#b31d16;border:1px solid #f6c9c5}
+.imp-down{background:#e7f6ec;color:#0f6b34;border:1px solid #c3e8d1}
+.imp-flat{background:#eef1f6;color:#55637a;border:1px solid #dde3ec}
+/* —— 60 秒速读区（深色，与正文形成对比，一眼区分） —— */
+.flash{background:linear-gradient(158deg,#0f1c31,#1a2f4e 58%,#223a5c);color:#eaf1fb;
+ border-radius:16px;padding:24px 26px 20px;margin-bottom:20px;
+ box-shadow:0 10px 30px rgba(13,24,42,.28)}
+.flash h2{color:#fff;border-left-color:#ffc93c;margin-bottom:10px}
+.flash .lead{font-size:14.5px;line-height:1.8;color:#d5e2f4;margin:0 0 16px;
+ background:rgba(255,255,255,.075);border-radius:10px;padding:12px 16px;
+ border-left:3px solid #ffc93c}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+.legend span{font-size:11.5px;border-radius:6px;padding:2px 9px;font-weight:600}
+.flash ol{list-style:none;margin:0;padding:0;counter-reset:f}
+.fi{position:relative;background:rgba(255,255,255,.055);
+ border:1px solid rgba(255,255,255,.1);border-radius:12px;
+ padding:13px 16px 13px 54px;margin-bottom:10px;transition:.15s}
+.fi:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transform:translateX(2px)}
+.fi::before{counter-increment:f;content:counter(f);position:absolute;left:15px;top:11px;
+ font-size:21px;font-weight:800;color:rgba(255,255,255,.28);font-variant-numeric:tabular-nums}
+.fi .bar{position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:5px;
+ box-shadow:0 0 10px -1px currentColor}
+.fi .hd{font-size:15.5px;font-weight:700;color:#fff;line-height:1.55}
+.fi .dt{font-size:13.5px;color:#c6d5ea;margin-top:5px;line-height:1.72}
+.fi .ft{margin-top:8px;font-size:12px;color:#94a8c4}
+.flash .foot{font-size:12.5px;color:#a4b9d6;margin-top:12px;
+ border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+.quote{border-left:3px solid #c9d4e3;background:#fafbfd;padding:10px 14px;margin:10px 0;
+ border-radius:0 8px 8px 0;font-size:14px;color:#2c3440}
+.quote .who{display:block;font-size:12.5px;color:#7b8798;margin-top:6px}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.warn{background:#fff8e6;border:1px solid #f3dca8;border-radius:10px;padding:12px 16px;
+ font-size:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.card{background:#f8fafd;border:1px solid #e3eaf4;border-radius:11px;padding:14px 16px}
+.card .t{font-size:12.5px;color:#6b7a8f;margin-bottom:4px}
+.card .v{font-size:19px;font-weight:700;color:#17345c}
+.card .s{font-size:12.5px;color:#7b8798;margin-top:4px}
+footer{text-align:center;font-size:12.5px;color:#8a95a5;padding:18px 0}
+.src{font-size:12.5px;color:#6b7a8f}
+.badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:1px 7px;margin-right:6px;
+ background:#eef2f8;color:#405a7c}
+.tbl-quote{table-layout:fixed}
+.tbl-quote th:nth-child(1),.tbl-quote td:nth-child(1){width:92px}
+.tbl-quote th:nth-child(2),.tbl-quote td:nth-child(2){width:112px}
+.tbl-quote th:nth-child(4),.tbl-quote td:nth-child(4){width:108px}
+.tbl-quote td{word-break:break-word}
+/* 窄屏：原固定列 92+112+108=312px 会挤掉第3列导致中文竖排，改成卡片式 */
+@media(max-width:680px){
+ .wrap{padding:14px 12px 60px}
+ header{padding:20px 18px}
+ header h1{font-size:21px}
+ section{padding:16px 14px}
+ table{font-size:13px}
+ .tbl-quote tr{display:block;border:1px solid #e3eaf4;border-radius:10px;
+  padding:10px 12px;margin:0 0 12px;background:#fafcff}
+ .tbl-quote th{display:none}
+ .tbl-quote td{display:block;border:none;padding:4px 0;width:auto!important;
+  word-break:break-word;white-space:normal}
+ .tbl-quote td:nth-child(1){font-weight:600;color:#1d3a63}
+ .tbl-quote td:nth-child(2){color:#6b7a8f;font-size:12.5px}
+ .tbl-quote td:nth-child(4){color:#a81a12;font-size:12.5px}
+}
+</style></head><body><div class="wrap">
+<header>
+  <h1>每日社交媒体纪要 · 2026-12-31（周四）晚报</h1>
+  <div class="meta">
+    覆盖：Reddit / X(Twitter) / 雪球 / 股吧 / 微博 / 小红书　|　主题：AI · 半导体 · AI硬件（光通信 · 存储 · 算力）<br>
+    采集窗口：12-31 08:00 → 12-31 20:00（近 12 小时）　|　生成时间：2026-12-31 20:00
+  </div>
+  <div class="chips">
+    <span class="chip">伊朗地缘</span>
+    <span class="chip">存储</span>
+    <span class="chip">光通信</span>
+    <span class="chip">AI硬件</span>
+    <span class="chip">AI应用</span>
+    <span class="chip">网安</span>
+  </div>
+</header>
+
+<section class='flash'><h2>60 秒速读 · 今天最值得知道的 10 件事</h2><div class='lead'>跨年窗口情绪撕裂：VIX <span class='k-data'>连续第二日上升</span>（16.82→17.84，单日 +6.06%）、美股期货全线下跌（纳指 -0.54%）、特朗普被曝考虑对伊朗新打击推升油价（+5.97%）——美股端恐慌升温；A 股却普涨（上证 +0.76% / 创业板 +1.45%）+ 网安/信创/稀土涨停潮（三六零 +9.96% / 天融信 +9.97% / 网宿科技 +19.99%）——A 股端情绪修复。核心撕裂仍在「产业多 vs 股价空」：存储端苹果接受三星手机 DRAM 涨价 30% 并大举囤货，但美光 <span class='k-risk'>8 连跌、距高点 -41%</span>；光模块端高端出口飙涨超 10000%，但三巨头年度回撤 74-75%。</div><div class='legend'><span class='lv-core'>核心事实</span><span class='lv-imp'>重要变化</span><span class='lv-data'>关键数据</span><span class='lv-risk'>风险/反主流</span><span class='lv-todo'>待核实</span><span class='lv-watch'>值得盯</span></div><ol><li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>宏观</span>VIX 连续第二日上升：16.82 → 17.84（+6.06%），美股期货全线下跌<span class='imp imp-down'>利空</span></div><div class='dt'>CNBC 17.84（+1.02，+6.06%，7:04 AM EST）+ Yahoo 17.81（+0.99，+5.89%，5:50 AM CST），双源差 0.03 点未取平均；前收 16.82。昨日 VIX 已 +8.17%（15.55→16.82），今日再升——两日连升，风险偏好持续收缩。美股期货：纳指 -0.54%、标普 -0.46%、道指 -0.50%、罗素 -0.42%；10Y 美债 5.06%。</div><div class='ft'>CNBC / Yahoo Finance · 双源一致</div></li><li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>地缘</span>特朗普被曝考虑对伊朗新打击 → 油价跳升 +5.97%<span class='imp imp-down'>利空</span></div><div class='dt'>X @whiskey_lima729「Futures are lower on the last trading day of 2026 as oil jumps on a report that President Trump is weighing new strikes on Iran」；原油 80.92（+5.97%）、黄金 3,568.60（+0.99%）、BTC 50,951（+4.77%）。地缘风险成为 12-31 盘前主要压制。</div><div class='ft'>@whiskey_lima729 · X（单源，待核实）</div></li><li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>存储</span>苹果接受三星手机 DRAM 涨价 30% 并大举囤货<span class='imp imp-up'>利多</span></div><div class='dt'>韩国《首尔经济日报》援引群智咨询：苹果已接受三星将手机 DRAM 内存供应价提高约 30%；随着三星/美光/SK 海力士将产能转向利润更高的 AI 服务器内存，手机内存持续紧张；苹果财报显示截至今年 9 月底库存创纪录 145.41 亿美元。苹果是存储最大买家、议价力最强，它接受涨价=「价格底」信号。</div><div class='ft'>@历史的进城 / 新浪财经 · 微博（9 转）；小红书 全球干货新闻早知道（4 赞）</div></li><li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>存储</span>美光 8 连跌、距高点 -41%；SK 海力士较 7 月 -30%<span class='imp imp-down'>利空</span></div><div class='dt'>X @0XZX「Micron: 7 straight red sessions（今为第 8），41% off its record close；SK hynix: down ~30% from July，-3.8% on Seoul's final 2026 session。The 2027 pricing debate is doing the damage」；@MentoviaX「MU 8 straight down days，longest since 2015，且那次是真实存储过剩，这次 HBM 售罄至 2027——告诉我卖家知道什么」。股价崩塌 vs 涨价确认的对撞。</div><div class='ft'>@0XZX / @MentoviaX · X；小红书 老曾的产业笔记（5 赞）</div></li><li class='fi'><span class='bar' style='background:#e5484d'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>存储</span>TrendForce 27Q1 协议价：传统 DRAM +3-8%、含 HBM DRAM +10-15%、NAND -3-8%<span class='imp imp-flat'>分化</span></div><div class='dt'>@智慧芯片案内人（微博，12-30）「这些预测不是现货价，而是协议价。NAND 协议价开始下跌是一个标志」；Bernstein 看 2027 见顶 vs Goldman 看紧到 CY28（X @OptionKing666）——两套时钟对撞。机构反向观点：股吧美光科技资讯「就算 DRAM 价格腰斩，毛利率仍超 80%」（4739 阅读）。</div><div class='ft'>@智慧芯片案内人 / @OptionKing666 · X/微博</div></li><li class='fi'><span class='bar' style='background:#3b82f6'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>光通信</span>高端光模块出口飙涨超 10000%、前三季度存储部件出口 +1.3 倍<span class='imp imp-up'>利多</span></div><div class='dt'>央视财经「【高端光模块出口飙涨超10000% AI算力硬件全球爆单】2026 年我国 AI 相关算力硬件产品成为拉动外贸增长的新动能；武汉光模块生产线 24 小时不停机，龙头企业 800G 以上高端光模块出口同步…」；每日经济新闻「前三季度存储部件出口增长 1.3 倍」。产业出口硬数据与股价回撤鲜明对照。</div><div class='ft'>央视财经 / 每日经济新闻 · 微博</div></li><li class='fi'><span class='bar' style='background:#3b82f6'></span><div class='hd'><span class='lv lv-data'>关键数据</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>光通信</span>光模块三巨头 2026 年度成绩单：新易盛 -49.94%、中际旭创 -39.98%、天孚 -12.12%<span class='imp imp-down'>利空</span></div><div class='dt'>微博 @满仓钉子户看盘「A 股光模块三巨头『易中天』2026 年度成绩单：新易盛 年度跌 49.94% / 高点回撤 75.16% / PE14.71；中际旭创 年度跌 39.98% / 回撤 74.23% / PE16.51；天孚通信 年度跌 12.12% / 回撤 66.16% / PE52.33」。上半年仍创财富神话、下半年回撤 7 成，是「产业强、股价弱」的极致样本。</div><div class='ft'>@满仓钉子户看盘 · 微博</div></li><li class='fi'><span class='bar' style='background:#f59e0b'></span><div class='hd'><span class='lv lv-imp'>重要变化</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>存储</span>长江存储科创板 IPO 中止审核（拟募 330 亿元）<span class='imp imp-flat'>中性</span></div><div class='dt'>微博 @浪猪灰头林登万「长存控股今天 18:00 更新为『中止（财报更新）』，原因确为财务资料过期；8 月 21 日 IPO 获受理、拟募资 330 亿元」。程序上属正常中止，但叠加此前 IPO 推迟消息，市场解读为存储扩产融资节奏的变数。</div><div class='ft'>@浪猪灰头林登万 · 微博（转赞超 70）；股吧 诚成城程乘乘乘（1 回复）</div></li><li class='fi'><span class='bar' style='background:#3b82f6'></span><div class='hd'><span class='lv lv-core'>核心事实</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>A股</span>A 股 12-31 普涨：上证 +0.76%、创业板 +1.45%，网安/信创/稀土涨停潮<span class='imp imp-up'>利多</span></div><div class='dt'>上证 3610.97（+0.76%）、深证 10497.77（+1.68%）、创业板 2227.20（+1.45%）、科创50 1238.45（+1.69%）；网安/信创：三六零 +9.96%、天融信 +9.97%、启明星辰 +7.14%、网宿科技 +19.99%；稀土：紫金矿业 +8.90%、洛阳钼业 +10.03%；半导体：中芯国际 +2.89%、紫光国微 +6.15%；光通信板块 +1.67%（3626.68）。</div><div class='ft'>雪球/东财自选指数条 + 股吧热门榜</div></li><li class='fi'><span class='bar' style='background:#3b82f6'></span><div class='hd'><span class='lv lv-watch'>值得盯</span><span class='lv' style='background:rgba(255,255,255,.09);color:#dfe9f7;border:1px solid rgba(255,255,255,.18)'>AI</span>港股芯片新股暴涨 + Meta AI 主管「retards」言论（8,930 分）<span class='imp imp-flat'>中性偏多</span></div><div class='dt'>港股 12-30 芯片新股：曦华科技（06155.HK）端侧 AI 芯片 +109.6%（超购 6378 倍）、芯天下（06678.HK）存储 +114.2%（超购 403 倍）——资金对国产芯片/端侧 AI 的追逐；Meta AI 主管 Alexandr Wang 私密场合称人类为「retards」、AI 将取代人类（r/wallstreetbets 8,930 分/97%），AI 替代焦虑升温但被 WSB 当段子。</div><div class='ft'>@雄阳添财富 · 微博；r/wallstreetbets · Reddit</div></li></ol><div class='foot'>图例：<span class='lv lv-core'>核心事实</span> <span class='lv lv-imp'>重要变化</span> <span class='lv lv-data'>关键数据</span> <span class='lv lv-risk'>风险/反主流</span> <span class='lv lv-todo'>待核实</span> <span class='lv lv-watch'>值得盯</span>；影响方向按 A 股习惯：<span class='imp imp-up'>利多=红</span> <span class='imp imp-down'>利空=绿</span></div></section>
+
+<section>
+  <h2>一、今日一句话</h2>
+  <p>跨年窗口市场情绪撕裂：VIX <span class="k-data">连续第二日上升（16.82→17.84，单日 +6.06%）</span>、美股期货全线下跌（纳指 <span class="down">-0.54%</span>）、特朗普被曝考虑对伊朗新打击推升油价（+5.97%）——<span class="k-risk">美股端恐慌升温</span>；A 股却普涨（上证 <span class="up">+0.76%</span> / 创业板 <span class="up">+1.45%</span>）+ 网安/信创/稀土涨停潮（三六零 <span class="up">+9.96%</span> / 天融信 <span class="up">+9.97%</span> / 网宿科技 <span class="up">+19.99%</span>）——<span class="k-core">A 股端情绪修复</span>。核心撕裂仍是「产业多 vs 股价空」：存储端苹果 <span class="k-core">接受三星手机 DRAM 涨价 30% 并大举囤货</span>，但美光 <span class="k-risk">8 连跌、距高点 -41%</span>；光模块端高端出口 <span class="k-core">飙涨超 10000%</span>，但三巨头年度 <span class="k-risk">回撤 74-75%</span>。方向<span class="k-risk">震荡偏空（美股端）/结构性偏多（A股端）</span>、情绪<span class="k-risk">中性偏恐惧（美股）/中性偏贪婪（A股科技）</span>。</p>
+</section>
+
+<section>
+  <h2>二、四市场速览</h2>
+  <table>
+    <tr><th>市场</th><th>表现</th><th>关键标的 / 事件</th></tr>
+    <tr><td>美股<br><span class="src">12-30 收盘 + 12-31 盘前期货</span></td>
+        <td>12-30 收盘：标普 <span class="down">7331.44（-0.84%）</span>、纳指 <span class="down">24729.82（-0.83%）</span>、道指 <span class="down">49962.51（-0.98%）</span>、罗素 <span class="down">2645.18（-1.53%）</span>；12-31 盘前期货：纳指 <span class="down">-0.54%</span>、标普 <span class="down">-0.46%</span>、道指 <span class="down">-0.50%</span>；10Y 5.06%</td>
+        <td>NVDA <span class="down">136.67（-2.46%）</span>、MU <span class="down">698.22（-1.98%，8 连跌）</span>、AVGO 393.69（-1.08%）、TSM 341.38（-0.35%）、AMD 473.05（-0.82%）、INTC 56.57（-1.62%）、WDC 352.82（+0.55%）、SNDK 85.55（-1.12%）；油价 <span class="up">80.92（+5.97%）</span>、BTC 50,951（+4.77%）、黄金 3,568.60（+0.99%）</td></tr>
+    <tr><td>日韩台<br><span class="src">12-30 收盘（日韩今日休市）；台湾 12-31</span></td>
+        <td>日经 <span class="up">61060.46（+0.50%，12-30 收盘）</span>；KOSPI <span class="down">5177.80（-1.16%，12-30）</span>；台湾加权 <span class="down">38835.27（-0.62%，12-31 今日）</span></td>
+        <td>SK 海力士 <span class="down">1,124,000 韩元（-2.85%）</span>、三星 <span class="down">176,100（-2.76%）</span>、东京电子 <span class="down">8,136 日元（-1.02%）</span>、联电 12.38（-0.96%）；SK 海力士首尔最后交易日 <span class="down">-3.8%</span>（X @0XZX）</td></tr>
+    <tr><td>港股<br><span class="src">12-31 收盘</span></td>
+        <td>恒指 <span class="up">22773.48（+0.22%）</span>；国企指数 7753.47（+0.28%）</td>
+        <td>港股芯片新股暴涨：曦华科技 <span class="up">+109.6%</span>（超购 6378 倍）、芯天下 <span class="up">+114.2%</span>（超购 403 倍）</td></tr>
+    <tr><td>A股<br><span class="src">12-31 收盘</span></td>
+        <td>普涨：上证 <span class="up">3610.97（+0.76%）</span>、深证 <span class="up">10497.77（+1.68%）</span>、创业板 <span class="up">2227.20（+1.45%）</span>、科创50 <span class="up">1238.45（+1.69%）</span></td>
+        <td>光通信板块 <span class="up">3626.68（+1.67%）</span>但个股分化：中际旭创 <span class="down">364.79（-0.94%）</span>、新易盛 <span class="down">153.70（-1.10%）</span>；存储强：长鑫 <span class="up">36.40（+1.25%）</span>、兆易 <span class="up">194.82（+0.93%）</span>、江波龙 <span class="up">168.02（+1.22%）</span>、佰维 <span class="up">122.41（+1.75%）</span>；半导体/网安强：中芯国际 <span class="up">111.91（+2.89%）</span>、紫光国微 <span class="up">56.58（+6.15%）</span>、三六零 <span class="up">11.04（+9.96%）</span>、天融信 <span class="up">11.47（+9.97%）</span>、启明星辰 <span class="up">22.82（+7.14%）</span></td></tr>
+  </table>
+  <p class="src">口径：美股为 12-30 收盘（Yahoo chart API）+ 12-31 盘前期货（Yahoo 面板）；A 股/港股为 12-31 收盘（东财 ulist + 雪球自选指数条 + 东财 m:100 交叉）；日经/KOSPI 为 12-30 收盘（日本/韩国 12-31 年末休市或数据未更新，Yahoo 与东财一致），台湾加权为 12-31 今日收盘。日韩半导体股为 12-30 收盘（Yahoo chart API，12-31 数据源未更新）。</p>
+</section>
+
+<section>
+  <h2>三、市场方向与情绪判断（VIX + 六平台社媒）</h2>
+  <table>
+    <tr><th>维度</th><th>读数</th><th>依据</th></tr>
+    <tr><td>VIX<br><span class="src">CNBC + Yahoo 双源</span></td>
+        <td><span class="k-data">17.84（+1.02，+6.06%）</span><br>前收 16.82<br>52 周 13.38-40.03</td>
+        <td>CNBC 17.84（7:04 AM EST）+ Yahoo 17.81（5:50 AM CST）双源一致（差 0.03 点未取平均）；连续第二日上升（昨日 15.55→16.82 已 +8.17%），两日累计约 +16%，但绝对值仍处 52 周低位区（距低点约 33%）——「谨慎升温」而非「踩踏」</td></tr>
+    <tr><td>方向</td>
+        <td><span class="k-risk">震荡偏空（美股端）</span><br>结构性偏多（A股端）</td>
+        <td>利空（美股端）：VIX 两日连升 + 美股三连跌（12-30）+ 特朗普对伊朗新打击→油价 +5.97% + 10Y 美债 5.06% + 存储股价崩塌（美光 8 连跌/距高点 -41%）；支撑（A股端）：A 股普涨 + 网安/信创/稀土涨停潮 + 长鑫移出清单续发酵 + 存储涨价确认（苹果接受三星 +30%）+ 光模块出口飙涨</td></tr>
+    <tr><td>情绪</td>
+        <td><span class="k-risk">中性偏恐惧（美股）</span><br><span class="up">中性偏贪婪（A股科技）</span></td>
+        <td>美股端：VIX 两日连升、散户「Santa rally 落空」「market down 9/10 days」（r/stocks）、存储空头（美光 8 连跌）——恐慌升温但未极端；A股端：涨停潮（三六零/天融信/网宿）、港股芯片新股翻倍、AI 安全成超级主线——情绪修复偏贪婪</td></tr>
+    <tr><td>热点集中度</td>
+        <td><span class="k-risk">极高（六条线）</span></td>
+        <td>① 伊朗地缘+油价（特朗普新打击传闻）② 存储多空（苹果接受涨价 30% vs 美光 8 连跌）③ 光模块（出口飙涨 vs 股价回撤 74-75%）④ 网安/信创/稀土涨停潮 ⑤ AI 应用主线（腾讯全员投身 AI）⑥ 美联储纪要偏鹰（昨日继续发酵）</td></tr>
+  </table>
+  <div class="keybox"><span class="kt">重点 · 今天的判断</span>VIX 两日连升（15.55→16.82→17.84，累计约 +16%）叠加特朗普对伊朗新打击传闻推升油价，美股端<span class="k-risk">风险偏好持续收缩</span>；但 A 股端 <span class="k-core">指数普涨 + 网安涨停潮 + 存储涨价确认（苹果接受三星 +30%）+ 光模块出口飙涨</span>，形成鲜明的「跨市场错位」。真正多空分歧仍在<span class="k-core">存储的「产业多（苹果/三星涨价、HBM 售罄）vs 股价空（美光 8 连跌）」</span>与光模块的「出口飙涨 vs 回撤 7 成」。仓位优先级短期：A 股网安/信创 > 港股芯片新股 > 存储龙头（左侧，等价格确认）> 美股 AI 硬件（回避）；警惕伊朗局势升级与 1 月议息预期重定价。</div>
+</section>
+
+<section>
+  <h2>四、光通信 / 存储：今天在吵什么</h2>
+  <h3>光通信</h3>
+  <p>产业端与股价端撕裂到极致。产业硬数据：央视财经「<span class="k-core">高端光模块出口飙涨超 10000%、AI 算力硬件全球爆单</span>」、武汉光模块产线 24 小时不停机、800G 以上出口同步大增；每日经济新闻「前三季度存储部件出口 <span class="k-data">增长 1.3 倍</span>」；财联社（科创板日报，TrendForce）「<span class="k-core">光通信零部件全面紧缺，1.6T 光模块成本飙升、新规格酝酿调价</span>——上游 InP 基板与激光、DSP 芯片、高速光模块用 mSAP PCB 皆供给紧缺」；华尔街见闻「光模块年末 <span class="k-data">急单涨价：800G 现货 +10%、1.6T +25-30%</span>，但大客户合约价短期难上调」；微博 @满上等风来「我国完成全球首次面向 <span class="k-data">6G 前传</span> 的传输试验——中国电信研究院携中兴通讯，50Gb/s 光模块 40 公里实时传输测试成功」；X @GusPas「Serenity 将 <span class="k-data">$SIVE（Sivers）</span> 列为 2027 光模块榜首——连续波 DFB 激光器嵌入 800G/1.6T 收发器与 CPO」。</p>
+  <p>股价端则被"估值杀"主导：微博 @满仓钉子户看盘「<span class="k-risk">光模块三巨头『易中天』2026 年度成绩单——新易盛 -49.94%/回撤 75.16%、中际旭创 -39.98%/回撤 74.23%、天孚 -12.12%/回撤 66.16%</span>」；雪球 @ycer_wang「光模块儿才是下跌初期，三四年前每股 18 元、现在 368 元，是 2000%」；@老特特烦恼「<span class="k-risk">按全球估值体系，7 倍估值已是光模块天花板，中际旭创应更低</span>」；雪球 @再给自己一次机会「去年同期中际有 590 元、一年后只有 380，账户还缩水」；股吧中际旭创吧「换手率 <span class="k-data">99.8% 创历史天量</span>」（6.3 万阅读）。多头反击：雪球 @花满楼006「<span class="k-core">光模块光芯片行业扩产根本不需要自己的钱，达子给你钱扩产，现在这价格居然有人恐惧？恐惧什么？</span>」；X @WeKnowChina「800G +10%、1.6T +25-30% 涨价确认，CPO 从约 5K 套起量」。产业多头 vs 估值空头对撞。</p>
+  <div class="quote">光模块光芯片行业扩产根本不需要自己的钱，达子给你钱扩产，现在这价格居然有人恐惧？恐惧什么？<div class="who">—— 花满楼006 · 雪球（13 转）</div></div>
+  <h3>存储</h3>
+  <p>多空对撞的核心是「涨价确认 vs 股价崩塌」。产业端（利多）：韩国《首尔经济日报》援引群智咨询「<span class="k-core">苹果已接受三星将手机 DRAM 供应价提高约 30%，并大举囤货</span>——随三星/美光/SK 海力士将产能转向 AI 服务器内存，手机内存持续紧张，苹果库存创纪录 145.41 亿美元」；TrendForce 27Q1 协议价（@智慧芯片案内人）「传统 DRAM <span class="k-data">+3-8%</span>、含 HBM DRAM <span class="k-data">+10-15%</span>、NAND <span class="k-data">-3-8%</span>（NAND 协议价开始下跌是标志）」；X @NasdaqTerminal「HBM 价格 2027 将几乎翻倍，Hynix 是前 3 中 HBM 占比最高者」；小红书 @硅基观察「SK 海力士 <span class="k-data">HBM4E 量产：8 层 32GB</span>」；股吧美光科技资讯「机构：<span class="k-core">就算 DRAM 价格腰斩，毛利率仍超 80%</span>」（4739 阅读）；微博 @陈红兵「这一轮存储周期底部大概率高于历史均值，SemiAnalysis 预测明年网安和企业级 AI 成新增长引擎」。</p>
+  <p>股价端（利空）：X @0XZX「<span class="k-risk">美光 8 连跌、距高点 -41%；SK 海力士较 7 月 -30%、首尔最后交易日 -3.8%；2027 定价辩论是元凶</span>」；@MentoviaX「MU 8 连跌创 2015 年来最长，但那次是真实存储过剩、这次 HBM 售罄至 2027——告诉我卖家知道什么」；Bernstein 看 <span class="k-risk">2027 见顶</span> vs Goldman 看紧到 CY28（@OptionKing666）；股吧江波龙吧「<span class="k-risk">回购均价 340 元、现在腰斩到 168</span>」（12 回复）、「市盈率 5.65 倍的那只比 100 倍的还危险」（1.4 万阅读/62）；雪球 @老于真有梦「5 月 12 日止盈存储（海力士、三星），明确提示进入<span class="k-risk">牛尾熊头</span>阶段」（34 转/80 赞）。多空对撞的核心是「HBM/合约涨价（结构性紧）vs 现货 NAND 崩 + 股价周期顶」。</p>
+  <p>长鑫/长江存储线索：长鑫移出清单续发酵（r/stocks 330 分/95%，评论分裂——"五角大楼被 DRAM 价格挤压"vs"军事牌一直是幌子"）；微博 @浪猪灰头林登万「<span class="k-data">长江存储科创板 IPO 中止审核（财报更新）</span>，8 月 21 日受理、拟募 330 亿元」；港股存储新股芯天下 +114.2%（超购 403 倍）。</p>
+</section>
+
+<section>
+  <h2>五、分歧与需要盯的事</h2>
+  <ul>
+    <li><span class="lv lv-risk">口径冲突</span> 存储多空同场：<span class="k-data">苹果接受三星涨价 30% + HBM 售罄至 2027 + 协议价 DRAM 仍涨</span>（@历史的进城/@NasdaqTerminal/@智慧芯片案内人）vs <span class="k-data">美光 8 连跌 -41% + SK 海力士 -30% + NAND 协议价转跌</span>（@0XZX/@MentoviaX/@OptionKing666）——「产业按结构性紧定价、股价按周期顶定价」。</li>
+    <li><span class="lv lv-todo">待核实</span> 特朗普<span class="k-todo">对伊朗新打击</span>传闻（@whiskey_lima729 单源，推升油价 +5.97%）；苹果接受三星手机 DRAM 涨价 30%（首尔经济日报/群智咨询转述，需官方确认）；长江存储 IPO 中止（上交所系统核实、相对可靠，待正式公告）；Meta AI 主管私密言论（NYT 泄露音频，内容为私下场合）。</li>
+    <li><span class="lv lv-watch">值得盯</span> <span class="k-risk">伊朗局势升级</span>：特朗普新打击传闻已推升油价 +5.97%，若证实将压制美股风险偏好、利好能源/军工。</li>
+    <li><span class="lv lv-watch">值得盯</span> <span class="k-risk">1 月议息预期重定价</span>：美联储纪要偏鹰（几乎全部官员看更多加息）后，CME 对 1 月加息概率的定价决定美股 AI 硬件能否止跌。</li>
+    <li><span class="lv lv-watch">值得盯</span> 网安/信创/稀土主线持续性：A 股 12-31 涨停潮（三六零/天融信/网宿科技 +19.99%/紫金 +8.90%）、连板高标天融信 6 天 5 板、AI 安全成超级主线（雪球 @浮光若尘 103 赞）——「AI 应用」能否接棒成跨年主线。</li>
+    <li><span class="lv lv-core">硬事实</span> VIX 17.84 双源一致、美股三连跌、美光 8 连跌（距高点 -41%）、苹果接受三星涨价 30%、TrendForce 27Q1 协议价、高端光模块出口飙涨超 10000%、光模块三巨头年度回撤 74-75%、A 股 12-31 普涨；<span class="k-risk">情绪/观点是</span>「产业多 vs 股价空」「牛尾熊头」「7 倍天花板」「市场 down 9/10 days」；<span class="k-todo">无法核实的是</span>特朗普对伊朗新打击、苹果涨价细节、长江存储 IPO 中止的后续。</li>
+  </ul>
+  <div class="warn">明确区分：产业硬事实是——VIX 17.84 两日连升、特朗普对伊朗新打击传闻（油价 +5.97%）、美股三连跌、美光 8 连跌、苹果接受三星涨价 30%、TrendForce 27Q1 协议价（DRAM 涨/NAND 跌）、高端光模块出口飙涨超 10000%、光模块三巨头年度回撤 74-75%、A 股 12-31 普涨+网安涨停潮；情绪/观点是——「产业多 vs 股价空」「牛尾熊头」「7 倍天花板」「市场 down 9/10 days」；待核实的是——特朗普对伊朗新打击、苹果涨价细节、长江存储 IPO 中止。免责声明：本纪要为公开社媒信息整理，不构成投资建议。</div>
+</section>
+
+<section>
+  <h2>六、各平台采集概况</h2>
+  <div class="grid"><div class='card'><div class='t'>Reddit</div><div class='v'>正常</div><div class='s'>r/wsb 8930 分 Meta AI 主管 / 17331 分 Google 被黑 / r/stocks 330 分 CXMT 移出清单</div></div><div class='card'><div class='t'>X / Twitter</div><div class='v'>正常</div><div class='s'>Micron HBM + 光模块 + 年末市场三组搜索，信号密度高</div></div><div class='card'><div class='t'>雪球</div><div class='v'>正常</div><div class='s'>光模块 + 存储两组站内搜索，长文正文可读</div></div><div class='card'><div class='t'>股吧</div><div class='v'>正常</div><div class='s'>中际旭创吧 + 长鑫科技吧 + 江波龙吧三吧热帖与资讯</div></div><div class='card'><div class='t'>微博</div><div class='v'>正常</div><div class='s'>实时热搜榜 + 「光模块」「存储芯片」搜索；热搜 #24 腾讯全员投身AI / #15 特朗普禁止中国汽车</div></div><div class='card'><div class='t'>小红书</div><div class='v'>正常</div><div class='s'>存储芯片 + AI 算力硬件两组搜索；正文仍受限、仅采信标题信号</div></div></div>
+  <p class="src">六平台登录态全部正常（Reddit=Sufficient-Skill4843 / X=@Michaelzhang7cn / 雪球·股吧=明月浩瀚 / 微博时间线 / 小红书 explore 无拦截），未触发登录干预，全程只读（未发帖/评论/点赞/关注/退出登录）。小红书笔记正文连续受「当前笔记暂时无法浏览」（error_code=300031）限制，本轮仅采信标题信号，光模块/存储靠股吧+雪球+X 补充。</p>
+</section>
+
+<section>
+<h2>附录 A · Reddit 原声摘录（P1）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/热度</th></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/wallstreetbets</td><td>At Private Retreat, Meta A.I. Chief Called Humans 'Retards' Whom A.I. Will Supplant——8930 分 / 97% upvoted，窗口内 WSB 最高热度新帖；热评「Bullish on the honesty, bearish on PR」「One of us, except he has a Meta budget」。AI 替代焦虑升温（NYT 泄露音频，待核实）。</td><td class='src'>美股<br>热度 8930</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/wallstreetbets</td><td>Google hacked, Gemini code stolen——17331 分 / 1127 评论，延续 12-30 Google 被黑事件（窗口内累计最高分）。</td><td class='src'>美股<br>热度 17331</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/wallstreetbets</td><td>🚨 Head of Global Macro Research: Donald J. Trump just dropped his thesis on the market——7010 分 / 517 评论，宏观研究席对市场判断的叙事帖。</td><td class='src'>美股<br>热度 7010</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/wallstreetbets</td><td>Apple is worth almost $5 trillion despite making $94 billion less profit than Nvidia——2110 分 / 463 评论，苹果 vs 英伟达利润错位。</td><td class='src'>美股<br>热度 2110</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/wallstreetbets</td><td>Oracle lines up to $15.7 billion from Broadcom for OpenAI chips——541 分 / 81 评论，博通拟为 OpenAI 芯片融资 157 亿美元（循环融资，待核实）。</td><td class='src'>美股<br>AI硬件</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/wallstreetbets</td><td>Token prices are falling, yet Anthropic's enterprise spend is still growing——352 分 / 229 评论，Anthropic 企业支出增长能否对冲 Token 降价。</td><td class='src'>美股<br>AI</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/wallstreetbets</td><td>What the hell happened to Nike?——1132 分 / 855 评论，消费龙头叙事（非本主题，消费/衰退信号）。</td><td class='src'>美股<br>消费</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/stocks</td><td>US removes CXMT the world's fourth-largest DRAM producer from Pentagon's list of Chinese military companies——331 分（95% upvoted）。热评分裂：「This just means the Pentagon and their contractors are getting squeezed by DRAM prices like everyone else」「Turns out the military thing was always bullshit. It was about protecting American companies」vs「Many Chinese tech companies have ties with the PLA」。</td><td class='src'>存储<br>热度 331</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/stocks</td><td>Goldman said the S&P would only make 3% a year for ten years. We got most of that in two——287 分 / 91 评论，高盛长期回报悲观 vs 两年兑现的叙事。</td><td class='src'>美股<br>热度 287</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/stocks</td><td>Anthropic may have a bigger problem than a privacy controversy: Losing user trust——681 分 / 140 评论，AI 巨头用户信任危机。</td><td class='src'>美股<br>热度 681</td></tr><tr><td class='src'>Reddit<br>12-31</td><td class='src'>r/stocks</td><td>Is it just me, or does it seem like the market is down 9/10 days?——散户「市场 10 天跌 9 天」情绪帖。</td><td class='src'>美股<br>情绪</td></tr></table>
+</section>
+
+<section>
+<h2>附录 B · X / Twitter 原声摘录（P2）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/热度</th></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@whiskey_lima729</td><td>Pre-market overview — Thursday, December 31, 2026：Futures are lower on the last trading day of 2026 as oil jumps on a report that President Trump is weighing new strikes on Iran。（单源，待核实）</td><td class='src'>宏观<br>地缘</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@0XZX</td><td>Memory stocks are getting dumped into year-end, and the short side is where the flow went. Micron: 7 straight red sessions（今第 8），41% off its record close. SK hynix: down ~30% from July, -3.8% on Seoul's final 2026 session. The 2027 pricing debate is doing the damage.</td><td class='src'>存储<br>关键数据</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@MentoviaX</td><td>$MU down eight straight sessions... longest streak since 2015, and that one came during a real memory glut. This one comes with HBM sold out through 2027. Somebody tell me what the sellers know.</td><td class='src'>美股<br>存储核心</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@NasdaqTerminal</td><td>With Samsung, you also get refrigerator sales/profit in your balance sheet. Samsung is not a pure memory play. Among top 3, Hynix has highest HBM share in their business and HBM prices will almost double in 2027. So I agree with Hynix pick over...</td><td class='src'>日韩<br>存储</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@EspenSchie</td><td>Apple is the buyer with the most leverage in memory. If it eats +30%, that's the floor, not the ceiling: smaller OEMs pay more or ship less RAM. Its only other bids, SK Hynix and Micron, are moving wafers to HBM too. I guess base-model RAM cuts in 2027 Android phones too.</td><td class='src'>存储<br>苹果</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@OptionKing666</td><td>Samsung and SK Hynix now face two different clocks for the memory upcycle: Bernstein sees prices peaking in 2027, while Goldman Sachs expects supply and demand to stay tight through CY28.</td><td class='src'>存储<br>多空</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@WeKnowCHS</td><td>Spot prices for AI data-center optical transceivers just jumped — 800G up ~10% and 1.6T up ~25-30% — as tight DSP supply pushes costs downstream. Fresh Dec 29 supply-chain checks also clarify the CPO debate: co-packaged optics scales from ~5K sets in...</td><td class='src'>光模块<br>关键数据</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@GusPaschal91721</td><td>Serenity just put $SIVE at the top of his 2027 optical list. Sivers makes the continuous-wave DFB lasers that sit inside 800G and 1.6T optical transceivers and, down the road, co-packaged optics.</td><td class='src'>光模块<br>2027</td></tr><tr><td class='src'>X<br>12-31</td><td class='src'>@OptionKing666</td><td>TrendForce Sees 1Q27 NAND Down 3%-8% QoQ——NAND 展望转弱，1Q27 或跌 3-8%。</td><td class='src'>存储<br>关键数据</td></tr></table>
+</section>
+
+<section>
+<h2>附录 C · 雪球原声摘录（P3）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/热度</th></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@ycer_wang</td><td>中际旭创——光模块儿才是下跌初期。食品饮料反而是上涨初期。光模块儿的代表中继。三四年前，每股18元。现在368。现在的价格是三四年前价格的2000%。而食品饮料的代表是五粮液...</td><td class='src'>A股<br>18 赞</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@老特特烦恼</td><td>光模块估值该怎么给？按照全球估值体系，小市值增速最好的企业给的估值是最高的，这样来看，7倍估值已经是光模块的天花板估值。大市值利润增速低，应该在增速高小市值企业的估值上减半，那么中际旭创应该...</td><td class='src'>A股<br>估值空</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@花满楼006</td><td>光模块光芯片行业扩产根本不需要自己的钱，达子给你钱扩产，现在这价格居然有人恐惧？恐惧什么？</td><td class='src'>A股<br>13 转</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@再给自己一次机会</td><td>2026年下半年做得很差、兜兜转转的一直沉溺于AI硬件、前几天清仓后一直空仓。去年同期那一天中际有590元、一年后只有380，账户还缩...（84 讨论 / 92 赞）</td><td class='src'>A股<br>光模块</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@大隐勿言</td><td>现在轮到寒武纪了，先进制程、国产hbm、先进封装过了2027年缓冲期，2028年也面临滑坡。那么，走势和光模块差不多也不奇怪了。</td><td class='src'>A股<br>14 转</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@舱總伽對_專注美股</td><td>你还敢持有美光吗？看完最新财报，这个问题答案变了。喊降价的是圈外人，圈内客户在押钱锁货。存储股几十年头疼的就是周期。缺货涨价赚大钱，全行业扩产，供过于求价格崩，利润消失股价崩，循环往复。</td><td class='src'>美股<br>10 转</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@贝影Alpha</td><td>专栏2027年国产半导体及AI产业展望：2026年A股半导体波动如此剧烈，主要来自AI大模型的爆发式更新。模型一上来，硬件端的GPU需求暴增，随后引发存储HBM、DRAM价格暴涨，PCB和光模块需求暴增。再往后，就像链式反应一样，电子特气、电子...</td><td class='src'>A股<br>23 转/67 赞</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@浮光若尘</td><td>一篇文章搞懂！为什么网络安全成为超级主线——Gartner：传统备份可能被攻击者同时加密、删除或篡改，需要不可变存储、离线或隔离副本、独立管理账号、恢复演练和自动化编排。海外市场已经完成从传统备份到网络...</td><td class='src'>A股<br>17 转/103 赞</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@老于真有梦</td><td>专栏26年复盘及27年A/H股操盘策略总纲：5月12日开始止盈存储（海力士、三星，这是26年重要的操作决策），明确提示进入"牛尾熊头"阶段；5月18日把仓位降到...</td><td class='src'>A股<br>34 转/80 赞</td></tr><tr><td class='src'>雪球<br>12-31</td><td class='src'>@今朝有酒当鱼</td><td>网宿科技——整个网安走势有点像去年的存储了。去年七八月份外围闪迪之类的就开始启动了，超级周期论开始发酵，然后A股存储，尤其那几个模组，一点不为之所动，慢慢的9月...</td><td class='src'>A股<br>9 转</td></tr></table>
+</section>
+
+<section>
+<h2>附录 D · 股吧原声摘录（P4）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/热度</th></tr><tr><td class='src'>股吧<br>12-31 19:55</td><td class='src'>美光科技资讯</td><td>还在担心存储热潮见顶？机构：就算DRAM价格腰斩 毛利率仍超80%！——4739 阅读 / 28 评论，存储多头的机构反向观点。</td><td class='src'>存储<br>4739 阅读</td></tr><tr><td class='src'>股吧<br>12-31 19:51</td><td class='src'>中际旭创资讯</td><td>中际旭创12月31日耗资约3亿元回购82.29万股A股——5514 阅读 / 41 评论；同日资讯「又是3亿元！2026年最后一个交易日，中际旭创回购不断」（592 阅读）。年内回购持续。</td><td class='src'>A股<br>5514 阅读</td></tr><tr><td class='src'>股吧<br>12-31 10:46</td><td class='src'>@豫粤平常心</td><td>换手率99.8%，创历史天量——6.3 万阅读 / 224 评论，中际旭创高换手信号。</td><td class='src'>A股<br>6.3 万阅读</td></tr><tr><td class='src'>股吧<br>12-31 10:53</td><td class='src'>@朱方庆</td><td>聊聊光模块VS芯片半导体的结构性区别——2.5 万阅读 / 32 评论。</td><td class='src'>A股<br>2.5 万阅读</td></tr><tr><td class='src'>股吧<br>12-31 20:05</td><td class='src'>@搬砖买股买股收息</td><td>数据中心建设接近尾声，叠加FCC，存储现货暴跌，部分客户减单，几大利空加在一起——12 回复，存储利空汇总帖。</td><td class='src'>A股<br>利空</td></tr><tr><td class='src'>股吧<br>12-31 20:06</td><td class='src'>@新质微观</td><td>物理短缺与金融折价的赛跑：光模块的2026定价切换，与2027的真正胜负手——115 阅读，光模块定价叙事。</td><td class='src'>A股<br>光模块</td></tr><tr><td class='src'>股吧<br>12-31 20:10</td><td class='src'>@卧龙轩wlx</td><td>暴跌之年！A股16年来罕见现象——7076 阅读 / 23 评论，年末风险揭示帖。</td><td class='src'>A股<br>7076 阅读</td></tr><tr><td class='src'>股吧<br>12-31 20:05</td><td class='src'>宁德时代资讯</td><td>2026年A股回购总额超1900亿元，刷新历史最高纪录，注销式回购占比逾四成——1670 阅读 / 11 评论。</td><td class='src'>A股<br>1670 阅读</td></tr><tr><td class='src'>股吧<br>12-31 19:50</td><td class='src'>长鑫科技资讯</td><td>2026年A股市场画像：超560万亿元天量成交 红利抬头、AI霸榜、"股王"几度易主——659 阅读 / 2 评论。</td><td class='src'>A股<br>659 阅读</td></tr><tr><td class='src'>股吧<br>12-31 20:11</td><td class='src'>@诚成城程乘乘乘</td><td>长江储存终止上市——1 回复，长江存储 IPO 变数（与微博核实口径一致）。</td><td class='src'>存储<br>IPO</td></tr><tr><td class='src'>股吧<br>12-31 09:52</td><td class='src'>@长风赴远山A</td><td>市盈率 5.65 倍的那只，比 100 倍的还危险——1.4 万阅读 / 62 评论，「低估值也危险」的存储反主流。</td><td class='src'>A股<br>1.4 万阅读</td></tr><tr><td class='src'>股吧<br>12-31 17:34</td><td class='src'>@挖贝网</td><td>江波龙接待景林资产等5家机构调研：仅回复4个问题，端侧 AI 存储产品已与 高通等完成适配工作——204 阅读，端侧 AI 存储进展。</td><td class='src'>A股<br>204 阅读</td></tr><tr><td class='src'>股吧<br>12-31 19:50</td><td class='src'>@股友vgVDDs3534</td><td>回购均价340元，现在腰斩了，希望公司再次回购维稳——12 回复，江波龙回购价 vs 现价。</td><td class='src'>A股<br>利空</td></tr></table>
+</section>
+
+<section>
+<h2>附录 E · 微博原声摘录（P5）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/热度</th></tr><tr><td class='src'>微博<br>12-31 热搜</td><td class='src'>热搜榜 #24</td><td>腾讯全员投身AI时代——456292 热度，AI 应用主线信号。</td><td class='src'>A股<br>热搜 #24</td></tr><tr><td class='src'>微博<br>12-31 热搜</td><td class='src'>热搜榜 #15</td><td>特朗普禁止中国汽车进入美国市场——613847 热度，贸易/地缘。</td><td class='src'>—<br>热搜 #15</td></tr><tr><td class='src'>微博<br>12-31 热搜</td><td class='src'>热搜榜 #18</td><td>我国关键核心技术接连突破——508239 热度，国产替代叙事。</td><td class='src'>A股<br>热搜 #18</td></tr><tr><td class='src'>微博<br>12-31 热搜</td><td class='src'>热搜榜 #10</td><td>王腾称明年手机价格难以想象——727959 热度，手机涨价预期（存储涨价传导）。</td><td class='src'>—<br>热搜 #10</td></tr><tr><td class='src'>微博<br>12-31 18 分钟</td><td class='src'>@央视财经</td><td>【高端光模块出口飙涨超10000% AI算力硬件全球爆单】2026年我国AI相关算力硬件产品成为拉动外贸增长的新动能；武汉光模块生产线24小时不停机，龙头企业800G以上高端光模块出口同步增长。</td><td class='src'>A股<br>官方媒体</td></tr><tr><td class='src'>微博<br>12-31 2 分钟</td><td class='src'>@每日经济新闻</td><td>【我国AI算力硬件出口大增 前三季度存储部件出口增长1.3倍】</td><td class='src'>A股<br>关键数据</td></tr><tr><td class='src'>微博<br>12-31 14:36</td><td class='src'>@财联社APP</td><td>【机构：光通信零部件全面紧缺，1.6T光模块成本飙升、新规格酝酿调价】《科创板日报》31日讯，TrendForce：上游InP基板与激光、DSP芯片，以及高速光模块用的mSAP PCB皆出现供给紧缺，推升1.6T光模块成本。</td><td class='src'>A股<br>12 转</td></tr><tr><td class='src'>微博<br>12-31 17:19</td><td class='src'>@波浪之王蒋家炯</td><td>光模块年末"急单涨价"！四大核心零部件全面紧缺——800G现货涨10%、1.6T涨25%至30%，但大客户合约价短期难上调。四大核心零部件...</td><td class='src'>A股<br>华尔街见闻</td></tr><tr><td class='src'>微博<br>12-31 21 分钟</td><td class='src'>@满仓钉子户看盘</td><td>曾经风光无限的A股光模块三巨头"易中天"，2026年度成绩单出炉：新易盛 年度跌49.94%/回撤75.16%/PE14.71；中际旭创 年度跌39.98%/回撤74.23%/PE16.51；天孚通信 年度跌12.12%/回撤66.16%/PE52.33。</td><td class='src'>A股<br>关键数据</td></tr><tr><td class='src'>微博<br>12-31 07:14</td><td class='src'>@历史的进城</td><td>韩国《首尔经济日报》援引群智咨询：苹果已经接受三星电子将手机DRAM内存芯片供应价格提高约30%的要求。随着三星、美光和SK海力士将更多产能转向利润更高的人工智能服务器内存芯片，手机内存芯片供应持续紧张。苹果财报显示库存创纪录145.41亿美元。</td><td class='src'>A股/美股<br>关键数据</td></tr><tr><td class='src'>微博<br>12-31 10:37</td><td class='src'>@自心本相</td><td>忍不住搞了点存储芯片。借了12%，下午用其他的来还。昨天从电池转到AI应用算是搞对了。</td><td class='src'>A股<br>105 赞</td></tr><tr><td class='src'>微博<br>12-31 17:22</td><td class='src'>@陈红兵</td><td>存储对AI的重要性远超当年的手机行业，新增供给的成本与技术难度持续抬升，过去下行周期的毛利率水平作为参考的价值正在下降。这一轮周期的底部大概率会高于历史均值。SemiAnalysis预测，明年网络安全和企业级AI将成为AI行业新的增长引擎。</td><td class='src'>美股<br>结构性多</td></tr><tr><td class='src'>微博<br>12-31 8 分钟</td><td class='src'>@张丽洋看市场</td><td>连板高标（12月31日）：6天5板--天融信-AI安全；3板--中新赛克，AI安全；3板--吉大正元，AI安全；3板--天普股份，超跌反弹；2板--电科数字，网络安全；2板--中铝国际，中字头+稀土永磁；3天2板--可川科技，光模块。</td><td class='src'>A股<br>连板</td></tr><tr><td class='src'>微博<br>12-31 21 分钟</td><td class='src'>@浪猪灰头林登万</td><td>长江存储科创板IPO因财报更新中止审核。直接核实上交所审核系统：长存控股今天18:00更新为"中止（财报更新）"，原因确为财务资料过期。8月21日IPO获受理，拟募资330亿元。</td><td class='src'>存储<br>转赞超70</td></tr><tr><td class='src'>微博<br>12-31 30 分钟</td><td class='src'>@雄阳添财富</td><td>港股芯片新股彻底火了：曦华科技（06155.HK）端侧AI芯片收涨109.6%；芯天下（06678.HK）存储芯片收涨114.2%。曦华科技公开发售超购6378倍，芯天下超购403倍。芯天下受益于SLC NAND涨价，上半年业绩明显改善。</td><td class='src'>港股<br>新股暴涨</td></tr></table>
+</section>
+
+<section>
+<h2>附录 F · 小红书原声摘录（P6，仅标题）</h2>
+<table class="tbl-quote"><tr><th>来源</th><th>作者</th><th>内容</th><th>市场/热度</th></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：存储芯片</td><td>「SK海力士HBM4E量产：8层32GB」（硅基观察B300）——HBM4E 量产进展标题。</td><td class='src'>日韩<br>标题信号</td></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：存储芯片</td><td>「苹果接受三星存储芯片涨价30%并大举囤货」（全球干货新闻早知道 4 赞）「苹果接受内存涨价30%」（智析Cue）——苹果涨价+囤货标题。</td><td class='src'>美股<br>标题信号</td></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：存储芯片</td><td>「美光8连跌，创25年11月来最长连跌纪录！」（老曾的产业笔记 5 赞）——存储弱势标题。</td><td class='src'>美股<br>标题信号</td></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：存储芯片</td><td>「内存价格跌一半，毛利率还能超80%？」（团子姐姐）——与股吧机构观点呼应的标题。</td><td class='src'>存储<br>标题信号</td></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：存储芯片</td><td>「存储芯片价格或将反转？」（GPU老李AI情报站 10 赞）「存储芯片2027年还能拿吗？」（Kora Talk）——多空之辨标题。</td><td class='src'>全球<br>标题信号</td></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：AI算力硬件</td><td>「什么都不做就赢过大多数人丨晚点小数据2026」（晚点精选 15 赞）——年度复盘标题。</td><td class='src'>美股<br>标题信号</td></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：AI算力硬件</td><td>「郑希: 半年封神，半年腰斩」（瑞妍财经 8 赞）——AI硬件个股「半年封神半年腰斩」标题。</td><td class='src'>美股<br>标题信号</td></tr><tr><td class='src'>小红书<br>12-31</td><td class='src'>搜索：AI算力硬件</td><td>「AI硬件需求失速了？」（A也叫艾利克斯 26 赞）——AI 硬件需求放缓疑虑标题。</td><td class='src'>美股<br>标题信号</td></tr></table>
+<p class="src">小红书笔记正文连续受「当前笔记暂时无法浏览」（error_code=300031）限制（登录态正常、搜索列表可读），本轮仅采信标题信号，未独立采信正文；光模块/存储靠股吧+雪球+X 补充。</p>
+</section>
+
+<section>
+  <h2>七、说明与免责声明</h2>
+  <div class="legend" style="margin-bottom:12px">
+    <span class="lv lv-core">核心事实</span><span class="lv lv-imp">重要变化</span><span class="lv lv-data">关键数据</span><span class="lv lv-risk">风险/反主流</span><span class="lv lv-todo">待核实</span><span class="lv lv-watch">值得盯</span>
+  </div>
+  <ul>
+<li><b>颜色即重要度</b>：上面六种徽章是本文的颜色体系，「60 秒速读」按它排序；正文里出现的
+  <span class="k-core">红色（核心事实）</span>、<span class="k-data">蓝色（关键数据）</span>、
+  <span class="k-risk">黄色（风险/反主流）</span>、<span class="k-todo">紫色（待核实）</span> 是同一套标记，
+  带底色的是当天最该留意的句子。涨跌仍按 A 股习惯：<span class="up">红色 = 涨 / 利多</span>，<span class="down">绿色 = 跌 / 利空</span>。
+  带 <b>重点</b> 标签的浅红块内是本日最高优先级的结论。</li>
+<li>数据来自六个平台的公开内容，<b>社交平台是观点不是信息源</b>，产业链事实需交叉验证；点位、目标价一律不可直接采用。</li>
+<li>VIX 取自 CNBC（17.84，+1.02，+6.06%，7:04 AM EST，52 周 13.38–40.03）+ Yahoo Finance（17.81，+0.99，+5.89%，5:50 AM CST）双源一致，差 0.03 点未取平均；前收 16.82（12-30 收盘）。连续第二日上升（昨日 15.55→16.82 已 +8.17%）。</li>
+<li>美股行情为 12-30 收盘（Yahoo chart API，含 NVDA/MU/AVGO/TSM/AMD/INTC/WDC/SNDK）；美股期货、10Y 美债、BTC、黄金、原油为 12-31 盘前（Yahoo 面板，与 CNBC 交叉）。日韩半导体股（SK 海力士 1,124,000 / 三星 176,100 / 东京电子 8,136）为 12-30 收盘（Yahoo 数据源 12-31 未更新）；日经/KOSPI 12-30 收盘、台湾加权 12-31 今日收盘（东财 m:100 + Yahoo）。</li>
+<li>股吧条目为中际旭创 / 长鑫科技 / 江波龙三只个股吧及热门个股吧列表页的帖子标题与资讯条目，覆盖光通信 / 存储 / 半导体代表标的，提供 A 股散户舆情与公司公告视角；标题长度有限，不等同全文。</li>
+<li>平台侧情况（非登录态失效）：六平台登录态全部正常，未触发登录干预；小红书笔记正文连续多轮受「当前笔记暂时无法浏览」（error_code=300031）限制，仅采信标题信号。全程按用户 Edge = browse 连接器，未使用其他浏览器工具。</li>
+<li>小红书网页版无公开热搜榜，其条目为搜索关键词的推荐结果；「存储芯片 / AI算力硬件」搜索以「产业多 vs 股价空」口径为主，已按主题甄别采信。</li>
+<li><b>免责声明</b>：本纪要为公开社媒信息整理，不构成投资建议；待核实条目不可作为事实引用。</li>
+</ul>
+</section>
+
+<footer>自动生成 · 数据层 daily_social.py · 原始数据 D:\Users\mhaoz\WorkBuddy\2026-10-31-22-55-02\mingyue-dashboard\notes\social__每日社媒纪要_2026-12-31_晚报.html</footer>
+</div></body></html>
