@@ -1,5 +1,5 @@
 window.NOTES_DATA = {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "groups": [
    {
     "id": "social",
@@ -7,6 +7,8 @@ window.NOTES_DATA = {
     "market": "社媒",
     "time": "04:30",
     "items": [
+
+     {"file": "notes/social__每日社媒纪要_2027-01-02_早报.html", "type": "html", "date": "2027-01-02", "ts": 1798848000000, "title": "每日社交媒体纪要", "summary": "每日社交媒体纪要 · 2027-01-02（周六）· 早报 覆盖：Reddit / X / 雪球 / 股吧 / 微博 / 小红书 | 主题：AI · AI硬件（光通信 · 存储 · 算力）· 半导体 · 市场情绪与散户热点 采集窗口：01-01 20:00 → 01-02 08:00"},
 
      {
       "file": "notes/social__每日社媒纪要_2027-01-01_晚报.html",
